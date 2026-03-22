@@ -191,7 +191,6 @@ export default function Home() {
 
           {/* Right Column — Pricing Cards (float up over hero) */}
           <div className="-mt-40 relative z-20">
-            <SectionDivider text="Accommodation & Pricing" />
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               {/* Shared Room */}
               <div className="bg-white border border-gray-200 p-6 flex flex-col shadow-xl">
@@ -242,6 +241,15 @@ export default function Home() {
                   Select
                 </a>
               </div>
+            </div>
+
+            {/* Label below cards */}
+            <div className="flex items-center justify-center gap-3 mt-6">
+              <span className="block h-[1px] w-8 bg-charcoal/30" />
+              <p className="font-sans text-[11px] tracking-[0.25em] uppercase text-charcoal/50">
+                Accommodation &amp; Pricing
+              </p>
+              <span className="block h-[1px] w-8 bg-charcoal/30" />
             </div>
           </div>
 
