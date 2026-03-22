@@ -169,7 +169,7 @@ export default function Home() {
             </div>
 
             {/* Normal content below */}
-            <p className="font-serif text-[17px] leading-relaxed text-gray-600 mb-6">
+            <p className="font-serif text-[19px] leading-relaxed text-gray-600 mb-6">
               Step away from the noise and rediscover true rest in Christ. Ten days of God&apos;s Word, nature, worship, and deep renewal.
             </p>
 
@@ -186,7 +186,7 @@ export default function Home() {
               ].map((item) => (
                 <div key={item.label} className="flex flex-col items-center text-center">
                   {item.icon}
-                  <span className="font-sans text-[10px] sm:text-[11px] tracking-wide uppercase mt-2 text-charcoal/70">
+                  <span className="font-sans text-[12px] sm:text-[13px] tracking-wide uppercase mt-2 text-charcoal/70">
                     {item.label}
                   </span>
                 </div>
@@ -203,12 +203,12 @@ export default function Home() {
                 <p className="font-serif text-[45px] font-semibold text-charcoal text-center leading-none mb-1">
                   &euro;990
                 </p>
-                <p className="font-sans text-[11px] tracking-[0.15em] uppercase text-gray-400 text-center mb-6">
+                <p className="font-sans text-[13px] tracking-[0.15em] uppercase text-gray-400 text-center mb-6">
                   &mdash; Per person &mdash;
                 </p>
                 <ul className="space-y-2.5 mb-8 flex-1">
                   {["Shared accommodation", "All meals included", "Full program access"].map((f) => (
-                    <li key={f} className="flex items-start gap-2 font-serif text-[15px] text-gray-600">
+                    <li key={f} className="flex items-start gap-2 font-serif text-[17px] text-gray-600">
                       <CheckIcon />
                       <span>{f}</span>
                     </li>
@@ -228,12 +228,12 @@ export default function Home() {
                 <p className="font-serif text-[45px] font-semibold text-charcoal text-center leading-none mb-1">
                   &euro;1300
                 </p>
-                <p className="font-sans text-[11px] tracking-[0.15em] uppercase text-gray-400 text-center mb-6">
+                <p className="font-sans text-[13px] tracking-[0.15em] uppercase text-gray-400 text-center mb-6">
                   &mdash; Limited rooms &mdash;
                 </p>
                 <ul className="space-y-2.5 mb-8 flex-1">
                   {["Private accommodation", "All meals included", "Full program access"].map((f) => (
-                    <li key={f} className="flex items-start gap-2 font-serif text-[15px] text-gray-600">
+                    <li key={f} className="flex items-start gap-2 font-serif text-[17px] text-gray-600">
                       <CheckIcon />
                       <span>{f}</span>
                     </li>
@@ -288,7 +288,7 @@ export default function Home() {
             ].map((period) => (
               <div key={period.title}>
                 <h3 className="font-serif italic text-2xl text-gold mb-3">{period.title}</h3>
-                <p className="font-serif text-white/80 text-[16px] leading-relaxed">{period.desc}</p>
+                <p className="font-serif text-white/80 text-[18px] leading-relaxed">{period.desc}</p>
               </div>
             ))}
           </div>
@@ -301,63 +301,63 @@ export default function Home() {
           <h2 className="font-serif text-3xl md:text-[38px] text-charcoal text-center mb-3">
             Reserve Your Place
           </h2>
-          <p className="font-serif text-gray-500 text-center text-[16px] mb-10">
+          <p className="font-serif text-gray-500 text-center text-[18px] mb-10">
             Spaces are limited. Applications close April 30, 2026.
           </p>
 
           <form className="space-y-5" action="#">
             <div>
-              <label className="block font-sans text-[11px] tracking-[0.15em] uppercase text-charcoal/70 mb-1.5">
+              <label className="block font-sans text-[13px] tracking-[0.15em] uppercase text-charcoal/70 mb-1.5">
                 Full Name
               </label>
               <input
                 type="text"
                 name="name"
                 required
-                className="w-full border border-gray-300 bg-white px-4 py-3 font-serif text-[15px] text-charcoal focus:outline-none focus:border-forest transition-colors"
+                className="w-full border border-gray-300 bg-white px-4 py-3 font-serif text-[17px] text-charcoal focus:outline-none focus:border-forest transition-colors"
               />
             </div>
             <div>
-              <label className="block font-sans text-[11px] tracking-[0.15em] uppercase text-charcoal/70 mb-1.5">
+              <label className="block font-sans text-[13px] tracking-[0.15em] uppercase text-charcoal/70 mb-1.5">
                 Email Address
               </label>
               <input
                 type="email"
                 name="email"
                 required
-                className="w-full border border-gray-300 bg-white px-4 py-3 font-serif text-[15px] text-charcoal focus:outline-none focus:border-forest transition-colors"
+                className="w-full border border-gray-300 bg-white px-4 py-3 font-serif text-[17px] text-charcoal focus:outline-none focus:border-forest transition-colors"
               />
             </div>
             <div>
-              <label className="block font-sans text-[11px] tracking-[0.15em] uppercase text-charcoal/70 mb-1.5">
+              <label className="block font-sans text-[13px] tracking-[0.15em] uppercase text-charcoal/70 mb-1.5">
                 Phone Number
               </label>
               <input
                 type="tel"
                 name="phone"
-                className="w-full border border-gray-300 bg-white px-4 py-3 font-serif text-[15px] text-charcoal focus:outline-none focus:border-forest transition-colors"
+                className="w-full border border-gray-300 bg-white px-4 py-3 font-serif text-[17px] text-charcoal focus:outline-none focus:border-forest transition-colors"
               />
             </div>
             <div>
-              <label className="block font-sans text-[11px] tracking-[0.15em] uppercase text-charcoal/70 mb-1.5">
+              <label className="block font-sans text-[13px] tracking-[0.15em] uppercase text-charcoal/70 mb-1.5">
                 Room Preference
               </label>
               <select
                 name="room"
-                className="w-full border border-gray-300 bg-white px-4 py-3 font-serif text-[15px] text-charcoal focus:outline-none focus:border-forest transition-colors appearance-none"
+                className="w-full border border-gray-300 bg-white px-4 py-3 font-serif text-[17px] text-charcoal focus:outline-none focus:border-forest transition-colors appearance-none"
               >
                 <option value="shared">Shared Room — €990</option>
                 <option value="private">Private Room — €1300</option>
               </select>
             </div>
             <div>
-              <label className="block font-sans text-[11px] tracking-[0.15em] uppercase text-charcoal/70 mb-1.5">
+              <label className="block font-sans text-[13px] tracking-[0.15em] uppercase text-charcoal/70 mb-1.5">
                 How did you hear about this retreat?
               </label>
               <textarea
                 name="referral"
                 rows={3}
-                className="w-full border border-gray-300 bg-white px-4 py-3 font-serif text-[15px] text-charcoal focus:outline-none focus:border-forest transition-colors resize-none"
+                className="w-full border border-gray-300 bg-white px-4 py-3 font-serif text-[17px] text-charcoal focus:outline-none focus:border-forest transition-colors resize-none"
               />
             </div>
             <button
@@ -373,7 +373,7 @@ export default function Home() {
       {/* ═══════════════ FOOTER ═══════════════ */}
       <footer className="bg-forest py-12 px-6 text-center">
         <Image src="/images/logo.png" alt="Word & Song Sabbatical" width={180} height={120} className="w-28 md:w-36 object-contain mx-auto mb-4" />
-        <p className="font-serif text-white/80 text-[14px] mb-2">
+        <p className="font-serif text-white/80 text-[16px] mb-2">
           Word &amp; Song Sabbatical &bull; June 8–18, 2026 &bull; Mikkeli, Finland
         </p>
         <p className="font-sans text-white/40 text-[11px] tracking-wide">
