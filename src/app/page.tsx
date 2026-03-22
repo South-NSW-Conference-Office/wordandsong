@@ -127,7 +127,7 @@ function LineDivider() {
   );
 }
 
-function SectionDivider({ text, light = false }: { text: string; light?: boolean }) {
+function SectionDivider({ text, light = false }: { text: string; light?: boolean }) { // eslint-disable-line @typescript-eslint/no-unused-vars
   const lineColor = light ? "bg-white/40" : "bg-charcoal/20";
   const textColor = light ? "text-white" : "text-charcoal";
   return (
