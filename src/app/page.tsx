@@ -178,11 +178,11 @@ export default function Home() {
             {/* Icons Row */}
             <div className="grid grid-cols-5 gap-2 mt-8">
               {[
-                { icon: <Image src="/images/icons/bible_study.png" alt="Bible Study" width={60} height={55} className="object-contain" />, label: "Bible Study" },
-                { icon: <Image src="/images/icons/nature_walks.png" alt="Nature Walks" width={60} height={55} className="object-contain" />, label: "Nature Walks" },
-                { icon: <Image src="/images/icons/evening_singalongs.png" alt="Evening Singalongs" width={60} height={55} className="object-contain" />, label: "Evening Singalongs" },
-                { icon: <Image src="/images/icons/plant_based_meals.png" alt="Plant-Based Meals" width={60} height={55} className="object-contain" />, label: "Plant-Based Meals" },
-                { icon: <Image src="/images/icons/massage_rest.png" alt="Massage & Rest" width={60} height={55} className="object-contain" />, label: "Massage & Rest" },
+                { icon: <BookIcon />, label: "Bible Study" },
+                { icon: <TreesIcon />, label: "Nature Walks" },
+                { icon: <MusicIcon />, label: "Evening Singalongs" },
+                { icon: <WheatIcon />, label: "Plant-Based Meals" },
+                { icon: <HandsIcon />, label: "Massage & Rest" },
               ].map((item) => (
                 <div key={item.label} className="flex flex-col items-center text-center">
                   {item.icon}
