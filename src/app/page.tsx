@@ -209,7 +209,7 @@ export default function Home() {
           {/* Left Column — heading floats, rest stays normal */}
           <div>
             {/* Floating heading card */}
-            <div className="mt-8 lg:-mt-40 relative z-20 bg-white border border-gray-200 shadow-xl p-8 mb-8">
+            <div className="-mt-20 lg:-mt-40 relative z-20 bg-white border border-gray-200 shadow-xl p-8 mb-8">
               <h2 className="font-serif text-3xl md:text-[38px] leading-snug text-charcoal">
                 Stop. Renew.<br />Continue Stronger.
               </h2>
