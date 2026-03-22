@@ -159,20 +159,24 @@ export default function Home() {
       <section id="about" className="bg-cream pt-4 pb-16 md:pb-24 px-6 md:px-12 lg:px-20">
         <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
 
-          {/* Left Column — Text & Icons (floats over hero) */}
-          <div className="-mt-40 relative z-20">
-            <div className="bg-white border border-gray-200 shadow-xl p-8">
-              <h2 className="font-serif text-3xl md:text-[38px] leading-snug text-charcoal mb-6">
+          {/* Left Column — heading floats, rest stays normal */}
+          <div>
+            {/* Floating heading card */}
+            <div className="-mt-40 relative z-20 bg-white border border-gray-200 shadow-xl p-8 mb-8">
+              <h2 className="font-serif text-3xl md:text-[38px] leading-snug text-charcoal">
                 Stop. Renew.<br />Continue Stronger.
               </h2>
-              <p className="font-serif text-[17px] leading-relaxed text-gray-600 mb-6">
-                Step away from the noise and rediscover true rest in Christ. Ten days of God&apos;s Word, nature, worship, and deep renewal.
-              </p>
+            </div>
 
-              <LineDivider />
+            {/* Normal content below */}
+            <p className="font-serif text-[17px] leading-relaxed text-gray-600 mb-6">
+              Step away from the noise and rediscover true rest in Christ. Ten days of God&apos;s Word, nature, worship, and deep renewal.
+            </p>
 
-              {/* Icons Row */}
-              <div className="grid grid-cols-5 gap-2 mt-8">
+            <LineDivider />
+
+            {/* Icons Row */}
+            <div className="grid grid-cols-5 gap-2 mt-8">
               {[
                 { icon: <BookIcon />, label: "Bible Study" },
                 { icon: <TreesIcon />, label: "Nature Walks" },
@@ -187,8 +191,7 @@ export default function Home() {
                   </span>
                 </div>
               ))}
-              </div>
-            </div>{/* end white card */}
+            </div>
           </div>
 
           {/* Right Column — Pricing Cards (float up over hero) */}
