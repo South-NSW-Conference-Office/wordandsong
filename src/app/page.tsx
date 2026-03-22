@@ -2,40 +2,6 @@ import Image from "next/image";
 
 /* ─── SVG Icon Components ─── */
 
-function KoivikkoLogo({ className = "" }: { className?: string }) {
-  return (
-    <span className={`font-sans font-bold tracking-[0.3em] uppercase text-white ${className}`}>
-      K
-      <svg
-        className="inline-block mx-[1px]"
-        width="0.7em"
-        height="0.85em"
-        viewBox="0 0 24 28"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <ellipse cx="12" cy="14" rx="10" ry="12" stroke="currentColor" strokeWidth="2.2" />
-        <line x1="12" y1="3" x2="12" y2="25" stroke="currentColor" strokeWidth="1.5" />
-        <line x1="7" y1="4" x2="7" y2="24" stroke="currentColor" strokeWidth="1" />
-        <line x1="17" y1="4" x2="17" y2="24" stroke="currentColor" strokeWidth="1" />
-      </svg>
-      IVIKK
-      <svg
-        className="inline-block mx-[1px]"
-        width="0.7em"
-        height="0.85em"
-        viewBox="0 0 24 28"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <ellipse cx="12" cy="14" rx="10" ry="12" stroke="currentColor" strokeWidth="2.2" />
-        <line x1="12" y1="3" x2="12" y2="25" stroke="currentColor" strokeWidth="1.5" />
-        <line x1="7" y1="4" x2="7" y2="24" stroke="currentColor" strokeWidth="1" />
-        <line x1="17" y1="4" x2="17" y2="24" stroke="currentColor" strokeWidth="1" />
-      </svg>
-    </span>
-  );
-}
 
 function BookIcon() {
   return (
@@ -147,7 +113,7 @@ export default function Home() {
 
         {/* Navigation */}
         <nav className="absolute top-0 left-0 right-0 flex items-center justify-between px-8 md:px-12 py-8 z-10">
-          <KoivikkoLogo className="text-sm md:text-base" />
+          <Image src="/images/logo.png" alt="Word & Song Sabbatical" width={220} height={147} className="w-36 md:w-52 object-contain" priority />
           <a
             href="#"
             className="hidden sm:inline-block border border-white/60 text-white font-sans text-[11px] tracking-[0.2em] uppercase px-5 py-2.5 hover:bg-white/10 transition-colors"
@@ -390,7 +356,7 @@ export default function Home() {
 
       {/* ═══════════════ FOOTER ═══════════════ */}
       <footer className="bg-forest py-12 px-6 text-center">
-        <KoivikkoLogo className="text-sm mb-4 inline-block" />
+        <Image src="/images/logo.png" alt="Word & Song Sabbatical" width={180} height={120} className="w-28 md:w-36 object-contain mx-auto mb-4" />
         <p className="font-serif text-white/80 text-[14px] mb-2">
           Word &amp; Song Sabbatical &bull; June 8–18, 2026 &bull; Mikkeli, Finland
         </p>
