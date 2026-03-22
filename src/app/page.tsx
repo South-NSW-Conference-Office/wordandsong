@@ -124,12 +124,14 @@ export default function Home() {
 
         {/* Hero Content */}
         <div className="relative z-10 text-center text-white px-4 max-w-3xl">
-          <h1 className="font-script text-6xl sm:text-7xl md:text-[90px] leading-tight mb-1">
-            Word &amp; Song
-          </h1>
-          <p className="font-sans text-lg sm:text-2xl md:text-[28px] tracking-[0.4em] uppercase mb-4">
-            &mdash; Sabbatical &mdash;
-          </p>
+          <Image
+            src="/images/logo.png"
+            alt="Word & Song Sabbatical"
+            width={500}
+            height={333}
+            className="w-64 sm:w-80 md:w-[420px] object-contain mx-auto mb-4"
+            priority
+          />
           <p className="font-serif text-base sm:text-lg md:text-xl mb-3 font-light">
             June 8–18, 2026 &bull; Koivikko, Mikkeli, Finland
           </p>
