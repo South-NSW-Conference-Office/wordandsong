@@ -135,7 +135,7 @@ export default function Home() {
       <section id="hero" className="relative min-h-[90vh] flex items-center justify-center overflow-hidden">
         {/* Background Image */}
         <Image
-          src="/images/hero.jpeg"
+          src="/images/banner.jpeg"
           alt="Finnish lake at dawn"
           fill
           className="object-cover object-center"
