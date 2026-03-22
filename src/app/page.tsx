@@ -214,7 +214,7 @@ export default function Home() {
               playsInline
               poster="/images/banner.jpeg"
             >
-              <source src="https://s3.ap-southeast-2.wasabisys.com/adventistcommunityservices/wordandsong/koivikko-rooms.mov" type="video/mp4" />
+              <source src="https://s3.ap-southeast-2.wasabisys.com/adventistcommunityservices/wordandsong/koivikko-rooms.mp4" type="video/mp4" />
             </video>
           </div>
         </div>
