@@ -127,9 +127,9 @@ export default function Home() {
           <Image
             src="/images/logo.png"
             alt="Word & Song Sabbatical"
-            width={500}
-            height={333}
-            className="w-64 sm:w-80 md:w-[420px] object-contain mx-auto mb-4"
+            width={580}
+            height={159}
+            className="w-64 sm:w-80 md:w-[480px] object-contain mx-auto mb-5"
             priority
           />
           <p className="font-serif text-base sm:text-lg md:text-xl mb-3 font-light">
