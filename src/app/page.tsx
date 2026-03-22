@@ -98,7 +98,7 @@ export default function Home() {
   return (
     <main className="font-serif">
       {/* ═══════════════ HERO SECTION ═══════════════ */}
-      <section id="hero" className="relative min-h-[90vh] flex items-center justify-center overflow-hidden pb-28">
+      <section id="hero" className="relative min-h-[90vh] flex items-center justify-center overflow-hidden">
         {/* Background Image */}
         <Image
           src="/images/banner.jpeg"
@@ -155,92 +155,96 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ═══════════════ FLOATING PRICING CARDS ═══════════════ */}
-      <div className="relative z-20 -mt-24 px-6 md:px-12 lg:px-20 mb-0">
-        <div className="max-w-2xl mx-auto">
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-            {/* Shared Room */}
-            <div className="bg-white border border-gray-200 p-6 flex flex-col shadow-xl">
-              <h3 className="font-serif text-2xl text-charcoal text-center mb-2">Shared Room</h3>
-              <p className="font-serif text-[45px] font-semibold text-charcoal text-center leading-none mb-1">
-                &euro;990
-              </p>
-              <p className="font-sans text-[11px] tracking-[0.15em] uppercase text-gray-400 text-center mb-6">
-                &mdash; Per person &mdash;
-              </p>
-              <ul className="space-y-2.5 mb-8 flex-1">
-                {["Shared accommodation", "All meals included", "Full program access"].map((f) => (
-                  <li key={f} className="flex items-start gap-2 font-serif text-[15px] text-gray-600">
-                    <CheckIcon />
-                    <span>{f}</span>
-                  </li>
-                ))}
-              </ul>
-              <a
-                href="#apply"
-                className="block text-center border border-charcoal text-charcoal font-sans text-[12px] tracking-[0.2em] uppercase py-3 hover:bg-charcoal hover:text-white transition-colors"
-              >
-                Select
-              </a>
-            </div>
-
-            {/* Private Room */}
-            <div className="bg-white border border-gray-200 p-6 flex flex-col shadow-xl">
-              <h3 className="font-serif text-2xl text-charcoal text-center mb-2">Private Room</h3>
-              <p className="font-serif text-[45px] font-semibold text-charcoal text-center leading-none mb-1">
-                &euro;1300
-              </p>
-              <p className="font-sans text-[11px] tracking-[0.15em] uppercase text-gray-400 text-center mb-6">
-                &mdash; Limited rooms &mdash;
-              </p>
-              <ul className="space-y-2.5 mb-8 flex-1">
-                {["Private accommodation", "All meals included", "Full program access"].map((f) => (
-                  <li key={f} className="flex items-start gap-2 font-serif text-[15px] text-gray-600">
-                    <CheckIcon />
-                    <span>{f}</span>
-                  </li>
-                ))}
-              </ul>
-              <a
-                href="#apply"
-                className="block text-center bg-forest text-white font-sans text-[12px] tracking-[0.2em] uppercase py-3 hover:bg-forest/90 transition-colors"
-              >
-                Select
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-
       {/* ═══════════════ ABOUT SECTION ═══════════════ */}
-      <section id="about" className="bg-cream pt-20 pb-16 md:pb-24 px-6 md:px-12 lg:px-20">
-        <div className="max-w-6xl mx-auto">
-          <h2 className="font-serif text-3xl md:text-[38px] leading-snug text-charcoal mb-6">
-            Stop. Renew.<br />Continue Stronger.
-          </h2>
-          <p className="font-serif text-[17px] leading-relaxed text-gray-600 mb-6">
-            Step away from the noise and rediscover true rest in Christ. Ten days of God&apos;s Word, nature, worship, and deep renewal.
-          </p>
+      <section id="about" className="bg-cream pt-16 pb-16 md:pb-24 px-6 md:px-12 lg:px-20">
+        <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
 
-          <LineDivider />
+          {/* Left Column — Text & Icons */}
+          <div className="pt-4">
+            <h2 className="font-serif text-3xl md:text-[38px] leading-snug text-charcoal mb-6">
+              Stop. Renew.<br />Continue Stronger.
+            </h2>
+            <p className="font-serif text-[17px] leading-relaxed text-gray-600 mb-6">
+              Step away from the noise and rediscover true rest in Christ. Ten days of God&apos;s Word, nature, worship, and deep renewal.
+            </p>
 
-          {/* Icons Row */}
-          <div className="grid grid-cols-5 gap-2 mt-8 max-w-xl">
-            {[
-              { icon: <BookIcon />, label: "Bible Study" },
-              { icon: <TreesIcon />, label: "Nature Walks" },
-              { icon: <MusicIcon />, label: "Evening Singalongs" },
-              { icon: <WheatIcon />, label: "Plant-Based Meals" },
-              { icon: <HandsIcon />, label: "Massage & Rest" },
-            ].map((item) => (
-              <div key={item.label} className="flex flex-col items-center text-center">
-                {item.icon}
-                <span className="font-sans text-[10px] sm:text-[11px] tracking-wide uppercase mt-2 text-charcoal/70">
-                  {item.label}
-                </span>
-              </div>
-            ))}
+            <LineDivider />
+
+            {/* Icons Row */}
+            <div className="grid grid-cols-5 gap-2 mt-8">
+              {[
+                { icon: <BookIcon />, label: "Bible Study" },
+                { icon: <TreesIcon />, label: "Nature Walks" },
+                { icon: <MusicIcon />, label: "Evening Singalongs" },
+                { icon: <WheatIcon />, label: "Plant-Based Meals" },
+                { icon: <HandsIcon />, label: "Massage & Rest" },
+              ].map((item) => (
+                <div key={item.label} className="flex flex-col items-center text-center">
+                  {item.icon}
+                  <span className="font-sans text-[10px] sm:text-[11px] tracking-wide uppercase mt-2 text-charcoal/70">
+                    {item.label}
+                  </span>
+                </div>
+              ))}
+            </div>
           </div>
+
+          {/* Right Column — Pricing Cards (float up over hero) */}
+          <div className="-mt-40 relative z-20">
+            <SectionDivider text="Accommodation & Pricing" />
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              {/* Shared Room */}
+              <div className="bg-white border border-gray-200 p-6 flex flex-col shadow-xl">
+                <h3 className="font-serif text-2xl text-charcoal text-center mb-2">Shared Room</h3>
+                <p className="font-serif text-[45px] font-semibold text-charcoal text-center leading-none mb-1">
+                  &euro;990
+                </p>
+                <p className="font-sans text-[11px] tracking-[0.15em] uppercase text-gray-400 text-center mb-6">
+                  &mdash; Per person &mdash;
+                </p>
+                <ul className="space-y-2.5 mb-8 flex-1">
+                  {["Shared accommodation", "All meals included", "Full program access"].map((f) => (
+                    <li key={f} className="flex items-start gap-2 font-serif text-[15px] text-gray-600">
+                      <CheckIcon />
+                      <span>{f}</span>
+                    </li>
+                  ))}
+                </ul>
+                <a
+                  href="#apply"
+                  className="block text-center border border-charcoal text-charcoal font-sans text-[12px] tracking-[0.2em] uppercase py-3 hover:bg-charcoal hover:text-white transition-colors"
+                >
+                  Select
+                </a>
+              </div>
+
+              {/* Private Room */}
+              <div className="bg-white border border-gray-200 p-6 flex flex-col shadow-xl">
+                <h3 className="font-serif text-2xl text-charcoal text-center mb-2">Private Room</h3>
+                <p className="font-serif text-[45px] font-semibold text-charcoal text-center leading-none mb-1">
+                  &euro;1300
+                </p>
+                <p className="font-sans text-[11px] tracking-[0.15em] uppercase text-gray-400 text-center mb-6">
+                  &mdash; Limited rooms &mdash;
+                </p>
+                <ul className="space-y-2.5 mb-8 flex-1">
+                  {["Private accommodation", "All meals included", "Full program access"].map((f) => (
+                    <li key={f} className="flex items-start gap-2 font-serif text-[15px] text-gray-600">
+                      <CheckIcon />
+                      <span>{f}</span>
+                    </li>
+                  ))}
+                </ul>
+                <a
+                  href="#apply"
+                  className="block text-center bg-forest text-white font-sans text-[12px] tracking-[0.2em] uppercase py-3 hover:bg-forest/90 transition-colors"
+                >
+                  Select
+                </a>
+              </div>
+            </div>
+          </div>
+
         </div>
       </section>
 
