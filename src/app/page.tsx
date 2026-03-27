@@ -528,7 +528,7 @@ export default function Home() {
 
       {/* ═══════════════ FOOTER ═══════════════ */}
       <footer className="bg-forest py-12 px-6 text-center">
-        <Image src="https://s3.ap-southeast-2.wasabisys.com/adventistcommunityservices/wordandsong/logo.png" alt="Word & Song Sabbatical" width={180} height={120} className="w-28 md:w-36 object-contain mx-auto mb-4" />
+        <Image src="/images/logo.png" alt="Word & Song Sabbatical" width={180} height={120} className="w-28 md:w-36 object-contain mx-auto mb-4" />
         <p className="font-serif text-white/80 text-[16px] mb-2">
           Word &amp; Song Sabbatical &bull; June 8–18, 2026 &bull; Mikkeli, Finland
         </p>
