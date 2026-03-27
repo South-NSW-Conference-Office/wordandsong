@@ -155,7 +155,7 @@ export default function Home() {
 
         {/* Navigation */}
         <nav className="absolute top-0 left-0 right-0 flex items-center justify-between px-8 md:px-12 py-8 z-10">
-          <Image src="https://s3.ap-southeast-2.wasabisys.com/adventistcommunityservices/wordandsong/logo.png" alt="Word & Song Sabbatical" width={220} height={147} className="w-36 md:w-52 object-contain" priority />
+          <Image src="https://s3.ap-southeast-2.wasabisys.com/adventistcommunityservices/wordandsong/logo.png" alt="Word & Song Sabbatical" width={220} height={147} className="w-16 md:w-20 object-contain" priority />
           <a
             href="#"
             className="hidden sm:inline-block border border-white/60 text-white font-sans text-[11px] tracking-[0.2em] uppercase px-5 py-2.5 hover:bg-white/10 transition-colors"
