@@ -484,45 +484,35 @@ export default function Home() {
 
       {/* ═══════════════ APPLICATION FORM ═══════════════ */}
       <section id="apply" className="bg-cream py-16 md:py-24 px-6 md:px-12">
-        <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+        <div className="max-w-xl mx-auto">
 
-          {/* Left — video */}
-          <div className="sticky top-8">
-            <video
-              className="w-full object-cover shadow-xl"
-              autoPlay
-              muted
-              loop
-              playsInline
-            >
+          {/* Video above form */}
+          <div className="mb-10 shadow-xl overflow-hidden">
+            <video className="w-full object-cover" autoPlay muted loop playsInline>
               <source src="https://s3.ap-southeast-2.wasabisys.com/adventistcommunityservices/wordandsong/koivikko-rooms.mp4" type="video/mp4" />
             </video>
           </div>
 
-          {/* Right — form */}
-          <div>
-            <p className="font-serif text-[19px] italic text-gray-500 text-center leading-relaxed mb-6">
-              The invitation is simple.
-            </p>
-            <p className="font-serif text-[22px] text-charcoal text-center leading-relaxed mb-8">
-              Come away.<br />
-              Rest a while.<br />
-              Rediscover what Sabbath was meant to be.
-            </p>
-            <div className="flex items-center justify-center gap-4 mb-10">
-              <span className="block w-10 h-[1px] bg-charcoal/20" />
-              <h2 className="font-serif text-3xl md:text-[38px] text-charcoal text-center">
-                Reserve Your Place
-              </h2>
-              <span className="block w-10 h-[1px] bg-charcoal/20" />
-            </div>
-            <p className="font-serif text-gray-500 text-center text-[18px] mb-10">
-              Spaces are limited. Applications close April 30, 2026.
-            </p>
-
-            <ApplicationForm />
+          <p className="font-serif text-[19px] italic text-gray-500 text-center leading-relaxed mb-6">
+            The invitation is simple.
+          </p>
+          <p className="font-serif text-[22px] text-charcoal text-center leading-relaxed mb-8">
+            Come away.<br />
+            Rest a while.<br />
+            Rediscover what Sabbath was meant to be.
+          </p>
+          <div className="flex items-center justify-center gap-4 mb-10">
+            <span className="block w-10 h-[1px] bg-charcoal/20" />
+            <h2 className="font-serif text-3xl md:text-[38px] text-charcoal text-center">
+              Reserve Your Place
+            </h2>
+            <span className="block w-10 h-[1px] bg-charcoal/20" />
           </div>
+          <p className="font-serif text-gray-500 text-center text-[18px] mb-10">
+            Spaces are limited. Applications close April 30, 2026.
+          </p>
 
+          <ApplicationForm />
         </div>
       </section>
 
