@@ -26,7 +26,7 @@ export default function DashboardPage() {
       {/* Header */}
       <header className="bg-forest px-6 md:px-10 py-5 flex items-center justify-between">
         <div className="flex items-center gap-4">
-          <Image src="/images/logo.png" alt="Word & Song" width={120} height={80} className="w-24 object-contain" />
+          <Image src="https://s3.ap-southeast-2.wasabisys.com/adventistcommunityservices/wordandsong/logo.png" alt="Word & Song" width={120} height={80} className="w-24 object-contain" />
           <div className="border-l border-white/20 pl-4">
             <p className="font-sans text-[10px] tracking-[0.25em] uppercase text-white/60">Admin</p>
             <p className="font-sans text-[13px] tracking-[0.15em] uppercase text-white">Registrations</p>

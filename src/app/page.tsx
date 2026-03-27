@@ -155,7 +155,7 @@ export default function Home() {
 
         {/* Navigation */}
         <nav className="absolute top-0 left-0 right-0 flex items-center justify-between px-8 md:px-12 py-8 z-10">
-          <Image src="/images/logo.png" alt="Word & Song Sabbatical" width={220} height={147} className="w-36 md:w-52 object-contain" priority />
+          <Image src="https://s3.ap-southeast-2.wasabisys.com/adventistcommunityservices/wordandsong/logo.png" alt="Word & Song Sabbatical" width={220} height={147} className="w-36 md:w-52 object-contain" priority />
           <a
             href="#"
             className="hidden sm:inline-block border border-white/60 text-white font-sans text-[11px] tracking-[0.2em] uppercase px-5 py-2.5 hover:bg-white/10 transition-colors"
@@ -167,7 +167,7 @@ export default function Home() {
         {/* Hero Content */}
         <div className="relative z-10 text-center text-white px-4 max-w-3xl">
           <Image
-            src="/images/logo.png"
+            src="https://s3.ap-southeast-2.wasabisys.com/adventistcommunityservices/wordandsong/logo.png"
             alt="Word & Song Sabbatical"
             width={580}
             height={159}
@@ -510,7 +510,7 @@ export default function Home() {
 
       {/* ═══════════════ FOOTER ═══════════════ */}
       <footer className="bg-forest py-12 px-6 text-center">
-        <Image src="/images/logo.png" alt="Word & Song Sabbatical" width={180} height={120} className="w-28 md:w-36 object-contain mx-auto mb-4" />
+        <Image src="https://s3.ap-southeast-2.wasabisys.com/adventistcommunityservices/wordandsong/logo.png" alt="Word & Song Sabbatical" width={180} height={120} className="w-28 md:w-36 object-contain mx-auto mb-4" />
         <p className="font-serif text-white/80 text-[16px] mb-2">
           Word &amp; Song Sabbatical &bull; June 8–18, 2026 &bull; Mikkeli, Finland
         </p>

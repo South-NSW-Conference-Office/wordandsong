@@ -34,7 +34,7 @@ export default function LoginPage() {
     <main className="min-h-screen bg-cream flex items-center justify-center px-4 font-serif">
       <div className="w-full max-w-sm">
         <div className="text-center mb-8">
-          <Image src="/images/logo.png" alt="Word & Song" width={180} height={120} className="w-32 object-contain mx-auto mb-6" />
+          <Image src="https://s3.ap-southeast-2.wasabisys.com/adventistcommunityservices/wordandsong/logo.png" alt="Word & Song" width={180} height={120} className="w-32 object-contain mx-auto mb-6" />
           <h1 className="text-2xl text-charcoal mb-1">Dashboard</h1>
           <p className="font-sans text-[12px] tracking-[0.2em] uppercase text-charcoal/50">Registrations</p>
         </div>
