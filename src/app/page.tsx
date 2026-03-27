@@ -1,4 +1,6 @@
 import Image from "next/image";
+import ApplicationForm from "@/components/ApplicationForm";
+import { CheckIcon } from "@/components/icons";
 
 /* ─── SVG Icon Components ─── */
 
@@ -107,14 +109,6 @@ function HandsIcon() {
   );
 }
 
-function CheckIcon() {
-  return (
-    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-      <path d="M3 8l3.5 3.5L13 5" stroke="#4a7a4a" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
 /* ─── Decorative Divider ─── */
 
 function LineDivider() {
@@ -127,7 +121,7 @@ function LineDivider() {
   );
 }
 
-function SectionDivider({ text, light = false }: { text: string; light?: boolean }) { // eslint-disable-line @typescript-eslint/no-unused-vars
+function SectionDivider({ text, light = false }: { text: string; light?: boolean }) {
   const lineColor = light ? "bg-white/40" : "bg-charcoal/20";
   const textColor = light ? "text-white" : "text-charcoal";
   return (
@@ -214,7 +208,7 @@ export default function Home() {
               playsInline
               poster="/images/banner.jpeg"
             >
-              <source src="https://s3.ap-southeast-2.wasabisys.com/adventistcommunityservices/wordandsong/koivikko-rooms.mp4" type="video/mp4" />
+              <source src="https://s3.ap-southeast-2.wasabisys.com/adventistcommunityservices/wordandsong/wordandsong-hero.mp4" type="video/mp4" />
             </video>
           </div>
         </div>
@@ -243,16 +237,19 @@ export default function Home() {
             {/* Icons Row */}
             <div className="grid grid-cols-5 gap-2 mt-8">
               {[
-                { icon: <BookIcon />, label: "Bible Study" },
-                { icon: <TreesIcon />, label: "Nature Walks" },
-                { icon: <MusicIcon />, label: "Evening Singalongs" },
-                { icon: <WheatIcon />, label: "Plant-Based Meals" },
-                { icon: <HandsIcon />, label: "Massage & Rest" },
+                { icon: <BookIcon />, label: "Bible Study", desc: "Unhurried, thoughtful time in Scripture" },
+                { icon: <TreesIcon />, label: "Nature Walks", desc: "Forests, lakes, and space to breathe" },
+                { icon: <MusicIcon />, label: "Evening Singalongs", desc: "Worship together, not through a screen" },
+                { icon: <WheatIcon />, label: "Plant-Based Meals", desc: "Nourishing, simple, prepared with care" },
+                { icon: <HandsIcon />, label: "Massage & Rest", desc: "Optional treatments and true stillness" },
               ].map((item) => (
                 <div key={item.label} className="flex flex-col items-center text-center">
                   {item.icon}
                   <span className="font-sans text-[12px] sm:text-[13px] tracking-wide uppercase mt-2 text-charcoal/70">
                     {item.label}
+                  </span>
+                  <span className="font-serif text-[12px] text-gray-400 mt-1 leading-snug hidden sm:block">
+                    {item.desc}
                   </span>
                 </div>
               ))}
@@ -326,6 +323,63 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ═══════════════ WHO THIS IS FOR ═══════════════ */}
+      <section id="who" className="bg-white py-16 md:py-24 px-6 md:px-12">
+        <div className="max-w-2xl mx-auto text-center">
+          <SectionDivider text="Who This Is For" />
+          <p className="font-serif text-[19px] leading-relaxed text-gray-600 mb-8">
+            This Sabbatical is designed for those who feel the need to come aside for a while.
+          </p>
+          <p className="font-serif text-[19px] leading-relaxed text-gray-500 italic mb-10">
+            For people carrying full lives —<br />
+            responsibility, work, ministry, family —<br />
+            and sensing the invitation to slow down.
+          </p>
+          <p className="font-sans text-[11px] tracking-[0.25em] uppercase text-charcoal/50 mb-6">It&apos;s especially suited for</p>
+          <ul className="space-y-3 text-left max-w-sm mx-auto mb-10">
+            {[
+              "Couples wanting to reconnect with God and each other",
+              "Professionals needing space to recalibrate",
+              "Ministry leaders seeking renewal",
+              "Retirees longing for meaningful community",
+            ].map((item) => (
+              <li key={item} className="flex items-start gap-3 font-serif text-[17px] text-gray-600">
+                <span className="text-forest mt-0.5">—</span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="font-serif text-[17px] italic text-gray-400 leading-relaxed">
+            You don&apos;t need to be in burnout to come.<br />
+            But you do need to be willing to pause.
+          </p>
+        </div>
+      </section>
+
+      {/* ═══════════════ WHAT MAKES THIS DIFFERENT ═══════════════ */}
+      <section id="different" className="bg-forest py-16 md:py-24 px-6 md:px-12">
+        <div className="max-w-2xl mx-auto text-center">
+          <div className="flex items-center justify-center gap-4 mb-12">
+            <span className="block w-16 h-[1px] bg-white/30" />
+            <h2 className="font-serif text-3xl md:text-[38px] text-white">What Makes This Different</h2>
+            <span className="block w-16 h-[1px] bg-white/30" />
+          </div>
+          <p className="font-serif text-[22px] text-gold italic mb-8">This is not a conference.</p>
+          <p className="font-serif text-white/80 text-[19px] leading-relaxed mb-4">
+            There are no packed schedules.<br />
+            No pressure to keep up.
+          </p>
+          <p className="font-serif text-white/80 text-[19px] leading-relaxed mb-10">
+            Instead, we&apos;ve created a gentle rhythm<br />
+            where Scripture, rest, and community can take root.
+          </p>
+          <p className="font-serif text-white text-[20px] leading-relaxed font-medium">
+            You won&apos;t just learn about Sabbath.<br />
+            You&apos;ll experience it.
+          </p>
+        </div>
+      </section>
+
       {/* ═══════════════ DAILY RHYTHM ═══════════════ */}
       <section id="rhythm" className="bg-forest py-16 md:py-24 px-6 md:px-12">
         <div className="max-w-4xl mx-auto">
@@ -340,15 +394,15 @@ export default function Home() {
             {[
               {
                 title: "Morning",
-                desc: "Scripture & Prayer with gentle worship",
+                desc: "Scripture & prayer with gentle worship",
               },
               {
                 title: "Afternoon",
-                desc: "Rest / Nature walks / Optional massage",
+                desc: "Rest, nature walks, optional massage",
               },
               {
                 title: "Evening",
-                desc: "Dinner together, Singalong & reflection",
+                desc: "Dinner together, singalong & reflection",
               },
             ].map((period) => (
               <div key={period.title}>
@@ -360,78 +414,105 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ═══════════════ PRACTICAL DETAILS & WHAT'S INCLUDED ═══════════════ */}
+      <section id="details" className="bg-cream py-16 md:py-24 px-6 md:px-12">
+        <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-16">
+          {/* Practical Details */}
+          <div>
+            <SectionDivider text="Practical Details" />
+            <dl className="space-y-5">
+              {[
+                { label: "Dates", value: "June 8–18, 2026" },
+                { label: "Location", value: "Koivikko, Mikkeli, Finland" },
+                { label: "Nearest Airport", value: "Helsinki (HEL) — travel details provided after registration" },
+                { label: "Group Size", value: "Limited to 40 participants" },
+                { label: "Meals", value: "Fully plant-based, prepared on-site" },
+              ].map((item) => (
+                <div key={item.label}>
+                  <dt className="font-sans text-[11px] tracking-[0.2em] uppercase text-charcoal/50 mb-0.5">{item.label}</dt>
+                  <dd className="font-serif text-[18px] text-charcoal">{item.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+
+          {/* What's Included */}
+          <div>
+            <SectionDivider text="What's Included" />
+            <ul className="space-y-2.5 mb-8">
+              {[
+                "Accommodation for 10 days",
+                "All meals",
+                "Full program (Bible study, worship, evening singing)",
+                "Access to nature and facilities",
+                "Community experience",
+              ].map((f) => (
+                <li key={f} className="flex items-start gap-2 font-serif text-[17px] text-gray-600">
+                  <CheckIcon />
+                  <span>{f}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="font-sans text-[11px] tracking-[0.2em] uppercase text-charcoal/50 mb-3">Not Included</p>
+            <ul className="space-y-2">
+              {[
+                "Flights to Finland",
+                "Personal expenses",
+                "Optional massage treatments",
+              ].map((f) => (
+                <li key={f} className="flex items-start gap-2 font-serif text-[17px] text-gray-400">
+                  <span className="mt-0.5">–</span>
+                  <span>{f}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* ═══════════════ YOUR HOSTS ═══════════════ */}
+      <section id="hosts" className="bg-white py-16 md:py-24 px-6 md:px-12">
+        <div className="max-w-2xl mx-auto text-center">
+          <SectionDivider text="Your Hosts" />
+          <p className="font-serif text-[19px] leading-relaxed text-gray-600 mb-6">
+            This Sabbatical is hosted by the Word and Song team.
+          </p>
+          <p className="font-serif text-[19px] leading-relaxed text-gray-600 mb-4">
+            <strong className="text-charcoal font-semibold">Sandra Entermann</strong> will lead evening worship and music.
+          </p>
+          <p className="font-serif text-[19px] leading-relaxed text-gray-600 mb-10">
+            <strong className="text-charcoal font-semibold">Levi and Braedan</strong> will guide Scripture sessions and spiritual reflection.
+          </p>
+          <p className="font-serif text-[18px] italic text-gray-400 leading-relaxed">
+            Together, they create spaces where people can slow down<br />
+            and encounter God in a meaningful way.
+          </p>
+        </div>
+      </section>
+
       {/* ═══════════════ APPLICATION FORM ═══════════════ */}
       <section id="apply" className="bg-cream py-16 md:py-24 px-6 md:px-12">
         <div className="max-w-xl mx-auto">
-          <h2 className="font-serif text-3xl md:text-[38px] text-charcoal text-center mb-3">
-            Reserve Your Place
-          </h2>
+          <p className="font-serif text-[19px] italic text-gray-500 text-center leading-relaxed mb-6">
+            The invitation is simple.
+          </p>
+          <p className="font-serif text-[22px] text-charcoal text-center leading-relaxed mb-8">
+            Come away.<br />
+            Rest a while.<br />
+            Rediscover what Sabbath was meant to be.
+          </p>
+          <div className="flex items-center justify-center gap-4 mb-10">
+            <span className="block w-10 h-[1px] bg-charcoal/20" />
+            <h2 className="font-serif text-3xl md:text-[38px] text-charcoal text-center">
+              Reserve Your Place
+            </h2>
+            <span className="block w-10 h-[1px] bg-charcoal/20" />
+          </div>
           <p className="font-serif text-gray-500 text-center text-[18px] mb-10">
             Spaces are limited. Applications close April 30, 2026.
           </p>
 
-          <form className="space-y-5" action="#">
-            <div>
-              <label className="block font-sans text-[13px] tracking-[0.15em] uppercase text-charcoal/70 mb-1.5">
-                Full Name
-              </label>
-              <input
-                type="text"
-                name="name"
-                required
-                className="w-full border border-gray-300 bg-white px-4 py-3 font-serif text-[17px] text-charcoal focus:outline-none focus:border-forest transition-colors"
-              />
-            </div>
-            <div>
-              <label className="block font-sans text-[13px] tracking-[0.15em] uppercase text-charcoal/70 mb-1.5">
-                Email Address
-              </label>
-              <input
-                type="email"
-                name="email"
-                required
-                className="w-full border border-gray-300 bg-white px-4 py-3 font-serif text-[17px] text-charcoal focus:outline-none focus:border-forest transition-colors"
-              />
-            </div>
-            <div>
-              <label className="block font-sans text-[13px] tracking-[0.15em] uppercase text-charcoal/70 mb-1.5">
-                Phone Number
-              </label>
-              <input
-                type="tel"
-                name="phone"
-                className="w-full border border-gray-300 bg-white px-4 py-3 font-serif text-[17px] text-charcoal focus:outline-none focus:border-forest transition-colors"
-              />
-            </div>
-            <div>
-              <label className="block font-sans text-[13px] tracking-[0.15em] uppercase text-charcoal/70 mb-1.5">
-                Room Preference
-              </label>
-              <select
-                name="room"
-                className="w-full border border-gray-300 bg-white px-4 py-3 font-serif text-[17px] text-charcoal focus:outline-none focus:border-forest transition-colors appearance-none"
-              >
-                <option value="shared">Shared Room — €990</option>
-                <option value="private">Private Room — €1300</option>
-              </select>
-            </div>
-            <div>
-              <label className="block font-sans text-[13px] tracking-[0.15em] uppercase text-charcoal/70 mb-1.5">
-                How did you hear about this retreat?
-              </label>
-              <textarea
-                name="referral"
-                rows={3}
-                className="w-full border border-gray-300 bg-white px-4 py-3 font-serif text-[17px] text-charcoal focus:outline-none focus:border-forest transition-colors resize-none"
-              />
-            </div>
-            <button
-              type="submit"
-              className="w-full bg-forest text-white font-sans text-[12px] tracking-[0.2em] uppercase py-4 hover:bg-forest/90 transition-colors mt-2"
-            >
-              Submit Application
-            </button>
-          </form>
+          <ApplicationForm />
         </div>
       </section>
 

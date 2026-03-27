@@ -1,0 +1,68 @@
+import nodemailer from 'nodemailer';
+import type { Registration } from './types';
+
+const transporter = nodemailer.createTransport({
+  host: process.env.SMTP_HOST,
+  port: Number(process.env.SMTP_PORT ?? 587),
+  secure: false,
+  auth: {
+    user: process.env.SMTP_USER,
+    pass: process.env.SMTP_PASS,
+  },
+});
+
+const NOTIFY_TO = 'wordandsong@outlook.com';
+const FROM = process.env.SMTP_FROM ?? process.env.SMTP_USER;
+
+export async function sendRegistrationNotification(r: Registration) {
+  const roomLabel = r.room === 'private' ? 'Private Room — €1300' : 'Shared Room — €990';
+
+  await transporter.sendMail({
+    from: FROM,
+    to: NOTIFY_TO,
+    subject: `New Application — ${r.name}`,
+    html: `
+      <div style="font-family: Georgia, serif; max-width: 600px; margin: 0 auto; color: #2c2c2c;">
+        <div style="background: #3a5a3a; padding: 24px 32px;">
+          <p style="margin: 0; font-family: sans-serif; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.6);">Word & Song Sabbatical</p>
+          <h1 style="margin: 6px 0 0; font-size: 22px; color: #fff; font-weight: normal;">New Registration</h1>
+        </div>
+
+        <div style="background: #faf8f4; padding: 32px;">
+          <table style="width: 100%; border-collapse: collapse;">
+            ${[
+              ['Name', r.name],
+              ['Email', r.email],
+              ['Phone', r.phone || '—'],
+              ['Country', r.country],
+              ['Room', roomLabel],
+              ['How they heard', r.referral || '—'],
+              ['Submitted', new Date(r.submittedAt).toLocaleString('en-GB', { dateStyle: 'long', timeStyle: 'short' })],
+            ]
+              .map(
+                ([label, value]) => `
+              <tr>
+                <td style="padding: 10px 0; font-family: sans-serif; font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: #888; width: 140px; vertical-align: top;">${label}</td>
+                <td style="padding: 10px 0; font-size: 17px; color: #2c2c2c; border-bottom: 1px solid #e8e4dc;">${value}</td>
+              </tr>`
+              )
+              .join('')}
+          </table>
+
+          <div style="margin-top: 28px;">
+            <a href="${process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'}/dashboard"
+               style="display: inline-block; background: #3a5a3a; color: #fff; font-family: sans-serif; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; padding: 12px 24px; text-decoration: none;">
+              View Dashboard
+            </a>
+          </div>
+        </div>
+
+        <div style="padding: 16px 32px; text-align: center;">
+          <p style="font-family: sans-serif; font-size: 11px; color: #aaa; margin: 0;">
+            Word &amp; Song Sabbatical &bull; June 8–18, 2026 &bull; Mikkeli, Finland
+          </p>
+        </div>
+      </div>
+    `,
+  });
+}

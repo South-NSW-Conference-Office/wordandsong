@@ -1,0 +1,62 @@
+import fs from 'fs';
+import path from 'path';
+import type { Registration } from './types';
+
+
+const DATA_FILE = path.join(process.cwd(), 'data', 'registrations.json');
+
+function readAll(): Registration[] {
+  try {
+    return JSON.parse(fs.readFileSync(DATA_FILE, 'utf-8'));
+  } catch (err: unknown) {
+    if ((err as NodeJS.ErrnoException).code === 'ENOENT') {
+      fs.mkdirSync(path.dirname(DATA_FILE), { recursive: true });
+      fs.writeFileSync(DATA_FILE, '[]');
+      return [];
+    }
+    throw err;
+  }
+}
+
+function writeAll(data: Registration[]) {
+  fs.writeFileSync(DATA_FILE, JSON.stringify(data, null, 2));
+}
+
+export function getRegistrations(): Registration[] {
+  try {
+    return readAll();
+  } catch {
+    return [];
+  }
+}
+
+export function saveRegistration(
+  data: Omit<Registration, 'id' | 'submittedAt' | 'status'>
+): Registration {
+  const all = readAll();
+  const registration: Registration = {
+    ...data,
+    id: crypto.randomUUID(),
+    submittedAt: new Date().toISOString(),
+    status: 'pending',
+  };
+  writeAll([...all, registration]);
+  return registration;
+}
+
+export function updateRegistrationStatus(id: string, status: Registration['status']): boolean {
+  const all = readAll();
+  const idx = all.findIndex((r) => r.id === id);
+  if (idx === -1) return false;
+  all[idx].status = status;
+  writeAll(all);
+  return true;
+}
+
+export function deleteRegistration(id: string): boolean {
+  const all = readAll();
+  const filtered = all.filter((r) => r.id !== id);
+  if (filtered.length === all.length) return false;
+  writeAll(filtered);
+  return true;
+}
