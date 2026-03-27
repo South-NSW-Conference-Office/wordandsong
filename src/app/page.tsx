@@ -1,6 +1,7 @@
 import Image from "next/image";
 import ApplicationForm from "@/components/ApplicationForm";
 import { CheckIcon } from "@/components/icons";
+import HeroVideo from "@/components/HeroVideo";
 
 /* ─── SVG Icon Components ─── */
 
@@ -200,16 +201,7 @@ export default function Home() {
       <div className="relative z-20 -mt-20 lg:-mt-40 px-6 md:px-12 lg:px-20 mb-0">
         <div className="max-w-6xl mx-auto">
           <div className="bg-white border border-gray-200 shadow-xl overflow-hidden">
-            <video
-              className="w-full aspect-video object-cover"
-              autoPlay
-              muted
-              loop
-              playsInline
-              poster="/images/banner.jpeg"
-            >
-              <source src="https://s3.ap-southeast-2.wasabisys.com/adventistcommunityservices/wordandsong/wordandsong-hero.mp4" type="video/mp4" />
-            </video>
+            <HeroVideo />
           </div>
         </div>
       </div>
