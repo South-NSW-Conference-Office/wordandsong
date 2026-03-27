@@ -167,7 +167,7 @@ export default function Home() {
         {/* Hero Content */}
         <div className="relative z-10 text-center text-white px-4 max-w-3xl">
           <Image
-            src="https://s3.ap-southeast-2.wasabisys.com/adventistcommunityservices/wordandsong/logo.png"
+            src="/images/logo.png"
             alt="Word & Song Sabbatical"
             width={580}
             height={159}
