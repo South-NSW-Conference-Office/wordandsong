@@ -19,6 +19,15 @@ const config: Config = {
         serif: ["var(--font-cormorant)", "serif"],
         sans: ["var(--font-montserrat)", "sans-serif"],
       },
+      keyframes: {
+        'fade-in': {
+          from: { opacity: '0', transform: 'scale(0.96)' },
+          to: { opacity: '1', transform: 'scale(1)' },
+        },
+      },
+      animation: {
+        'fade-in': 'fade-in 0.2s ease-out',
+      },
     },
   },
   plugins: [],
