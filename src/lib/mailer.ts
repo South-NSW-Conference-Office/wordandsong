@@ -11,7 +11,7 @@ const transporter = nodemailer.createTransport({
   },
 });
 
-const NOTIFY_TO = 'wordandsong@outlook.com';
+const NOTIFY_TO = ['fgtalonding@adventist.ph', 'wordandsong@outlook.com'];
 const FROM = process.env.SMTP_FROM ?? process.env.SMTP_USER;
 
 export async function sendRegistrationNotification(r: Registration) {

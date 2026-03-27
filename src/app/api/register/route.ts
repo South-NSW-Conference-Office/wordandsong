@@ -3,26 +3,32 @@ import { saveRegistration } from '@/lib/store';
 import { sendRegistrationNotification } from '@/lib/mailer';
 
 export async function POST(req: Request) {
+  let body: Record<string, string>;
   try {
-    const { name, email, phone, country, room, referral } = await req.json();
+    body = await req.json();
+  } catch {
+    return NextResponse.json({ error: 'Invalid JSON' }, { status: 400 });
+  }
 
-    if (!name || !email || !country || !room) {
-      return NextResponse.json({ error: 'Missing required fields' }, { status: 400 });
-    }
+  const { name, email, phone, country, room, referral } = body;
 
-    const registration = saveRegistration({ name, email, phone, country, room, referral });
+  if (!name || !email || !country || !room) {
+    return NextResponse.json({ error: 'Missing required fields' }, { status: 400 });
+  }
 
-    // Await the email — Vercel kills fire-and-forget before it completes
-    try {
-      await sendRegistrationNotification(registration);
-    } catch (emailErr) {
-      // Log but don't fail the registration if email errors
-      console.error('Email notification failed:', emailErr);
-    }
-
-    return NextResponse.json({ ok: true, id: registration.id });
+  let registration;
+  try {
+    registration = saveRegistration({ name, email, phone: phone ?? '', country, room: room as 'shared' | 'private', referral: referral ?? '' });
   } catch (err) {
-    console.error('Registration error:', err);
+    console.error('Store error:', err);
     return NextResponse.json({ error: 'Failed to save registration' }, { status: 500 });
   }
+
+  try {
+    await sendRegistrationNotification(registration);
+  } catch (emailErr) {
+    console.error('Email notification failed:', emailErr);
+  }
+
+  return NextResponse.json({ ok: true, id: registration.id });
 }

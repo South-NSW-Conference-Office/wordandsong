@@ -3,7 +3,10 @@ import path from 'path';
 import type { Registration } from './types';
 
 
-const DATA_FILE = path.join(process.cwd(), 'data', 'registrations.json');
+// Vercel's project dir is read-only — use /tmp in production
+const DATA_FILE = process.env.VERCEL
+  ? '/tmp/registrations.json'
+  : path.join(process.cwd(), 'data', 'registrations.json');
 
 function readAll(): Registration[] {
   try {
