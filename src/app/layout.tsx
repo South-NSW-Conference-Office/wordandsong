@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Great_Vibes, Cormorant_Garamond, Montserrat } from "next/font/google";
+import { GoogleAnalytics } from "@next/third-parties/google";
 import "./globals.css";
 
 const greatVibes = Great_Vibes({
@@ -39,6 +40,7 @@ export default function RootLayout({
       >
         {children}
       </body>
+      <GoogleAnalytics gaId="G-21XBGB00BD" />
     </html>
   );
 }
