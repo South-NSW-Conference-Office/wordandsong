@@ -1,5 +1,4 @@
 import Image from "next/image";
-import ApplicationForm from "@/components/ApplicationForm";
 import { CheckIcon } from "@/components/icons";
 import HeroVideo from "@/components/HeroVideo";
 
@@ -512,7 +511,16 @@ export default function Home() {
             Spaces are limited. Applications close April 30, 2026.
           </p>
 
-          <ApplicationForm />
+          <div className="bg-white border border-gray-200 shadow-xl overflow-hidden">
+            <iframe
+              src="https://docs.google.com/forms/d/e/1FAIpQLScvrE720Ox1xlkqQ-CqVaJrEc-5lLk-gV2KHbVapKc4iI_RCg/viewform?embedded=true"
+              className="w-full"
+              height={1800}
+              title="Word & Song Sabbatical Application"
+            >
+              Loading…
+            </iframe>
+          </div>
         </div>
       </section>
 
