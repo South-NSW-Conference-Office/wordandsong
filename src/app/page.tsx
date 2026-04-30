@@ -481,6 +481,40 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ═══════════════ PARTICIPANT HANDBOOK ═══════════════ */}
+      <section id="handbook" className="bg-cream py-16 md:py-24 px-6 md:px-12">
+        <div className="max-w-5xl mx-auto">
+          <div className="text-center max-w-2xl mx-auto mb-10">
+            <SectionDivider text="Participant Handbook" />
+            <h2 className="font-serif text-3xl md:text-[38px] leading-snug text-charcoal mb-4">
+              Sabbatical Participant Handbook 2026
+            </h2>
+            <p className="font-serif text-[18px] leading-relaxed text-gray-600">
+              Read through the full handbook for preparation details, travel guidance, and what to expect during your time in Finland.
+            </p>
+          </div>
+
+          <div className="bg-white border border-gray-200 shadow-xl overflow-hidden">
+            <iframe
+              src="/documents/sabbatical-participant-handbook-2026.pdf#view=FitH"
+              className="w-full h-[70vh] min-h-[520px]"
+              title="Sabbatical Participant Handbook 2026"
+            />
+          </div>
+
+          <div className="text-center mt-6">
+            <a
+              href="/documents/sabbatical-participant-handbook-2026.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-block border border-charcoal text-charcoal font-sans text-[12px] tracking-[0.2em] uppercase px-8 py-3 hover:bg-charcoal hover:text-white transition-colors"
+            >
+              Open Handbook
+            </a>
+          </div>
+        </div>
+      </section>
+
       {/* ═══════════════ APPLICATION FORM ═══════════════ */}
       <section id="apply" className="bg-cream py-16 md:py-24 px-6 md:px-12">
         <div className="max-w-xl mx-auto">
