@@ -192,6 +192,12 @@ export default function Home() {
             >
               View Details
             </a>
+            <a
+              href="#handbook"
+              className="text-white font-sans text-[12px] tracking-[0.2em] uppercase px-4 py-3 hover:text-white/70 transition-colors"
+            >
+              View Handbook
+            </a>
           </div>
         </div>
       </section>
