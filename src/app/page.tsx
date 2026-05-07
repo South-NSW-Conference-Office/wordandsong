@@ -548,7 +548,7 @@ export default function Home() {
             <span className="block w-10 h-[1px] bg-charcoal/20" />
           </div>
           <p className="font-serif text-gray-500 text-center text-[18px] mb-10">
-            Spaces are limited. Applications close April 30, 2026.
+            Spaces are limited. Applications close May 31, 2026.
           </p>
 
           <div className="bg-white border border-gray-200 shadow-xl overflow-hidden">
