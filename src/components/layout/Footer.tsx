@@ -1,0 +1,65 @@
+import Image from "next/image";
+import Link from "next/link";
+import { navItems, site } from "@/content/site";
+import { NewsletterSignup } from "@/components/blocks/NewsletterSignup";
+
+export function Footer() {
+  return (
+    <footer className="bg-forest text-white">
+      <div className="max-w-6xl mx-auto px-6 md:px-12 py-14 grid gap-10 md:grid-cols-3">
+        <div>
+          <Image
+            src="/images/logo.png"
+            alt="Word & Song"
+            width={580}
+            height={159}
+            className="w-40 object-contain brightness-0 invert opacity-90"
+          />
+          <p className="font-serif italic text-white/80 mt-4 text-lg leading-relaxed">
+            Come to Jesus. Find rest.
+          </p>
+        </div>
+
+        <nav className="grid grid-cols-2 gap-x-8 gap-y-3 content-start">
+          {navItems.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="font-sans text-[11px] tracking-[0.2em] uppercase text-white/70 hover:text-white transition-colors"
+            >
+              {item.label}
+            </Link>
+          ))}
+          <a
+            href={site.social.youtube}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-sans text-[11px] tracking-[0.2em] uppercase text-white/70 hover:text-white transition-colors"
+          >
+            YouTube
+          </a>
+          <a
+            href={site.social.facebook}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-sans text-[11px] tracking-[0.2em] uppercase text-white/70 hover:text-white transition-colors"
+          >
+            Facebook
+          </a>
+        </nav>
+
+        <div>
+          <p className="font-sans text-[11px] tracking-[0.25em] uppercase text-white/70 mb-4">
+            Join the Journey
+          </p>
+          <NewsletterSignup compact />
+        </div>
+      </div>
+      <div className="border-t border-white/15 py-6 text-center">
+        <p className="font-sans text-[10px] tracking-[0.2em] uppercase text-white/50">
+          &copy; {new Date().getFullYear()} Word &amp; Song. All rights reserved.
+        </p>
+      </div>
+    </footer>
+  );
+}

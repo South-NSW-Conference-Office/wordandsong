@@ -23,9 +23,12 @@ const montserrat = Montserrat({
 });
 
 export const metadata: Metadata = {
-  title: "Word & Song Sabbatical — Koivikko, Finland",
+  title: {
+    default: "Word & Song — Rest in Jesus",
+    template: "%s — Word & Song",
+  },
   description:
-    "A 10-day retreat to rest, renew & encounter Jesus. June 8–18, 2026 in Mikkeli, Finland.",
+    "Word & Song helps people discover the rest of Jesus through worship, Scripture, and the gift of Sabbath.",
 };
 
 export default function RootLayout({

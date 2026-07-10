@@ -1,6 +1,13 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import { CheckIcon } from "@/components/icons";
 import HeroVideo from "@/components/HeroVideo";
+
+export const metadata: Metadata = {
+  title: "Find Rest",
+  description:
+    "A 10-day retreat to rest, renew & encounter Jesus. June 8–18, 2026 in Koivikko, Mikkeli, Finland.",
+};
 
 /* ─── SVG Icon Components ─── */
 
@@ -137,73 +144,46 @@ function SectionDivider({ text, light = false }: { text: string; light?: boolean
 
 export default function Home() {
   return (
-    <main className="font-serif">
+    <div className="font-serif">
       {/* ═══════════════ HERO SECTION ═══════════════ */}
-      <section id="hero" className="relative min-h-[90vh] flex items-center justify-center overflow-hidden">
-        {/* Background Image */}
+      <section id="hero" className="relative min-h-[45vh] md:min-h-[55vh] flex items-center justify-center overflow-hidden">
+        {/* Background Image — lake on desktop, nature walk on mobile */}
         <Image
           src="/images/banner.jpeg"
           alt="Finnish lake at dawn"
           fill
-          className="object-cover object-center"
+          className="object-cover object-center hidden md:block"
+          priority
+          quality={90}
+        />
+        <Image
+          src="/images/carousel/nature-walk.jpg"
+          alt="Tree-lined path in golden light"
+          fill
+          className="object-cover object-center md:hidden"
           priority
           quality={90}
         />
         {/* Overlay */}
         <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-black/20 to-black/40" />
 
-        {/* Navigation */}
-        <nav className="absolute top-0 left-0 right-0 flex items-center justify-between px-8 md:px-12 py-8 z-10">
-          <Image src="https://s3.ap-southeast-2.wasabisys.com/adventistcommunityservices/wordandsong/logo.png" alt="Word & Song Sabbatical" width={220} height={147} className="w-16 md:w-20 object-contain" priority />
+        {/* Hero Content — minimal, mirrors the Study the Bible hero */}
+        <div className="relative z-10 text-center text-white px-6 max-w-3xl">
+          <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl font-medium leading-tight">
+            Find Rest
+          </h1>
+          <LineDivider />
           <a
-            href="#"
-            className="hidden sm:inline-block border border-white/60 text-white font-sans text-[11px] tracking-[0.2em] uppercase px-5 py-2.5 hover:bg-white/10 transition-colors"
+            href="#apply"
+            className="inline-block mt-4 border border-white text-white font-sans text-[12px] tracking-[0.2em] uppercase px-8 py-3 hover:bg-white hover:text-charcoal transition-colors"
           >
-            &mdash; Back to Main Site
+            Apply Now
           </a>
-        </nav>
-
-        {/* Hero Content */}
-        <div className="relative z-10 text-center text-white px-4 max-w-3xl">
-          <Image
-            src="/images/logo.png"
-            alt="Word & Song Sabbatical"
-            width={580}
-            height={159}
-            className="w-64 sm:w-80 md:w-[480px] object-contain mx-auto mb-5"
-            priority
-          />
-          <p className="font-serif text-base sm:text-lg md:text-xl mb-3 font-light">
-            June 8–18, 2026 &bull; Koivikko, Mikkeli, Finland
-          </p>
-          <p className="font-sans text-[11px] sm:text-[13px] tracking-[0.2em] uppercase mb-8 text-white/90">
-            A 10-day retreat to rest, renew &amp; encounter Jesus
-          </p>
-          <div className="flex items-center justify-center gap-4 flex-wrap">
-            <a
-              href="#apply"
-              className="border border-white text-white font-sans text-[12px] tracking-[0.2em] uppercase px-8 py-3 hover:bg-white hover:text-charcoal transition-colors"
-            >
-              Apply Now
-            </a>
-            <a
-              href="#about"
-              className="text-white font-sans text-[12px] tracking-[0.2em] uppercase px-4 py-3 hover:text-white/70 transition-colors"
-            >
-              View Details
-            </a>
-            <a
-              href="#handbook"
-              className="text-white font-sans text-[12px] tracking-[0.2em] uppercase px-4 py-3 hover:text-white/70 transition-colors"
-            >
-              View Handbook
-            </a>
-          </div>
         </div>
       </section>
 
       {/* ═══════════════ FLOATING VIDEO CARD ═══════════════ */}
-      <div className="relative z-20 -mt-20 lg:-mt-40 px-6 md:px-12 lg:px-20 mb-0">
+      <div className="relative z-20 mt-12 md:mt-16 px-6 md:px-12 lg:px-20 mb-0">
         <div className="max-w-6xl mx-auto">
           <div className="bg-white border border-gray-200 shadow-xl overflow-hidden">
             <HeroVideo />
@@ -253,65 +233,40 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Right Column — Pricing Cards (float up over hero) */}
+          {/* Right Column — Accommodation (calm photo card, no pricing) */}
           <div className="mt-8 lg:mt-0 relative z-20">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-              {/* Shared Room */}
-              <div className="bg-white border border-gray-200 p-6 flex flex-col shadow-xl">
-                <h3 className="font-serif text-2xl text-charcoal text-center mb-2">Shared Room</h3>
-                <p className="font-serif text-[45px] font-semibold text-charcoal text-center leading-none mb-1">
-                  &euro;990
+            <div className="relative aspect-[4/5] bg-white border border-gray-200 shadow-xl overflow-hidden">
+              <Image
+                src="/images/carousel/massage-rest.jpg"
+                alt="A quiet room prepared for rest"
+                fill
+                className="object-cover"
+                quality={85}
+                sizes="(min-width: 1024px) 45vw, 100vw"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent" />
+              <div className="absolute inset-x-0 bottom-0 p-8 text-white text-center">
+                <p className="font-serif text-2xl md:text-[28px] font-medium leading-snug">
+                  A room prepared for you.
                 </p>
-                <p className="font-sans text-[13px] tracking-[0.15em] uppercase text-gray-400 text-center mb-6">
-                  &mdash; Per person &mdash;
+                <p className="font-serif italic text-[16px] text-white/85 mt-2">
+                  Shared and private rooms available &mdash; all meals and the full
+                  program included.
                 </p>
-                <ul className="space-y-2.5 mb-8 flex-1">
-                  {["Shared accommodation", "All meals included", "Full program access"].map((f) => (
-                    <li key={f} className="flex items-start gap-2 font-serif text-[17px] text-gray-600">
-                      <CheckIcon />
-                      <span>{f}</span>
-                    </li>
-                  ))}
-                </ul>
                 <a
                   href="#apply"
-                  className="block text-center border border-charcoal text-charcoal font-sans text-[12px] tracking-[0.2em] uppercase py-3 hover:bg-charcoal hover:text-white transition-colors"
+                  className="inline-block mt-5 border border-white/70 text-white font-sans text-[12px] tracking-[0.2em] uppercase px-8 py-3 hover:bg-white hover:text-charcoal transition-colors"
                 >
-                  Select
-                </a>
-              </div>
-
-              {/* Private Room */}
-              <div className="bg-white border border-gray-200 p-6 flex flex-col shadow-xl">
-                <h3 className="font-serif text-2xl text-charcoal text-center mb-2">Private Room</h3>
-                <p className="font-serif text-[45px] font-semibold text-charcoal text-center leading-none mb-1">
-                  &euro;1300
-                </p>
-                <p className="font-sans text-[13px] tracking-[0.15em] uppercase text-gray-400 text-center mb-6">
-                  &mdash; Limited rooms &mdash;
-                </p>
-                <ul className="space-y-2.5 mb-8 flex-1">
-                  {["Private accommodation", "All meals included", "Full program access"].map((f) => (
-                    <li key={f} className="flex items-start gap-2 font-serif text-[17px] text-gray-600">
-                      <CheckIcon />
-                      <span>{f}</span>
-                    </li>
-                  ))}
-                </ul>
-                <a
-                  href="#apply"
-                  className="block text-center bg-forest text-white font-sans text-[12px] tracking-[0.2em] uppercase py-3 hover:bg-forest/90 transition-colors"
-                >
-                  Select
+                  Apply Now
                 </a>
               </div>
             </div>
 
-            {/* Label below cards */}
+            {/* Label below card */}
             <div className="flex items-center justify-center gap-3 mt-6">
               <span className="block h-[1px] w-8 bg-charcoal/30" />
               <p className="font-sans text-[11px] tracking-[0.25em] uppercase text-charcoal/50">
-                Accommodation &amp; Pricing
+                Accommodation
               </p>
               <span className="block h-[1px] w-8 bg-charcoal/30" />
             </div>
@@ -564,16 +519,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ═══════════════ FOOTER ═══════════════ */}
-      <footer className="bg-forest py-12 px-6 text-center">
-        <Image src="/images/logo.png" alt="Word & Song Sabbatical" width={180} height={120} className="w-28 md:w-36 object-contain mx-auto mb-4" />
-        <p className="font-serif text-white/80 text-[16px] mb-2">
-          Word &amp; Song Sabbatical &bull; June 8–18, 2026 &bull; Mikkeli, Finland
-        </p>
-        <p className="font-sans text-white/40 text-[11px] tracking-wide">
-          &copy; 2026 All rights reserved
-        </p>
-      </footer>
-    </main>
+    </div>
   );
 }
