@@ -2,7 +2,7 @@ import { PageHero } from "@/components/blocks/PageHero";
 import { HeroCarousel } from "@/components/blocks/HeroCarousel";
 import HeroVideo from "@/components/HeroVideo";
 import { JourneyCards } from "@/components/blocks/JourneyCards";
-import { VideoGrid } from "@/components/blocks/VideoGrid";
+import { VideoList } from "@/components/blocks/VideoGrid";
 import { ImageWithText } from "@/components/blocks/ImageWithText";
 import { ScriptureQuote } from "@/components/blocks/ScriptureQuote";
 import { CtaBanner } from "@/components/blocks/CtaBanner";
@@ -69,9 +69,9 @@ export default function Home() {
       </Section>
 
       {/* Latest Teaching */}
-      <Section width="wide" band>
+      <Section width="default" band>
         <SectionDivider text="Latest Teaching" light />
-        <VideoGrid videos={latestTeaching(3)} />
+        <VideoList videos={latestTeaching(3)} light />
         <div className="text-center mt-10">
           <GhostButton href="/watch#teaching" variant="light">
             View All Teaching
@@ -85,7 +85,7 @@ export default function Home() {
           image="/images/cards/worship.jpg"
           eyebrow="Worship Music"
           title="Songs that lead to stillness."
-          cta={{ label: "Explore Worship", href: "/worship" }}
+          cta={{ label: "Explore Worship", href: "/watch#worship" }}
         >
           <p>
             Worship videos, playlists, and albums &mdash; music written and
