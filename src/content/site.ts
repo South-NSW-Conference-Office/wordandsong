@@ -4,7 +4,7 @@ export const navItems: NavItem[] = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
   { label: "Sabbatical", href: "/sabbatical" },
-  { label: "Watch", href: "/watch" },
+  { label: "Study the Bible", href: "/watch" },
   { label: "Resources", href: "/resources" },
   { label: "Events", href: "/events" },
   { label: "Support", href: "/support" },
@@ -42,7 +42,7 @@ export const heroSlides: HeroSlide[] = [
     eyebrow: "Worship",
     title: "Sing His Praise",
     caption: "Evening singalongs around Scripture and song.",
-    href: "/worship",
+    href: "/watch#worship",
     ctaLabel: "Explore Worship",
   },
   {
