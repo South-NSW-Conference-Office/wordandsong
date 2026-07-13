@@ -2,6 +2,12 @@ import Image from "next/image";
 import { GhostButton } from "@/components/ui/GhostButton";
 import { SectionDivider } from "@/components/ui/SectionDivider";
 
+// Static class strings — Tailwind cannot see interpolated ones.
+const aspects = {
+  landscape: "aspect-[4/3]",
+  portrait: "aspect-[3/4]",
+} as const;
+
 export function ImageWithText({
   image,
   eyebrow,
@@ -9,6 +15,7 @@ export function ImageWithText({
   children,
   cta,
   imageRight = false,
+  aspect = "landscape",
 }: {
   image: string;
   eyebrow?: string;
@@ -16,10 +23,11 @@ export function ImageWithText({
   children: React.ReactNode;
   cta?: { label: string; href: string };
   imageRight?: boolean;
+  aspect?: keyof typeof aspects;
 }) {
   return (
     <div className="grid md:grid-cols-2 gap-10 md:gap-16 items-center">
-      <div className={`relative aspect-[4/3] ${imageRight ? "md:order-2" : ""}`}>
+      <div className={`relative ${aspects[aspect]} ${imageRight ? "md:order-2" : ""}`}>
         <Image src={image} alt="" fill className="object-cover" quality={85} />
       </div>
       <div className={imageRight ? "md:order-1" : ""}>
