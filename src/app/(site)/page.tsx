@@ -6,6 +6,7 @@ import { VideoList } from "@/components/blocks/VideoGrid";
 import { ImageWithText } from "@/components/blocks/ImageWithText";
 import { ScriptureQuote } from "@/components/blocks/ScriptureQuote";
 import { CtaBanner } from "@/components/blocks/CtaBanner";
+import { ApplySection } from "@/components/blocks/ApplySection";
 import { NewsletterSignup } from "@/components/blocks/NewsletterSignup";
 import { GhostButton } from "@/components/ui/GhostButton";
 import { Section } from "@/components/ui/Section";
@@ -82,13 +83,13 @@ export default function Home() {
       {/* Worship Music */}
       <Section width="wide">
         <ImageWithText
-          image="/images/cards/worship.jpg"
+          image="/images/home/piano.jpg"
           eyebrow="Worship Music"
           title="Songs that lead to stillness."
-          cta={{ label: "Explore Worship", href: "/watch#worship" }}
+          cta={{ label: "Explore Worship", href: "/worship" }}
         >
           <p>
-            Worship videos, playlists, and albums &mdash; music written and
+            Sabbath Singalong and worship videos &mdash; music written and
             gathered to help you slow down and turn your heart toward Jesus.
           </p>
         </ImageWithText>
@@ -152,6 +153,9 @@ export default function Home() {
         text="If this ministry has encouraged you to experience the rest of Christ, thank you for considering partnering with us."
         cta={{ label: "Ways to Support", href: "/support" }}
       />
+
+      {/* Sabbatical application */}
+      <ApplySection />
     </>
   );
 }

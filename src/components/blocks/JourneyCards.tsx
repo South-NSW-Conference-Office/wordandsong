@@ -14,7 +14,7 @@ const cards: JourneyCard[] = [
     eyebrow: "Worship",
     title: "Watch Worship",
     detail: "Songs, playlists, and albums that turn the heart toward Jesus.",
-    href: "/watch#worship",
+    href: "/worship",
     image: "/images/cards/worship.jpg",
   },
   {
