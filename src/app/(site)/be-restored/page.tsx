@@ -26,7 +26,7 @@ export default function BeRestoredPage() {
       {/* Restoration */}
       <Section width="wide">
         <ImageWithText
-          image="/images/carousel/massage-rest.jpg"
+          image="/images/be-restored/quiet-waters.jpg"
           eyebrow="Rest"
           title="Permission to stop."
           cta={{ label: "Experience a Sabbatical", href: "/sabbatical" }}
