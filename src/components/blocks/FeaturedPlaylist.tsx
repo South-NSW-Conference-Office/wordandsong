@@ -8,7 +8,7 @@ export function FeaturedPlaylist({
   description?: string;
 }) {
   return (
-    <div className="bg-white border border-gray-200 shadow-xl">
+    <div className="bg-white border border-gray-200 shadow-xl rounded overflow-hidden">
       <div className="relative w-full aspect-video bg-charcoal">
         <iframe
           src={`https://www.youtube-nocookie.com/embed/videoseries?list=${playlistId}`}

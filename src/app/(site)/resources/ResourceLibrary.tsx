@@ -60,7 +60,7 @@ export function ResourceLibrary() {
                 key={resource.title}
                 href={resource.href}
                 target={resource.href.endsWith(".pdf") ? "_blank" : undefined}
-                className="bg-white border border-gray-200 shadow-xl p-8 block hover:border-gold transition-colors"
+                className="bg-white border border-gray-200 shadow-xl rounded p-8 block hover:border-gold transition-colors"
               >
                 <p className="font-sans text-[11px] tracking-[0.25em] uppercase text-gold mb-3">
                   {resource.type}
@@ -83,7 +83,7 @@ export function ResourceLibrary() {
           <SectionDivider text="Recommended Reading" />
           <div className="grid gap-8 md:grid-cols-3">
             {foundBooks.map((book) => (
-              <div key={book.title} className="bg-white border border-gray-200 shadow-xl p-8">
+              <div key={book.title} className="bg-white border border-gray-200 shadow-xl rounded p-8">
                 <h3 className="font-serif text-2xl font-medium leading-snug">{book.title}</h3>
                 <p className="font-sans text-[11px] tracking-[0.2em] uppercase text-charcoal/50 mt-1 mb-3">
                   {book.author}

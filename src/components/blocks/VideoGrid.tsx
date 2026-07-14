@@ -3,7 +3,7 @@ import { VideoFacade } from "./VideoFacade";
 
 export function VideoEmbed({ youtubeId, title }: { youtubeId: string; title: string }) {
   return (
-    <div className="relative w-full aspect-video bg-charcoal">
+    <div className="relative w-full aspect-video bg-charcoal rounded overflow-hidden">
       <iframe
         src={`https://www.youtube-nocookie.com/embed/${youtubeId}`}
         title={title}
@@ -27,7 +27,7 @@ export function VideoList({ videos, light = false }: { videos: Video[]; light?: 
           key={video.id}
           className="grid items-center gap-4 sm:gap-8 grid-cols-[8.5rem_1fr] sm:grid-cols-[minmax(0,17rem)_1fr] py-5 sm:py-6 md:py-8"
         >
-          <div className="w-full border border-gray-200 shadow-lg">
+          <div className="w-full border border-gray-200 shadow-lg rounded overflow-hidden">
             <VideoFacade youtubeId={video.youtubeId} title={video.title} />
           </div>
           <div>
@@ -58,7 +58,7 @@ export function VideoGrid({ videos }: { videos: Video[] }) {
   return (
     <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
       {videos.map((video) => (
-        <div key={video.id} className="bg-white border border-gray-200 shadow-xl">
+        <div key={video.id} className="bg-white border border-gray-200 shadow-xl rounded overflow-hidden">
           <VideoEmbed youtubeId={video.youtubeId} title={video.title} />
           <div className="p-5">
             <h3 className="font-serif text-xl font-medium leading-snug">{video.title}</h3>

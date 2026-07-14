@@ -15,7 +15,7 @@ export function CardGrid({ items }: { items: CardItem[] }) {
       {items.map((item) => (
         <div
           key={item.title}
-          className="bg-white border border-gray-200 shadow-xl flex flex-col"
+          className="bg-white border border-gray-200 shadow-xl rounded overflow-hidden flex flex-col"
         >
           {item.image && (
             <div className="relative aspect-[4/3]">

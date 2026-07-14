@@ -2,7 +2,7 @@ import type { Article } from "@/content/articles";
 
 export function ArticleCard({ article }: { article: Article }) {
   return (
-    <article className="bg-white border border-gray-200 shadow-xl p-8 flex flex-col">
+    <article className="bg-white border border-gray-200 shadow-xl rounded p-8 flex flex-col">
       <p className="font-sans text-[11px] tracking-[0.25em] uppercase text-gold mb-3">
         {article.category}
       </p>

@@ -40,7 +40,7 @@ export function JourneyCards() {
         <Link
           key={card.title}
           href={card.href}
-          className="group relative block aspect-square overflow-hidden border border-gray-200 shadow-xl"
+          className="group relative block aspect-square overflow-hidden rounded border border-gray-200 shadow-xl"
         >
           <Image
             src={card.image}

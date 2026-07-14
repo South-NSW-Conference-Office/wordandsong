@@ -5,7 +5,7 @@ import { GhostButton } from "@/components/ui/GhostButton";
 
 export function EventCard({ event }: { event: Event }) {
   return (
-    <div className="bg-white border border-gray-200 shadow-xl flex flex-col">
+    <div className="bg-white border border-gray-200 shadow-xl rounded overflow-hidden flex flex-col">
       {event.image && (
         <Link href={`/events/${event.slug}`} className="relative aspect-[16/9] block">
           <Image src={event.image} alt="" fill className="object-cover" quality={85} />

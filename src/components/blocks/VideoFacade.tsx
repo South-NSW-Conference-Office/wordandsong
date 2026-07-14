@@ -26,7 +26,7 @@ export function VideoFacade({
 
   if (playing) {
     return (
-      <div className="relative w-full aspect-video bg-charcoal">
+      <div className="relative w-full aspect-video bg-charcoal rounded overflow-hidden">
         <iframe
           src={`https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1`}
           title={title}
@@ -43,7 +43,7 @@ export function VideoFacade({
       type="button"
       onClick={() => setPlaying(true)}
       aria-label={`Play: ${title}`}
-      className="group relative block w-full aspect-video bg-charcoal overflow-hidden"
+      className="group relative block w-full aspect-video bg-charcoal overflow-hidden rounded"
     >
       <Image
         src={`https://i.ytimg.com/vi/${youtubeId}/hqdefault.jpg`}
