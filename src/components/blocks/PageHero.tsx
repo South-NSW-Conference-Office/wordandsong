@@ -1,6 +1,5 @@
 import Image from "next/image";
 import { GhostButton } from "@/components/ui/GhostButton";
-import { LineDivider } from "@/components/ui/SectionDivider";
 
 export function PageHero({
   image,
@@ -54,12 +53,9 @@ export function PageHero({
           {title}
         </h1>
         {subtitle && (
-          <>
-            <LineDivider />
-            <p className="font-serif text-lg md:text-[21px] text-white/90 leading-relaxed max-w-2xl mx-auto">
-              {subtitle}
-            </p>
-          </>
+          <p className="font-serif text-lg md:text-[21px] text-white/90 leading-relaxed max-w-2xl mx-auto mt-5">
+            {subtitle}
+          </p>
         )}
         {ctas.length > 0 && (
           <div className="flex flex-wrap items-center justify-center gap-4 mt-8">

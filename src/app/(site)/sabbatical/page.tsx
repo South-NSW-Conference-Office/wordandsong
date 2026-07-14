@@ -119,16 +119,6 @@ function HandsIcon() {
 
 /* ─── Decorative Divider ─── */
 
-function LineDivider() {
-  return (
-    <div className="flex items-center justify-center gap-2 my-4">
-      <span className="block w-8 h-[1px] bg-gold" />
-      <span className="block w-8 h-[1px] bg-gold" />
-      <span className="block w-8 h-[1px] bg-gold" />
-    </div>
-  );
-}
-
 function SectionDivider({ text, light = false }: { text: string; light?: boolean }) {
   const lineColor = light ? "bg-white/40" : "bg-charcoal/20";
   const textColor = light ? "text-white" : "text-charcoal";
@@ -173,10 +163,9 @@ export default function Home() {
           <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl font-medium leading-tight">
             Find Rest
           </h1>
-          <LineDivider />
           <a
             href="#apply"
-            className="inline-block mt-4 border border-white text-white font-sans text-[12px] tracking-[0.2em] uppercase px-8 py-3 hover:bg-white hover:text-charcoal transition-colors"
+            className="inline-block mt-8 border border-white text-white font-sans text-[12px] tracking-[0.2em] uppercase px-8 py-3 hover:bg-white hover:text-charcoal transition-colors"
           >
             Apply Now
           </a>
@@ -186,7 +175,7 @@ export default function Home() {
       {/* ═══════════════ FLOATING VIDEO CARD ═══════════════ */}
       <div className="relative z-20 mt-12 md:mt-16 px-6 md:px-12 lg:px-20 mb-0">
         <div className="max-w-6xl mx-auto">
-          <div className="bg-white border border-gray-200 shadow-xl overflow-hidden">
+          <div className="bg-white border border-gray-200 shadow-xl overflow-hidden rounded">
             <HeroVideo />
           </div>
         </div>
@@ -196,21 +185,11 @@ export default function Home() {
       <section id="about" className="bg-cream pt-12 pb-16 md:pb-24 px-6 md:px-12 lg:px-20">
         <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
 
-          {/* Left Column — heading, description, icons */}
+          {/* Left Column — description, icons */}
           <div>
-            {/* Heading card */}
-            <div className="bg-white border border-gray-200 shadow-xl p-8 mb-8">
-              <h2 className="font-serif text-3xl md:text-[38px] leading-snug text-charcoal">
-                Stop. Renew.<br />Continue Stronger.
-              </h2>
-            </div>
-
-            {/* Normal content below */}
             <p className="font-serif text-[19px] leading-relaxed text-gray-600 mb-6">
               Step away from the noise and rediscover true rest in Christ. Ten days of God&apos;s Word, nature, worship, and deep renewal.
             </p>
-
-            <LineDivider />
 
             {/* Icons Row */}
             <div className="grid grid-cols-5 gap-2 mt-8">
@@ -236,7 +215,7 @@ export default function Home() {
 
           {/* Right Column — Accommodation (calm photo card, no pricing) */}
           <div className="mt-8 lg:mt-0 relative z-20">
-            <div className="relative aspect-[4/5] bg-white border border-gray-200 shadow-xl overflow-hidden">
+            <div className="relative aspect-[4/5] bg-white border border-gray-200 shadow-xl overflow-hidden rounded">
               <Image
                 src="/images/carousel/massage-rest.jpg"
                 alt="A quiet room prepared for rest"
@@ -309,38 +288,25 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ═══════════════ WHAT MAKES THIS DIFFERENT ═══════════════ */}
-      <section id="different" className="bg-forest py-16 md:py-24 px-6 md:px-12">
-        <div className="max-w-2xl mx-auto text-center">
-          <div className="flex items-center justify-center gap-4 mb-12">
-            <span className="block w-16 h-[1px] bg-white/30" />
-            <h2 className="font-serif text-3xl md:text-[38px] text-white">What Makes This Different</h2>
-            <span className="block w-16 h-[1px] bg-white/30" />
-          </div>
-          <p className="font-serif text-[22px] text-gold italic mb-8">This is not a conference.</p>
-          <p className="font-serif text-white/80 text-[19px] leading-relaxed mb-4">
-            There are no packed schedules.<br />
-            No pressure to keep up.
-          </p>
-          <p className="font-serif text-white/80 text-[19px] leading-relaxed mb-10">
-            Instead, we&apos;ve created a gentle rhythm<br />
-            where Scripture, rest, and community can take root.
-          </p>
-          <p className="font-serif text-white text-[20px] leading-relaxed font-medium">
-            You won&apos;t just learn about Sabbath.<br />
-            You&apos;ll experience it.
-          </p>
-        </div>
-      </section>
-
       {/* ═══════════════ DAILY RHYTHM ═══════════════ */}
+      {/* The old "What Makes This Different" section sat directly above this one,
+          on the same green, arguing in prose that the days are unhurried. The
+          rhythm below shows it. Only its two sharpest lines survive. */}
       <section id="rhythm" className="bg-forest py-16 md:py-24 px-6 md:px-12">
         <div className="max-w-4xl mx-auto">
           {/* Title */}
-          <div className="flex items-center justify-center gap-4 mb-14">
+          <div className="flex items-center justify-center gap-4 mb-10">
             <span className="block w-16 h-[1px] bg-white/30" />
             <h2 className="font-serif text-3xl md:text-[38px] text-white text-center">Daily Rhythm</h2>
             <span className="block w-16 h-[1px] bg-white/30" />
+          </div>
+
+          <div className="max-w-2xl mx-auto text-center mb-14">
+            <p className="font-serif text-[22px] text-gold italic mb-6">This is not a conference.</p>
+            <p className="font-serif text-white text-[20px] leading-relaxed font-medium">
+              You won&apos;t just learn about Sabbath.<br />
+              You&apos;ll experience it.
+            </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-10 text-center">
@@ -456,7 +422,7 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="bg-white border border-gray-200 shadow-xl overflow-hidden">
+          <div className="bg-white border border-gray-200 shadow-xl overflow-hidden rounded">
             <iframe
               src="/documents/sabbatical-participant-handbook-2026.pdf#view=FitH"
               className="w-full h-[70vh] min-h-[520px]"

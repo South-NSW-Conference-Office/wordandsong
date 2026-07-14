@@ -1,13 +1,3 @@
-export function LineDivider() {
-  return (
-    <div className="flex items-center justify-center gap-2 my-4">
-      <span className="block w-8 h-[1px] bg-gold" />
-      <span className="block w-8 h-[1px] bg-gold" />
-      <span className="block w-8 h-[1px] bg-gold" />
-    </div>
-  );
-}
-
 export function SectionDivider({ text, light = false }: { text: string; light?: boolean }) {
   const lineColor = light ? "bg-white/40" : "bg-charcoal/20";
   const textColor = light ? "text-white" : "text-charcoal";
