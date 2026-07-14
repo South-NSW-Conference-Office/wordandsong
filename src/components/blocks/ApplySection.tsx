@@ -69,9 +69,6 @@ export function ApplySection() {
           </video>
         </div>
 
-        <p className="font-serif text-[19px] italic text-gray-500 text-center leading-relaxed mb-6">
-          The invitation is simple.
-        </p>
         <p className="font-serif text-[22px] text-charcoal text-center leading-relaxed mb-8">
           Come away.<br />
           Rest a while.<br />
