@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { CheckIcon } from "@/components/icons";
 import HeroVideo from "@/components/HeroVideo";
+import { ApplySection } from "@/components/blocks/ApplySection";
 
 export const metadata: Metadata = {
   title: "Find Rest",
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
 
 function BookIcon() {
   return (
-    <svg width="52" height="52" viewBox="0 0 56 56" fill="none" stroke="#4a5a3a" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
+    <svg width="40" height="40" viewBox="0 0 56 56" fill="none" stroke="#4a5a3a" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
       {/* Open book with spine and pages */}
       <path d="M28 44V16" />
       <path d="M28 16 C20 14 12 15 8 17 L8 44 C12 42 20 41 28 44Z" />
@@ -35,7 +36,7 @@ function BookIcon() {
 
 function TreesIcon() {
   return (
-    <svg width="52" height="52" viewBox="0 0 56 56" fill="none" stroke="#4a5a3a" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
+    <svg width="40" height="40" viewBox="0 0 56 56" fill="none" stroke="#4a5a3a" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
       {/* Tall centre tree */}
       <line x1="28" y1="46" x2="28" y2="28" />
       <polygon points="28,10 18,28 38,28" />
@@ -58,7 +59,7 @@ function TreesIcon() {
 
 function MusicIcon() {
   return (
-    <svg width="52" height="52" viewBox="0 0 56 56" fill="none" stroke="#4a5a3a" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
+    <svg width="40" height="40" viewBox="0 0 56 56" fill="none" stroke="#4a5a3a" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
       {/* Staff lines */}
       <path d="M10 24 H46" strokeWidth="0.8" opacity="0.4"/>
       <path d="M10 28 H46" strokeWidth="0.8" opacity="0.4"/>
@@ -78,7 +79,7 @@ function MusicIcon() {
 
 function WheatIcon() {
   return (
-    <svg width="52" height="52" viewBox="0 0 56 56" fill="none" stroke="#4a5a3a" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
+    <svg width="40" height="40" viewBox="0 0 56 56" fill="none" stroke="#4a5a3a" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
       {/* Main stem */}
       <path d="M28 48 L28 12" />
       {/* Wheat head top */}
@@ -100,7 +101,7 @@ function WheatIcon() {
 
 function HandsIcon() {
   return (
-    <svg width="52" height="52" viewBox="0 0 56 56" fill="none" stroke="#4a5a3a" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
+    <svg width="40" height="40" viewBox="0 0 56 56" fill="none" stroke="#4a5a3a" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
       {/* Left hand */}
       <path d="M10 40 C10 34 13 28 18 24 L18 18 C18 16.5 19 16 20 16 C21 16 22 16.5 22 18 L22 28"/>
       <path d="M22 24 L22 16 C22 14.5 23 14 24 14 C25 14 26 14.5 26 16 L26 24"/>
@@ -222,10 +223,10 @@ export default function Home() {
               ].map((item) => (
                 <div key={item.label} className="flex flex-col items-center text-center">
                   {item.icon}
-                  <span className="font-sans text-[12px] sm:text-[13px] tracking-wide uppercase mt-2 text-charcoal/70">
+                  <span className="font-sans text-[10px] sm:text-[11px] tracking-wide uppercase mt-2 text-charcoal/70">
                     {item.label}
                   </span>
-                  <span className="font-serif text-[12px] text-gray-400 mt-1 leading-snug hidden sm:block">
+                  <span className="font-serif text-[11px] text-gray-400 mt-1 leading-snug hidden sm:block">
                     {item.desc}
                   </span>
                 </div>
@@ -477,47 +478,7 @@ export default function Home() {
       </section>
 
       {/* ═══════════════ APPLICATION FORM ═══════════════ */}
-      <section id="apply" className="bg-cream py-16 md:py-24 px-6 md:px-12">
-        <div className="max-w-xl mx-auto">
-
-          {/* Video above form */}
-          <div className="mb-10 shadow-xl overflow-hidden">
-            <video className="w-full object-cover" autoPlay muted loop playsInline>
-              <source src="https://s3.ap-southeast-2.wasabisys.com/adventistcommunityservices/wordandsong/koivikko-rooms.mp4" type="video/mp4" />
-            </video>
-          </div>
-
-          <p className="font-serif text-[19px] italic text-gray-500 text-center leading-relaxed mb-6">
-            The invitation is simple.
-          </p>
-          <p className="font-serif text-[22px] text-charcoal text-center leading-relaxed mb-8">
-            Come away.<br />
-            Rest a while.<br />
-            Rediscover what Sabbath was meant to be.
-          </p>
-          <div className="flex items-center justify-center gap-4 mb-10">
-            <span className="block w-10 h-[1px] bg-charcoal/20" />
-            <h2 className="font-serif text-3xl md:text-[38px] text-charcoal text-center">
-              Reserve Your Place
-            </h2>
-            <span className="block w-10 h-[1px] bg-charcoal/20" />
-          </div>
-          <p className="font-serif text-gray-500 text-center text-[18px] mb-10">
-            Spaces are limited. Applications close May 31, 2026.
-          </p>
-
-          <div className="bg-white border border-gray-200 shadow-xl overflow-hidden">
-            <iframe
-              src="https://docs.google.com/forms/d/e/1FAIpQLScvrE720Ox1xlkqQ-CqVaJrEc-5lLk-gV2KHbVapKc4iI_RCg/viewform?embedded=true"
-              className="w-full"
-              height={1800}
-              title="Word & Song Sabbatical Application"
-            >
-              Loading…
-            </iframe>
-          </div>
-        </div>
-      </section>
+      <ApplySection />
 
     </div>
   );

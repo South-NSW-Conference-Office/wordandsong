@@ -3,6 +3,7 @@ import { PageHero } from "@/components/blocks/PageHero";
 import { ImageWithText } from "@/components/blocks/ImageWithText";
 import { ScriptureQuote } from "@/components/blocks/ScriptureQuote";
 import { CtaBanner } from "@/components/blocks/CtaBanner";
+import { ApplySection } from "@/components/blocks/ApplySection";
 import { Section } from "@/components/ui/Section";
 import { SectionDivider } from "@/components/ui/SectionDivider";
 
@@ -58,6 +59,9 @@ export default function BeRestoredPage() {
         text="Ten days of rest, renewal, and encounter — beside the lakes of Finland."
         cta={{ label: "Learn More", href: "/sabbatical" }}
       />
+
+      {/* Sabbatical application */}
+      <ApplySection />
     </>
   );
 }
