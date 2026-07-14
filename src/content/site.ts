@@ -42,7 +42,7 @@ export const heroSlides: HeroSlide[] = [
     eyebrow: "Worship",
     title: "Sing His Praise",
     caption: "Evening singalongs around Scripture and song.",
-    href: "/watch#worship",
+    href: "/worship",
     ctaLabel: "Explore Worship",
   },
   {
@@ -69,11 +69,15 @@ export const site = {
   subheading:
     "Through Scripture, worship, and the gift of Sabbath, Word & Song helps people rediscover the rest Christ offers.",
   email: "wordandsong@outlook.com",
-  // Set these to the ministry's real channel/page URLs. Until then they stay null
-  // and every YouTube/Facebook button is hidden — the site must never link somewhere
-  // that isn't ours. (The guessed @wordandsong handles belong to other people.)
+  // The ministry's channel is "Word and Song with Sandra Entermann" — not a
+  // @wordandsong handle (those belong to other people). Confirmed: it hosts the
+  // sabbatical video used on this site, and wordandsong.org lists the same
+  // contact address as above.
+  //
+  // Facebook stays null until its URL is confirmed the same way — a null hides
+  // every Facebook button, because the site must never link somewhere that isn't ours.
   social: {
-    youtube: null as string | null,
+    youtube: "https://www.youtube.com/@SandraEntermann" as string | null,
     facebook: null as string | null,
   },
 };

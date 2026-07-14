@@ -14,6 +14,13 @@ export type Video = {
 //
 // To add a video: append an entry with its YouTube ID and a category. The
 // Worship and Sermons tabs fill in automatically once entries exist.
+//
+// The ministry's channel is "Word and Song with Sandra Entermann"
+// (youtube.com/@SandraEntermann, channel id UC93PH44H9nJwZE8EX-auUaQ). Before
+// adding an ID, confirm the channel owns it — its uploads, with real publish
+// dates, are listed at:
+//   youtube.com/feeds/videos.xml?channel_id=UC93PH44H9nJwZE8EX-auUaQ
+// If a video isn't in that feed (or the playlist feed), it isn't ours.
 export const videos: Video[] = [
   {
     id: "sabbatical-intro",
@@ -22,6 +29,58 @@ export const videos: Video[] = [
     youtubeId: "PY1HMHqwLiQ",
     category: "teaching",
     date: "2026-04-01",
+  },
+
+  // Sabbath Singalong — the weekly worship gathering. The full run lives in the
+  // featured playlist below; these are the most recent episodes.
+  {
+    id: "singalong-325",
+    title: "Sabbath Singalong #325",
+    description: "Maxine, Juliet, Jessie, Laisa, Avasou, Ma'a, Pam, Mia, Tino, Tavita & Joshua.",
+    youtubeId: "xu17Qfa6nW8",
+    category: "worship",
+    date: "2026-07-10",
+  },
+  {
+    id: "singalong-324",
+    title: "Sabbath Singalong #324",
+    description: "Dr Narko Tutuo, Linus Wee & Karyne Wee.",
+    youtubeId: "lGm6_yTMBBc",
+    category: "worship",
+    date: "2026-07-03",
+  },
+  {
+    id: "atone-trio-concert",
+    title: "ATONE Trio in Concert",
+    description: "Hymns reimagined — Phoebe Vidačak, Calum Entermann & Elliot Kozary.",
+    youtubeId: "mwMLW7KdH9k",
+    category: "worship",
+    date: "2026-07-02",
+  },
+  {
+    id: "singalong-323",
+    title: "Sabbath Singalong #323",
+    description: "Marj, Alan, Lizzy, Isabella, Elijah, Abel, Kezia, Sandra & Gary Entermann.",
+    youtubeId: "g7LCVkUhNwM",
+    category: "worship",
+    date: "2026-06-26",
+  },
+  {
+    id: "singalong-322",
+    title: "Sabbath Singalong #322",
+    description: "Marjorie & Sandra Entermann.",
+    youtubeId: "H7K29hbSh_8",
+    category: "worship",
+    date: "2026-06-19",
+  },
+  {
+    id: "singalong-321",
+    title: "Sabbath Singalong #321 — from Finland",
+    description:
+      "Sung from Koivikko, where the Sabbatical is held — Braedan Entermann, Sanja Kitevski & Sandra Entermann.",
+    youtubeId: "4npQKo8orZc",
+    category: "worship",
+    date: "2026-06-12",
   },
 ];
 
@@ -32,10 +91,15 @@ export const byCategory = (category: Video["category"]) =>
 
 export const latestTeaching = (count = 3) => byCategory("teaching").slice(0, count);
 
-// Set this to the ministry's own YouTube playlist to show a Featured Playlist
-// section on /watch. While it is null the section is hidden.
+// The ministry's own playlist, shown as the Featured Playlist on /watch.
+// (Set to null to hide that section again.)
 export const featuredPlaylist: {
   playlistId: string;
   title: string;
   description: string;
-} | null = null;
+} | null = {
+  playlistId: "PLWTgX-F3t56WMzWdg0kgNcjMgqYAebzcW",
+  title: "Sabbath Singalong",
+  description:
+    "The weekly worship gathering — sung together every Sabbath since 2020, and now past three hundred episodes. Bring your voice.",
+};
