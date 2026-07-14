@@ -69,9 +69,11 @@ export const site = {
   subheading:
     "Through Scripture, worship, and the gift of Sabbath, Word & Song helps people rediscover the rest Christ offers.",
   email: "wordandsong@outlook.com",
+  // Set these to the ministry's real channel/page URLs. Until then they stay null
+  // and every YouTube/Facebook button is hidden — the site must never link somewhere
+  // that isn't ours. (The guessed @wordandsong handles belong to other people.)
   social: {
-    // PLACEHOLDER — replace with the ministry's real channel/page URLs
-    youtube: "https://www.youtube.com/@wordandsong",
-    facebook: "https://www.facebook.com/wordandsong",
+    youtube: null as string | null,
+    facebook: null as string | null,
   },
 };

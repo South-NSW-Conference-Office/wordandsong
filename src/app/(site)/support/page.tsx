@@ -50,22 +50,26 @@ export default function SupportPage() {
           Know someone who needs rest? Share a song, a message, or the Sabbatical with them.
         </p>
         <div className="flex items-center justify-center gap-4">
-          <a
-            href={site.social.youtube}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-sans text-[12px] tracking-[0.2em] uppercase border border-charcoal px-6 py-3 hover:bg-charcoal hover:text-white transition-colors"
-          >
-            YouTube
-          </a>
-          <a
-            href={site.social.facebook}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-sans text-[12px] tracking-[0.2em] uppercase border border-charcoal px-6 py-3 hover:bg-charcoal hover:text-white transition-colors"
-          >
-            Facebook
-          </a>
+          {site.social.youtube && (
+            <a
+              href={site.social.youtube}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-sans text-[12px] tracking-[0.2em] uppercase border border-charcoal px-6 py-3 hover:bg-charcoal hover:text-white transition-colors"
+            >
+              YouTube
+            </a>
+          )}
+          {site.social.facebook && (
+            <a
+              href={site.social.facebook}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-sans text-[12px] tracking-[0.2em] uppercase border border-charcoal px-6 py-3 hover:bg-charcoal hover:text-white transition-colors"
+            >
+              Facebook
+            </a>
+          )}
         </div>
       </Section>
 

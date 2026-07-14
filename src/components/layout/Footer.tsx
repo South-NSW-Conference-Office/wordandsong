@@ -30,22 +30,26 @@ export function Footer() {
               {item.label}
             </Link>
           ))}
-          <a
-            href={site.social.youtube}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-sans text-[11px] tracking-[0.2em] uppercase text-white/70 hover:text-white transition-colors"
-          >
-            YouTube
-          </a>
-          <a
-            href={site.social.facebook}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-sans text-[11px] tracking-[0.2em] uppercase text-white/70 hover:text-white transition-colors"
-          >
-            Facebook
-          </a>
+          {site.social.youtube && (
+            <a
+              href={site.social.youtube}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-sans text-[11px] tracking-[0.2em] uppercase text-white/70 hover:text-white transition-colors"
+            >
+              YouTube
+            </a>
+          )}
+          {site.social.facebook && (
+            <a
+              href={site.social.facebook}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-sans text-[11px] tracking-[0.2em] uppercase text-white/70 hover:text-white transition-colors"
+            >
+              Facebook
+            </a>
+          )}
         </nav>
 
         <div>

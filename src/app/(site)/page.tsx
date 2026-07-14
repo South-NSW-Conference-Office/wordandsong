@@ -118,24 +118,30 @@ export default function Home() {
           Walk with us &mdash; new worship, teaching, and Sabbath encouragement as it
           is released.
         </p>
-        <div className="flex items-center justify-center gap-4 mb-10">
-          <a
-            href={site.social.youtube}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-sans text-[12px] tracking-[0.2em] uppercase border border-charcoal px-6 py-3 hover:bg-charcoal hover:text-white transition-colors"
-          >
-            YouTube
-          </a>
-          <a
-            href={site.social.facebook}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-sans text-[12px] tracking-[0.2em] uppercase border border-charcoal px-6 py-3 hover:bg-charcoal hover:text-white transition-colors"
-          >
-            Facebook
-          </a>
-        </div>
+        {(site.social.youtube || site.social.facebook) && (
+          <div className="flex items-center justify-center gap-4 mb-10">
+            {site.social.youtube && (
+              <a
+                href={site.social.youtube}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-sans text-[12px] tracking-[0.2em] uppercase border border-charcoal px-6 py-3 hover:bg-charcoal hover:text-white transition-colors"
+              >
+                YouTube
+              </a>
+            )}
+            {site.social.facebook && (
+              <a
+                href={site.social.facebook}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-sans text-[12px] tracking-[0.2em] uppercase border border-charcoal px-6 py-3 hover:bg-charcoal hover:text-white transition-colors"
+              >
+                Facebook
+              </a>
+            )}
+          </div>
+        )}
         <NewsletterSignup />
       </Section>
 

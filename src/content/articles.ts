@@ -33,28 +33,19 @@ export const articles: Article[] = [
 export type SabbathResource = {
   title: string;
   description: string;
-  href: string; // PLACEHOLDER — replace with real PDFs/guides
+  href: string; // must be a real, working link — never "#"
   type: "Guide" | "Reading Plan" | "PDF";
 };
 
+// Only resources that actually exist and download. Two placeholder entries
+// ("A Simple Guide to Keeping Sabbath", "Rest in the Word — Reading Plan") were
+// removed rather than shipped: they looked like downloads but pointed at "#".
 export const sabbathResources: SabbathResource[] = [
   {
     title: "Sabbatical Participant Handbook 2026",
     description: "The full handbook for the Word & Song Sabbatical in Koivikko, Finland.",
     href: "/documents/sabbatical-participant-handbook-2026.pdf",
     type: "PDF",
-  },
-  {
-    title: "A Simple Guide to Keeping Sabbath",
-    description: "Practical first steps for welcoming a day of rest into your week.",
-    href: "#", // PLACEHOLDER
-    type: "Guide",
-  },
-  {
-    title: "Rest in the Word — Reading Plan",
-    description: "Two weeks of Scripture readings on rest, from Genesis to Revelation.",
-    href: "#", // PLACEHOLDER
-    type: "Reading Plan",
   },
 ];
 

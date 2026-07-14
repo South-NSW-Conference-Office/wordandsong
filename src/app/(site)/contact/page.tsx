@@ -39,29 +39,35 @@ export default function ContactPage() {
                 {site.email}
               </a>
             </div>
-            <div>
-              <p className="font-sans text-[11px] tracking-[0.25em] uppercase text-charcoal/50 mb-3">
-                Follow
-              </p>
-              <div className="flex flex-col gap-2">
-                <a
-                  href={site.social.youtube}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-serif text-[17px] text-charcoal/80 hover:text-forest transition-colors"
-                >
-                  YouTube
-                </a>
-                <a
-                  href={site.social.facebook}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-serif text-[17px] text-charcoal/80 hover:text-forest transition-colors"
-                >
-                  Facebook
-                </a>
+            {(site.social.youtube || site.social.facebook) && (
+              <div>
+                <p className="font-sans text-[11px] tracking-[0.25em] uppercase text-charcoal/50 mb-3">
+                  Follow
+                </p>
+                <div className="flex flex-col gap-2">
+                  {site.social.youtube && (
+                    <a
+                      href={site.social.youtube}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-serif text-[17px] text-charcoal/80 hover:text-forest transition-colors"
+                    >
+                      YouTube
+                    </a>
+                  )}
+                  {site.social.facebook && (
+                    <a
+                      href={site.social.facebook}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-serif text-[17px] text-charcoal/80 hover:text-forest transition-colors"
+                    >
+                      Facebook
+                    </a>
+                  )}
+                </div>
               </div>
-            </div>
+            )}
             <div>
               <p className="font-sans text-[11px] tracking-[0.25em] uppercase text-charcoal/50 mb-3">
                 Newsletter

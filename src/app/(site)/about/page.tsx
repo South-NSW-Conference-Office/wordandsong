@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { PageHero } from "@/components/blocks/PageHero";
 import { ImageWithText } from "@/components/blocks/ImageWithText";
 import { ScriptureQuote } from "@/components/blocks/ScriptureQuote";
-import { Testimonial } from "@/components/blocks/Testimonial";
 import { CtaBanner } from "@/components/blocks/CtaBanner";
 import { Section } from "@/components/ui/Section";
 import { SectionDivider } from "@/components/ui/SectionDivider";
@@ -56,12 +55,6 @@ export default function AboutPage() {
         <ScriptureQuote
           quote="Be still, and know that I am God."
           reference="Psalm 46:10"
-        />
-        {/* PLACEHOLDER testimonial — replace with a real participant's words */}
-        <Testimonial
-          quote="I arrived exhausted and left with a quieter heart. The days of Scripture, song, and stillness gave me back a rhythm I didn't know I'd lost."
-          name="Sabbatical Participant"
-          detail="Koivikko, Finland"
         />
       </Section>
 

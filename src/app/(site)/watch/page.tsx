@@ -14,14 +14,32 @@ export const metadata: Metadata = {
   description: "Worship, teaching, and sermons from Word & Song.",
 };
 
+/** Shown while a category has no videos of the ministry's own yet. */
+function ComingSoon({ text, light = false }: { text: string; light?: boolean }) {
+  return (
+    <p
+      className={`font-serif italic text-[19px] text-center max-w-xl mx-auto ${
+        light ? "text-white/70" : "text-charcoal/60"
+      }`}
+    >
+      {text}
+    </p>
+  );
+}
+
 function WorshipSection() {
+  const worship = byCategory("worship");
   return (
     <Section width="wide">
       <SectionDivider text="Worship" />
       <p className="font-serif text-[19px] text-charcoal/80 text-center max-w-2xl mx-auto mb-10">
         Experience Christ through music — featured worship videos, playlists, and albums.
       </p>
-      <VideoGrid videos={byCategory("worship")} />
+      {worship.length > 0 ? (
+        <VideoGrid videos={worship} />
+      ) : (
+        <ComingSoon text="Worship videos are on their way. Join the newsletter and we'll let you know when the first ones are here." />
+      )}
     </Section>
   );
 }
@@ -75,13 +93,18 @@ function TeachingSection() {
 }
 
 function SermonsSection() {
+  const sermons = byCategory("sermons");
   return (
     <Section width="wide">
       <SectionDivider text="Sermons" />
       <p className="font-serif text-[19px] text-charcoal/80 text-center max-w-2xl mx-auto mb-10">
         Full-length preaching, guest speaking, and conference messages.
       </p>
-      <VideoGrid videos={byCategory("sermons")} />
+      {sermons.length > 0 ? (
+        <VideoGrid videos={sermons} />
+      ) : (
+        <ComingSoon text="Recorded messages are coming soon. In the meantime, come and rest with us at a Sabbatical." />
+      )}
     </Section>
   );
 }
@@ -103,11 +126,13 @@ export default function WatchPage() {
         sermons={<SermonsSection />}
       />
 
-      {/* Featured Playlist */}
-      <Section id="featured" width="default">
-        <SectionDivider text="Featured Playlist" />
-        <FeaturedPlaylist {...featuredPlaylist} />
-      </Section>
+      {/* Featured Playlist — hidden until the ministry has a playlist of its own */}
+      {featuredPlaylist && (
+        <Section id="featured" width="default">
+          <SectionDivider text="Featured Playlist" />
+          <FeaturedPlaylist {...featuredPlaylist} />
+        </Section>
+      )}
     </>
   );
 }
