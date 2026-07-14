@@ -31,6 +31,50 @@ export const videos: Video[] = [
     date: "2026-04-01",
   },
 
+  // Your Questions Answered — the ministry's Bible study series, taught by Levi
+  // Johnson and Braedan Entermann, who also lead the Scripture sessions at the
+  // Sabbatical. Dates are the real publish dates from the channel's playlist feed.
+  {
+    id: "questions-05",
+    title: "Your Questions Answered — 05",
+    description: "With Alise & Braedan Entermann.",
+    youtubeId: "N1-ubqSjhBA",
+    category: "teaching",
+    date: "2023-05-02",
+  },
+  {
+    id: "questions-04",
+    title: "Your Questions Answered — 04",
+    description: "With Levi Johnson & Braedan Entermann.",
+    youtubeId: "jGW4FTkUBNo",
+    category: "teaching",
+    date: "2023-04-25",
+  },
+  {
+    id: "questions-03",
+    title: "Your Questions Answered — 03",
+    description: "With Levi Johnson & Braedan Entermann.",
+    youtubeId: "pSGBTkmRjQQ",
+    category: "teaching",
+    date: "2023-04-18",
+  },
+  {
+    id: "questions-02",
+    title: "Your Questions Answered — 02",
+    description: "With Levi Johnson & Braedan Entermann.",
+    youtubeId: "PaI8-habxqg",
+    category: "teaching",
+    date: "2023-04-11",
+  },
+  {
+    id: "questions-01",
+    title: "Your Questions Answered — 01",
+    description: "With Levi Johnson & Braedan Entermann.",
+    youtubeId: "WukUIsIW1ag",
+    category: "teaching",
+    date: "2023-03-28",
+  },
+
   // Sabbath Singalong — the weekly worship gathering. The full run lives in the
   // featured playlist below; these are the most recent episodes.
   {
