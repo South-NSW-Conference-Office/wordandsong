@@ -13,21 +13,24 @@ export const metadata: Metadata = {
     "Simple, nourishing, plant-based meals shared at one table — part of the Word & Song Sabbatical.",
 };
 
+// Captions sit in a 3-column grid that stays 3 columns on phones, leaving each
+// frame only ~80px of text width. They are kept to a single short line so
+// nothing wraps or overflows — see whitespace-nowrap on the caption below.
 const gardenSteps = [
   {
     image: "/images/food/garden.jpg",
     title: "Grown",
-    text: "Beds tended through the long northern summer.",
+    text: "Tended slowly.",
   },
   {
     image: "/images/food/harvest.jpg",
     title: "Gathered",
-    text: "Picked by hand, in season, at its best.",
+    text: "Picked by hand.",
   },
   {
     image: "/images/food/basket.jpg",
     title: "Carried In",
-    text: "Brought to the kitchen and made ready to share.",
+    text: "Carried inside.",
   },
 ];
 
@@ -62,7 +65,7 @@ export default function TasteAndSeePage() {
           image="/images/food/outdoor.jpg"
           eyebrow="Nourishment"
           title="Food that slows you down."
-          aspect="portrait"
+          aspect="square"
           cta={{ label: "Experience a Sabbatical", href: "/sabbatical" }}
         >
           <p>
@@ -90,7 +93,7 @@ export default function TasteAndSeePage() {
             {gardenSteps.map((step) => (
               <div
                 key={step.title}
-                className="relative aspect-square border border-gray-200 shadow-lg"
+                className="relative aspect-square border border-gray-200 shadow-lg rounded overflow-hidden"
               >
                 <Image
                   src={step.image}
@@ -106,11 +109,11 @@ export default function TasteAndSeePage() {
           {/* captions track the columns above — same gap keeps them centred under each image */}
           <div className="grid grid-cols-3 gap-4 md:gap-6">
             {gardenSteps.map((step) => (
-              <div key={step.title} className="text-center px-2 mt-4">
-                <h3 className="font-serif text-base md:text-lg font-medium">
+              <div key={step.title} className="text-center px-1 mt-4">
+                <h3 className="font-serif text-sm md:text-lg font-medium whitespace-nowrap">
                   {step.title}
                 </h3>
-                <p className="font-serif text-[12px] md:text-[13px] leading-snug text-charcoal/75 mt-1">
+                <p className="font-serif text-[11px] md:text-[13px] leading-snug text-charcoal/75 mt-1 whitespace-nowrap">
                   {step.text}
                 </p>
               </div>
@@ -125,7 +128,7 @@ export default function TasteAndSeePage() {
           image="/images/food/potluck.jpg"
           eyebrow="Together"
           title="A table with room for one more."
-          aspect="portrait"
+          aspect="square"
           imageRight
         >
           <p>
