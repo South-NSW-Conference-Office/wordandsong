@@ -1,0 +1,89 @@
+@startuml
+' Word & Song — Website User Flow (current site)
+' Paste into Visual Paradigm's PlantUML editor.
+
+title Word & Song — Website User Flow
+
+left to right direction
+skinparam shadowing false
+skinparam ArrowColor #C8974A
+skinparam packageStyle rectangle
+skinparam rectangle {
+  BackgroundColor #FFFFFF
+  BorderColor #2D3B2D
+  FontColor #1A1A1A
+  FontName Georgia
+}
+skinparam usecase {
+  BackgroundColor #F1ECE1
+  BorderColor #A8792F
+  FontColor #1A1A1A
+  FontName Georgia
+}
+
+' ---- Stage 1: Arrive ----
+package "Arrive" {
+  rectangle "YouTube\n@SandraEntermann" as yt
+  rectangle "Newsletter" as nl
+  rectangle "Search" as se
+  rectangle "Personal invitation" as pi
+}
+
+' ---- Stage 2: Home (the hub) ----
+rectangle "**Home**\nRest in Jesus." as home #C8974A
+
+' ---- Stage 3: Explore (the pages) ----
+package "Explore" {
+  rectangle "Study the Bible\n/watch" as watch
+  rectangle "Sing His Praise\n/worship" as worship
+  rectangle "Find Rest\n/sabbatical" as sab
+  rectangle "Resources\n/resources" as res
+  rectangle "Events\n/events" as ev
+  rectangle "About\n/about" as ab
+  rectangle "Support\n/support" as sup
+  rectangle "Contact\n/contact" as con
+}
+
+' ---- Stage 4: Respond (the one next step) ----
+package "Respond" {
+  usecase "Watch & subscribe" as aWatch
+  usecase "Apply for the Sabbatical" as aApply
+  usecase "Read a resource" as aRead
+  usecase "Register for an event" as aReg
+  usecase "Give" as aGive
+  usecase "Get in touch" as aTouch
+  usecase "Join the newsletter" as aNews
+}
+
+' Arrive -> Home
+yt --> home
+nl --> home
+se --> home
+pi --> home
+
+' Home -> pages (via its sections / nav)
+home --> watch
+home --> worship
+home --> sab
+home --> res
+home --> sup
+
+' Cross-links between pages (the real routing)
+watch --> res
+worship --> sab
+ab --> sab
+ev --> sab
+ev --> con
+sup --> con
+
+' Pages -> next step
+watch --> aWatch
+worship --> aWatch
+sab --> aApply
+res --> aRead
+ev --> aReg
+sup --> aGive
+con --> aTouch
+home --> aNews
+
+@enduml
