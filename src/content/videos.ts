@@ -21,16 +21,11 @@ export type Video = {
 // dates, are listed at:
 //   youtube.com/feeds/videos.xml?channel_id=UC93PH44H9nJwZE8EX-auUaQ
 // If a video isn't in that feed (or the playlist feed), it isn't ours.
+// The Sabbatical promo (PY1HMHqwLiQ) is intentionally NOT listed here. It is a
+// promotional video, not teaching, and it already plays as the autoplaying
+// HeroVideo on both the home page and /sabbatical. Listing it as "teaching" made
+// it lead the Latest Teaching section, ahead of the actual Bible studies.
 export const videos: Video[] = [
-  {
-    id: "sabbatical-intro",
-    title: "The Word & Song Sabbatical",
-    description: "A glimpse of rest, worship, and community in Koivikko, Finland.",
-    youtubeId: "PY1HMHqwLiQ",
-    category: "teaching",
-    date: "2026-04-01",
-  },
-
   // Your Questions Answered — the ministry's Bible study series, taught by Levi
   // Johnson and Braedan Entermann, who also lead the Scripture sessions at the
   // Sabbatical. Dates are the real publish dates from the channel's playlist feed.
