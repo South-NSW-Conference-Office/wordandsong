@@ -79,7 +79,7 @@ export default function SupportPage() {
         <p className="font-serif text-[19px] leading-relaxed text-charcoal/80 mb-8">
           Receive occasional letters with new music, teaching, and Sabbatical news.
         </p>
-        <NewsletterSignup />
+        <NewsletterSignup source="support" />
       </Section>
 
       <CtaBanner

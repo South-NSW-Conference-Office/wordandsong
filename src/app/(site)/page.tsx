@@ -143,7 +143,7 @@ export default function Home() {
             )}
           </div>
         )}
-        <NewsletterSignup />
+        <NewsletterSignup source="home" />
       </Section>
 
       {/* Support the Ministry */}

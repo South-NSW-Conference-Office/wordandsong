@@ -56,7 +56,7 @@ export function Footer() {
           <p className="font-sans text-[11px] tracking-[0.25em] uppercase text-white/70 mb-4">
             Join the Journey
           </p>
-          <NewsletterSignup compact />
+          <NewsletterSignup compact source="footer" />
         </div>
       </div>
       <div className="border-t border-white/15 py-6 text-center">

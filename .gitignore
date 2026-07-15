@@ -37,3 +37,4 @@ next-env.d.ts
 
 # registration data (sensitive)
 /data/registrations.json
+/data/subscribers.json

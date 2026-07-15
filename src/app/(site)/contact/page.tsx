@@ -72,7 +72,7 @@ export default function ContactPage() {
               <p className="font-sans text-[11px] tracking-[0.25em] uppercase text-charcoal/50 mb-3">
                 Newsletter
               </p>
-              <NewsletterSignup compact />
+              <NewsletterSignup compact source="contact" />
             </div>
           </aside>
         </div>
