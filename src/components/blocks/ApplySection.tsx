@@ -16,7 +16,7 @@ import { useEffect, useState } from "react";
  * automatically: following that link *is* the request to see the form.
  *
  * Keeps `id="apply"` so `#apply` anchors resolve on whichever page renders it.
- * Rendered at the bottom of the home page, /sabbatical and /be-restored.
+ * Rendered at the bottom of the home page and /sabbatical.
  */
 function CollapseButton({ onClick }: { onClick: () => void }) {
   return (

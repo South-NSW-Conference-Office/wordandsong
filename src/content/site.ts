@@ -45,22 +45,6 @@ export const heroSlides: HeroSlide[] = [
     href: "/worship",
     ctaLabel: "Explore Worship",
   },
-  {
-    image: "/images/carousel/food.jpg",
-    eyebrow: "Nourishment",
-    title: "Taste and See",
-    caption: "Simple plant-based meals, shared at one table.",
-    href: "/taste-and-see",
-    ctaLabel: "Come to the Table",
-  },
-  {
-    image: "/images/carousel/massage-rest.jpg",
-    eyebrow: "Rest",
-    title: "Be Restored",
-    caption: "Massage, rest, and space simply to be.",
-    href: "/be-restored",
-    ctaLabel: "Be Restored",
-  },
 ];
 
 export const site = {
