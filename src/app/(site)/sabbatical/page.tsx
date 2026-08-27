@@ -1,13 +1,21 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import { CheckIcon } from "@/components/icons";
 import HeroVideo from "@/components/HeroVideo";
+import { ApplySection } from "@/components/blocks/ApplySection";
+
+export const metadata: Metadata = {
+  title: "Find Rest",
+  description:
+    "A 10-day retreat to rest, renew & encounter Jesus. June 8–18, 2026 in Koivikko, Mikkeli, Finland.",
+};
 
 /* ─── SVG Icon Components ─── */
 
 
 function BookIcon() {
   return (
-    <svg width="52" height="52" viewBox="0 0 56 56" fill="none" stroke="#4a5a3a" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
+    <svg width="40" height="40" viewBox="0 0 56 56" fill="none" stroke="#4a5a3a" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
       {/* Open book with spine and pages */}
       <path d="M28 44V16" />
       <path d="M28 16 C20 14 12 15 8 17 L8 44 C12 42 20 41 28 44Z" />
@@ -28,7 +36,7 @@ function BookIcon() {
 
 function TreesIcon() {
   return (
-    <svg width="52" height="52" viewBox="0 0 56 56" fill="none" stroke="#4a5a3a" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
+    <svg width="40" height="40" viewBox="0 0 56 56" fill="none" stroke="#4a5a3a" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
       {/* Tall centre tree */}
       <line x1="28" y1="46" x2="28" y2="28" />
       <polygon points="28,10 18,28 38,28" />
@@ -51,7 +59,7 @@ function TreesIcon() {
 
 function MusicIcon() {
   return (
-    <svg width="52" height="52" viewBox="0 0 56 56" fill="none" stroke="#4a5a3a" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
+    <svg width="40" height="40" viewBox="0 0 56 56" fill="none" stroke="#4a5a3a" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
       {/* Staff lines */}
       <path d="M10 24 H46" strokeWidth="0.8" opacity="0.4"/>
       <path d="M10 28 H46" strokeWidth="0.8" opacity="0.4"/>
@@ -71,7 +79,7 @@ function MusicIcon() {
 
 function WheatIcon() {
   return (
-    <svg width="52" height="52" viewBox="0 0 56 56" fill="none" stroke="#4a5a3a" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
+    <svg width="40" height="40" viewBox="0 0 56 56" fill="none" stroke="#4a5a3a" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
       {/* Main stem */}
       <path d="M28 48 L28 12" />
       {/* Wheat head top */}
@@ -93,7 +101,7 @@ function WheatIcon() {
 
 function HandsIcon() {
   return (
-    <svg width="52" height="52" viewBox="0 0 56 56" fill="none" stroke="#4a5a3a" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
+    <svg width="40" height="40" viewBox="0 0 56 56" fill="none" stroke="#4a5a3a" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
       {/* Left hand */}
       <path d="M10 40 C10 34 13 28 18 24 L18 18 C18 16.5 19 16 20 16 C21 16 22 16.5 22 18 L22 28"/>
       <path d="M22 24 L22 16 C22 14.5 23 14 24 14 C25 14 26 14.5 26 16 L26 24"/>
@@ -111,16 +119,6 @@ function HandsIcon() {
 
 /* ─── Decorative Divider ─── */
 
-function LineDivider() {
-  return (
-    <div className="flex items-center justify-center gap-2 my-4">
-      <span className="block w-8 h-[1px] bg-gold" />
-      <span className="block w-8 h-[1px] bg-gold" />
-      <span className="block w-8 h-[1px] bg-gold" />
-    </div>
-  );
-}
-
 function SectionDivider({ text, light = false }: { text: string; light?: boolean }) {
   const lineColor = light ? "bg-white/40" : "bg-charcoal/20";
   const textColor = light ? "text-white" : "text-charcoal";
@@ -137,75 +135,47 @@ function SectionDivider({ text, light = false }: { text: string; light?: boolean
 
 export default function Home() {
   return (
-    <main className="font-serif">
+    <div className="font-serif">
       {/* ═══════════════ HERO SECTION ═══════════════ */}
-      <section id="hero" className="relative min-h-[90vh] flex items-center justify-center overflow-hidden">
-        {/* Background Image */}
+      <section id="hero" className="relative min-h-[45vh] md:min-h-[55vh] flex items-center justify-center overflow-hidden">
+        {/* Background Image — lake on desktop, nature walk on mobile */}
         <Image
           src="/images/banner.jpeg"
           alt="Finnish lake at dawn"
           fill
-          className="object-cover object-center"
+          className="object-cover object-center hidden md:block"
+          priority
+          quality={90}
+        />
+        <Image
+          src="/images/carousel/nature-walk.jpg"
+          alt="Tree-lined path in golden light"
+          fill
+          className="object-cover object-center md:hidden"
           priority
           quality={90}
         />
         {/* Overlay */}
         <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-black/20 to-black/40" />
 
-        {/* Navigation */}
-        <nav className="absolute top-0 left-0 right-0 flex items-center justify-between px-8 md:px-12 py-8 z-10">
-          <Image src="https://s3.ap-southeast-2.wasabisys.com/adventistcommunityservices/wordandsong/logo.png" alt="Word & Song Sabbatical" width={220} height={147} className="w-16 md:w-20 object-contain" priority />
+        {/* Hero Content — minimal, mirrors the Study the Bible hero */}
+        <div className="relative z-10 text-center text-white px-6 max-w-3xl">
+          <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl font-medium leading-tight">
+            Find Rest
+          </h1>
           <a
-            href="#"
-            className="hidden sm:inline-block border border-white/60 text-white font-sans text-[11px] tracking-[0.2em] uppercase px-5 py-2.5 hover:bg-white/10 transition-colors"
+            href="#apply"
+            className="inline-block mt-8 border border-white text-white font-sans text-[12px] tracking-[0.2em] uppercase px-8 py-3 hover:bg-white hover:text-charcoal transition-colors"
           >
-            &mdash; Back to Main Site
+            Apply Now
           </a>
-        </nav>
-
-        {/* Hero Content */}
-        <div className="relative z-10 text-center text-white px-4 max-w-3xl">
-          <Image
-            src="/images/logo.png"
-            alt="Word & Song Sabbatical"
-            width={580}
-            height={159}
-            className="w-64 sm:w-80 md:w-[480px] object-contain mx-auto mb-5"
-            priority
-          />
-          <p className="font-serif text-base sm:text-lg md:text-xl mb-3 font-light">
-            June 8–18, 2026 &bull; Koivikko, Mikkeli, Finland
-          </p>
-          <p className="font-sans text-[11px] sm:text-[13px] tracking-[0.2em] uppercase mb-8 text-white/90">
-            A 10-day retreat to rest, renew &amp; encounter Jesus
-          </p>
-          <div className="flex items-center justify-center gap-4 flex-wrap">
-            <a
-              href="#apply"
-              className="border border-white text-white font-sans text-[12px] tracking-[0.2em] uppercase px-8 py-3 hover:bg-white hover:text-charcoal transition-colors"
-            >
-              Apply Now
-            </a>
-            <a
-              href="#about"
-              className="text-white font-sans text-[12px] tracking-[0.2em] uppercase px-4 py-3 hover:text-white/70 transition-colors"
-            >
-              View Details
-            </a>
-            <a
-              href="#handbook"
-              className="text-white font-sans text-[12px] tracking-[0.2em] uppercase px-4 py-3 hover:text-white/70 transition-colors"
-            >
-              View Handbook
-            </a>
-          </div>
         </div>
       </section>
 
       {/* ═══════════════ FLOATING VIDEO CARD ═══════════════ */}
-      <div className="relative z-20 -mt-20 lg:-mt-40 px-6 md:px-12 lg:px-20 mb-0">
+      <div className="relative z-20 mt-12 md:mt-16 px-6 md:px-12 lg:px-20 mb-0">
         <div className="max-w-6xl mx-auto">
-          <div className="bg-white border border-gray-200 shadow-xl overflow-hidden">
+          <div className="bg-white border border-gray-200 shadow-xl overflow-hidden rounded">
             <HeroVideo />
           </div>
         </div>
@@ -215,21 +185,11 @@ export default function Home() {
       <section id="about" className="bg-cream pt-12 pb-16 md:pb-24 px-6 md:px-12 lg:px-20">
         <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
 
-          {/* Left Column — heading, description, icons */}
+          {/* Left Column — description, icons */}
           <div>
-            {/* Heading card */}
-            <div className="bg-white border border-gray-200 shadow-xl p-8 mb-8">
-              <h2 className="font-serif text-3xl md:text-[38px] leading-snug text-charcoal">
-                Stop. Renew.<br />Continue Stronger.
-              </h2>
-            </div>
-
-            {/* Normal content below */}
             <p className="font-serif text-[19px] leading-relaxed text-gray-600 mb-6">
               Step away from the noise and rediscover true rest in Christ. Ten days of God&apos;s Word, nature, worship, and deep renewal.
             </p>
-
-            <LineDivider />
 
             {/* Icons Row */}
             <div className="grid grid-cols-5 gap-2 mt-8">
@@ -242,10 +202,10 @@ export default function Home() {
               ].map((item) => (
                 <div key={item.label} className="flex flex-col items-center text-center">
                   {item.icon}
-                  <span className="font-sans text-[12px] sm:text-[13px] tracking-wide uppercase mt-2 text-charcoal/70">
+                  <span className="font-sans text-[10px] sm:text-[11px] tracking-wide uppercase mt-2 text-charcoal/70">
                     {item.label}
                   </span>
-                  <span className="font-serif text-[12px] text-gray-400 mt-1 leading-snug hidden sm:block">
+                  <span className="font-serif text-[11px] text-gray-400 mt-1 leading-snug hidden sm:block">
                     {item.desc}
                   </span>
                 </div>
@@ -253,65 +213,40 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Right Column — Pricing Cards (float up over hero) */}
+          {/* Right Column — Accommodation (calm photo card, no pricing) */}
           <div className="mt-8 lg:mt-0 relative z-20">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-              {/* Shared Room */}
-              <div className="bg-white border border-gray-200 p-6 flex flex-col shadow-xl">
-                <h3 className="font-serif text-2xl text-charcoal text-center mb-2">Shared Room</h3>
-                <p className="font-serif text-[45px] font-semibold text-charcoal text-center leading-none mb-1">
-                  &euro;990
+            <div className="relative aspect-[4/5] bg-white border border-gray-200 shadow-xl overflow-hidden rounded">
+              <Image
+                src="/images/carousel/massage-rest.jpg"
+                alt="A quiet room prepared for rest"
+                fill
+                className="object-cover"
+                quality={85}
+                sizes="(min-width: 1024px) 45vw, 100vw"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent" />
+              <div className="absolute inset-x-0 bottom-0 p-8 text-white text-center">
+                <p className="font-serif text-2xl md:text-[28px] font-medium leading-snug">
+                  A room prepared for you.
                 </p>
-                <p className="font-sans text-[13px] tracking-[0.15em] uppercase text-gray-400 text-center mb-6">
-                  &mdash; Per person &mdash;
+                <p className="font-serif italic text-[16px] text-white/85 mt-2">
+                  Shared and private rooms available &mdash; all meals and the full
+                  program included.
                 </p>
-                <ul className="space-y-2.5 mb-8 flex-1">
-                  {["Shared accommodation", "All meals included", "Full program access"].map((f) => (
-                    <li key={f} className="flex items-start gap-2 font-serif text-[17px] text-gray-600">
-                      <CheckIcon />
-                      <span>{f}</span>
-                    </li>
-                  ))}
-                </ul>
                 <a
                   href="#apply"
-                  className="block text-center border border-charcoal text-charcoal font-sans text-[12px] tracking-[0.2em] uppercase py-3 hover:bg-charcoal hover:text-white transition-colors"
+                  className="inline-block mt-5 border border-white/70 text-white font-sans text-[12px] tracking-[0.2em] uppercase px-8 py-3 hover:bg-white hover:text-charcoal transition-colors"
                 >
-                  Select
-                </a>
-              </div>
-
-              {/* Private Room */}
-              <div className="bg-white border border-gray-200 p-6 flex flex-col shadow-xl">
-                <h3 className="font-serif text-2xl text-charcoal text-center mb-2">Private Room</h3>
-                <p className="font-serif text-[45px] font-semibold text-charcoal text-center leading-none mb-1">
-                  &euro;1300
-                </p>
-                <p className="font-sans text-[13px] tracking-[0.15em] uppercase text-gray-400 text-center mb-6">
-                  &mdash; Limited rooms &mdash;
-                </p>
-                <ul className="space-y-2.5 mb-8 flex-1">
-                  {["Private accommodation", "All meals included", "Full program access"].map((f) => (
-                    <li key={f} className="flex items-start gap-2 font-serif text-[17px] text-gray-600">
-                      <CheckIcon />
-                      <span>{f}</span>
-                    </li>
-                  ))}
-                </ul>
-                <a
-                  href="#apply"
-                  className="block text-center bg-forest text-white font-sans text-[12px] tracking-[0.2em] uppercase py-3 hover:bg-forest/90 transition-colors"
-                >
-                  Select
+                  Apply Now
                 </a>
               </div>
             </div>
 
-            {/* Label below cards */}
+            {/* Label below card */}
             <div className="flex items-center justify-center gap-3 mt-6">
               <span className="block h-[1px] w-8 bg-charcoal/30" />
               <p className="font-sans text-[11px] tracking-[0.25em] uppercase text-charcoal/50">
-                Accommodation &amp; Pricing
+                Accommodation
               </p>
               <span className="block h-[1px] w-8 bg-charcoal/30" />
             </div>
@@ -353,38 +288,25 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ═══════════════ WHAT MAKES THIS DIFFERENT ═══════════════ */}
-      <section id="different" className="bg-forest py-16 md:py-24 px-6 md:px-12">
-        <div className="max-w-2xl mx-auto text-center">
-          <div className="flex items-center justify-center gap-4 mb-12">
-            <span className="block w-16 h-[1px] bg-white/30" />
-            <h2 className="font-serif text-3xl md:text-[38px] text-white">What Makes This Different</h2>
-            <span className="block w-16 h-[1px] bg-white/30" />
-          </div>
-          <p className="font-serif text-[22px] text-gold italic mb-8">This is not a conference.</p>
-          <p className="font-serif text-white/80 text-[19px] leading-relaxed mb-4">
-            There are no packed schedules.<br />
-            No pressure to keep up.
-          </p>
-          <p className="font-serif text-white/80 text-[19px] leading-relaxed mb-10">
-            Instead, we&apos;ve created a gentle rhythm<br />
-            where Scripture, rest, and community can take root.
-          </p>
-          <p className="font-serif text-white text-[20px] leading-relaxed font-medium">
-            You won&apos;t just learn about Sabbath.<br />
-            You&apos;ll experience it.
-          </p>
-        </div>
-      </section>
-
       {/* ═══════════════ DAILY RHYTHM ═══════════════ */}
+      {/* The old "What Makes This Different" section sat directly above this one,
+          on the same green, arguing in prose that the days are unhurried. The
+          rhythm below shows it. Only its two sharpest lines survive. */}
       <section id="rhythm" className="bg-forest py-16 md:py-24 px-6 md:px-12">
         <div className="max-w-4xl mx-auto">
           {/* Title */}
-          <div className="flex items-center justify-center gap-4 mb-14">
+          <div className="flex items-center justify-center gap-4 mb-10">
             <span className="block w-16 h-[1px] bg-white/30" />
             <h2 className="font-serif text-3xl md:text-[38px] text-white text-center">Daily Rhythm</h2>
             <span className="block w-16 h-[1px] bg-white/30" />
+          </div>
+
+          <div className="max-w-2xl mx-auto text-center mb-14">
+            <p className="font-serif text-[22px] text-gold italic mb-6">This is not a conference.</p>
+            <p className="font-serif text-white text-[20px] leading-relaxed font-medium">
+              You won&apos;t just learn about Sabbath.<br />
+              You&apos;ll experience it.
+            </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-10 text-center">
@@ -500,7 +422,7 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="bg-white border border-gray-200 shadow-xl overflow-hidden">
+          <div className="bg-white border border-gray-200 shadow-xl overflow-hidden rounded">
             <iframe
               src="/documents/sabbatical-participant-handbook-2026.pdf#view=FitH"
               className="w-full h-[70vh] min-h-[520px]"
@@ -522,58 +444,8 @@ export default function Home() {
       </section>
 
       {/* ═══════════════ APPLICATION FORM ═══════════════ */}
-      <section id="apply" className="bg-cream py-16 md:py-24 px-6 md:px-12">
-        <div className="max-w-xl mx-auto">
+      <ApplySection />
 
-          {/* Video above form */}
-          <div className="mb-10 shadow-xl overflow-hidden">
-            <video className="w-full object-cover" autoPlay muted loop playsInline>
-              <source src="https://s3.ap-southeast-2.wasabisys.com/adventistcommunityservices/wordandsong/koivikko-rooms.mp4" type="video/mp4" />
-            </video>
-          </div>
-
-          <p className="font-serif text-[19px] italic text-gray-500 text-center leading-relaxed mb-6">
-            The invitation is simple.
-          </p>
-          <p className="font-serif text-[22px] text-charcoal text-center leading-relaxed mb-8">
-            Come away.<br />
-            Rest a while.<br />
-            Rediscover what Sabbath was meant to be.
-          </p>
-          <div className="flex items-center justify-center gap-4 mb-10">
-            <span className="block w-10 h-[1px] bg-charcoal/20" />
-            <h2 className="font-serif text-3xl md:text-[38px] text-charcoal text-center">
-              Reserve Your Place
-            </h2>
-            <span className="block w-10 h-[1px] bg-charcoal/20" />
-          </div>
-          <p className="font-serif text-gray-500 text-center text-[18px] mb-10">
-            Spaces are limited. Applications close May 31, 2026.
-          </p>
-
-          <div className="bg-white border border-gray-200 shadow-xl overflow-hidden">
-            <iframe
-              src="https://docs.google.com/forms/d/e/1FAIpQLScvrE720Ox1xlkqQ-CqVaJrEc-5lLk-gV2KHbVapKc4iI_RCg/viewform?embedded=true"
-              className="w-full"
-              height={1800}
-              title="Word & Song Sabbatical Application"
-            >
-              Loading…
-            </iframe>
-          </div>
-        </div>
-      </section>
-
-      {/* ═══════════════ FOOTER ═══════════════ */}
-      <footer className="bg-forest py-12 px-6 text-center">
-        <Image src="/images/logo.png" alt="Word & Song Sabbatical" width={180} height={120} className="w-28 md:w-36 object-contain mx-auto mb-4" />
-        <p className="font-serif text-white/80 text-[16px] mb-2">
-          Word &amp; Song Sabbatical &bull; June 8–18, 2026 &bull; Mikkeli, Finland
-        </p>
-        <p className="font-sans text-white/40 text-[11px] tracking-wide">
-          &copy; 2026 All rights reserved
-        </p>
-      </footer>
-    </main>
+    </div>
   );
 }

@@ -1,8 +1,10 @@
 import { getRegistrations } from '@/lib/store';
+import { getSubscribers } from '@/lib/newsletter';
 import type { Registration } from '@/lib/types';
 import Image from 'next/image';
 import { LogoutButton } from './LogoutButton';
 import { ExportButton } from './ExportButton';
+import { SubscriberExport } from './SubscriberExport';
 import { StatusBadge } from './StatusBadge';
 import { DeleteButton } from './DeleteButton';
 
@@ -12,6 +14,7 @@ const CAPACITY = 40;
 
 export default function DashboardPage() {
   const registrations = getRegistrations();
+  const subscribers = getSubscribers();
 
   const total = registrations.length;
   const confirmed = registrations.filter((r) => r.status === 'confirmed').length;
@@ -128,6 +131,46 @@ export default function DashboardPage() {
                     </td>
                     <td className="px-4 py-3">
                       <DeleteButton id={r.id} name={r.name} />
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
+        </div>
+
+        {/* Newsletter subscribers */}
+        <div className="bg-white border border-gray-200 shadow-sm overflow-x-auto mt-10">
+          <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100">
+            <h2 className="text-xl text-charcoal">
+              Newsletter Subscribers
+              <span className="font-sans text-[12px] text-charcoal/40 ml-2">{subscribers.length}</span>
+            </h2>
+            <SubscriberExport subscribers={subscribers} />
+          </div>
+
+          {subscribers.length === 0 ? (
+            <div className="text-center py-16">
+              <p className="font-sans text-[13px] tracking-[0.15em] uppercase text-charcoal/30">No subscribers yet</p>
+            </div>
+          ) : (
+            <table className="w-full text-left">
+              <thead>
+                <tr className="border-b border-gray-100 bg-cream/50">
+                  {['Email', 'Signed up from', 'Subscribed'].map((h) => (
+                    <th key={h} className="px-4 py-3 font-sans text-[11px] tracking-[0.15em] uppercase text-charcoal/50 whitespace-nowrap">
+                      {h}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {subscribers.map((s) => (
+                  <tr key={s.id} className="border-b border-gray-50 hover:bg-cream/30 transition-colors">
+                    <td className="px-4 py-3 text-[15px] text-charcoal">{s.email}</td>
+                    <td className="px-4 py-3 text-[13px] text-charcoal/50 whitespace-nowrap">{s.source}</td>
+                    <td className="px-4 py-3 text-[13px] text-charcoal/50 whitespace-nowrap">
+                      {new Date(s.subscribedAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}
                     </td>
                   </tr>
                 ))}

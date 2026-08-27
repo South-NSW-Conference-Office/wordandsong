@@ -6,6 +6,10 @@ const nextConfig = {
         protocol: 'https',
         hostname: 's3.ap-southeast-2.wasabisys.com',
       },
+      {
+        protocol: 'https',
+        hostname: 'i.ytimg.com',
+      },
     ],
   },
 };
