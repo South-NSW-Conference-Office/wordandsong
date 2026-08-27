@@ -183,7 +183,7 @@ export async function sendBookingRequestNotification(b: BookingLike) {
           </p>
 
           <div style="margin-top: 20px;">
-            <a href="${process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'}/dashboard"
+            <a href="${process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'}/dashboard/bookings"
                style="display: inline-block; background: #3a5a3a; color: #fff; font-family: sans-serif; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; padding: 12px 24px; text-decoration: none;">
               Review Request
             </a>
@@ -226,6 +226,69 @@ export async function sendBookingAcknowledgement(b: BookingLike) {
             This is <strong>not yet a confirmed booking</strong>. We will check the
             dates against our calendar and write back to you shortly.
           </p>
+          <p style="margin: 0; font-size: 17px; line-height: 1.6;">
+            Warmly,<br />Word &amp; Song
+          </p>
+        </div>
+      </div>
+    `,
+  });
+}
+
+/**
+ * Tells the requester what staff decided. Sent for confirmations and declines —
+ * the two decisions the dashboard makes routinely. Cancelling an
+ * already-confirmed booking is deliberately not automated: that conversation
+ * should come from a person, not a template.
+ */
+export async function sendBookingDecision(b: BookingLike, decision: 'confirmed' | 'declined') {
+  const confirmed = decision === 'confirmed';
+  const nights = nightsBetween(b.startDate, b.endDate);
+
+  await transporter.sendMail({
+    from: FROM,
+    to: b.contactEmail,
+    replyTo: NOTIFY_TO[0],
+    subject: confirmed
+      ? 'Your booking is confirmed — Word & Song'
+      : 'About your booking request — Word & Song',
+    html: `
+      <div style="font-family: Georgia, serif; max-width: 600px; margin: 0 auto; color: #2c2c2c;">
+        <div style="background: #3a5a3a; padding: 24px 32px;">
+          <p style="margin: 0; font-family: sans-serif; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.6);">Word &amp; Song</p>
+          <h1 style="margin: 6px 0 0; font-size: 22px; color: #fff; font-weight: normal;">
+            ${confirmed ? 'Your Booking Is Confirmed' : 'About Your Booking Request'}
+          </h1>
+        </div>
+
+        <div style="background: #faf8f4; padding: 32px;">
+          <p style="margin: 0 0 20px; font-size: 17px; line-height: 1.6;">
+            Dear ${escapeHtml(b.contactName)},
+          </p>
+          ${
+            confirmed
+              ? `
+          <p style="margin: 0 0 20px; font-size: 17px; line-height: 1.6;">
+            Your booking from <strong>${formatDate(b.startDate)}</strong> to
+            <strong>${formatDate(b.endDate)}</strong> (${nights} ${nights === 1 ? 'night' : 'nights'},
+            ${b.groupSize} ${b.groupSize === 1 ? 'guest' : 'guests'}) is confirmed.
+          </p>
+          <p style="margin: 0 0 20px; font-size: 17px; line-height: 1.6;">
+            We will be in touch closer to the time with arrival details. If
+            anything changes on your side, just reply to this email.
+          </p>`
+              : `
+          <p style="margin: 0 0 20px; font-size: 17px; line-height: 1.6;">
+            Thank you for asking about
+            <strong>${formatDate(b.startDate)}</strong> to
+            <strong>${formatDate(b.endDate)}</strong>. We are sorry — we are not
+            able to accommodate those dates.
+          </p>
+          <p style="margin: 0 0 20px; font-size: 17px; line-height: 1.6;">
+            If your plans are flexible, reply to this email and we will gladly
+            look at other dates with you.
+          </p>`
+          }
           <p style="margin: 0; font-size: 17px; line-height: 1.6;">
             Warmly,<br />Word &amp; Song
           </p>

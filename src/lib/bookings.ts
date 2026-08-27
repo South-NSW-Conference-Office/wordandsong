@@ -178,6 +178,110 @@ export async function createBookingRequest(value: ValidBookingRequest): Promise<
   return row;
 }
 
+/**
+ * Overlap between two half-open [start, end) spans. YYYY-MM-DD strings compare
+ * lexicographically in date order, so no parsing is needed. This is the same
+ * comparison the database's exclusion constraint makes — kept identical so the
+ * advisory badges in the dashboard and the hard refusal at confirmation time
+ * can never disagree about what "overlaps" means.
+ */
+export function spansOverlap(
+  aStart: string,
+  aEnd: string,
+  bStart: string,
+  bEnd: string
+): boolean {
+  return aStart < bEnd && bStart < aEnd;
+}
+
+/** Confirming these dates would clash with an already-confirmed booking. */
+export class BookingConflictError extends Error {
+  constructor() {
+    super('Those dates clash with a booking that is already confirmed.');
+    this.name = 'BookingConflictError';
+  }
+}
+
+const PG_EXCLUSION_VIOLATION = '23P01';
+const PG_DEADLOCK_DETECTED = '40P01';
+
+/**
+ * The Postgres error code, wherever the driver put it. Drizzle wraps the pg
+ * error in a DrizzleQueryError whose own `code` is absent — the real error
+ * with `code: '23P01'` sits at `.cause`. Verified against a live confirm that
+ * clashed: reading only the top-level code turned the constraint's refusal
+ * into a generic 500. Walk the cause chain so the mapping survives however
+ * many layers wrap it.
+ */
+function pgErrorCode(err: unknown): string | undefined {
+  let current: unknown = err;
+  for (let depth = 0; depth < 5 && typeof current === 'object' && current !== null; depth++) {
+    const { code, cause } = current as { code?: unknown; cause?: unknown };
+    if (typeof code === 'string') return code;
+    current = cause;
+  }
+  return undefined;
+}
+
+/**
+ * Change a booking's status. Returns the updated row, or null if the id does
+ * not exist. Throws BookingConflictError when confirming would double-book.
+ *
+ * Two error shapes mean "conflict", and both were observed against a real
+ * database (see the schema commit): a clean exclusion violation when the other
+ * confirmation committed first, and a deadlock when the two ran truly
+ * simultaneously. A deadlock aborts this transaction but says nothing about
+ * who won, so it is retried once — the retry runs after the other transaction
+ * has finished, and either succeeds (the other one was aborted too) or fails
+ * with the exclusion violation, which then reads as the conflict it is. Staff
+ * should see "those dates clash", never a raw deadlock message.
+ */
+export async function setBookingStatus(
+  id: string,
+  status: Booking['status'],
+  reviewNote?: string
+): Promise<Booking | null> {
+  const runUpdate = async () => {
+    const [row] = await getDb()
+      .update(bookings)
+      .set({
+        status,
+        reviewedAt: new Date(),
+        ...(reviewNote !== undefined ? { reviewNote } : {}),
+      })
+      .where(eq(bookings.id, id))
+      .returning();
+    return row ?? null;
+  };
+
+  try {
+    return await runUpdate();
+  } catch (err) {
+    const code = pgErrorCode(err);
+    if (code === PG_EXCLUSION_VIOLATION) throw new BookingConflictError();
+    if (code === PG_DEADLOCK_DETECTED) {
+      try {
+        return await runUpdate();
+      } catch (retryErr) {
+        const retryCode = pgErrorCode(retryErr);
+        if (retryCode === PG_EXCLUSION_VIOLATION || retryCode === PG_DEADLOCK_DETECTED) {
+          throw new BookingConflictError();
+        }
+        throw retryErr;
+      }
+    }
+    throw err;
+  }
+}
+
+export async function deleteBooking(id: string): Promise<boolean> {
+  const rows = await getDb()
+    .delete(bookings)
+    .where(eq(bookings.id, id))
+    .returning({ id: bookings.id });
+  return rows.length > 0;
+}
+
 /** Newest first. The dashboard's main list. */
 export async function listBookingRequests(): Promise<Booking[]> {
   return getDb().select().from(bookings).orderBy(desc(bookings.submittedAt));

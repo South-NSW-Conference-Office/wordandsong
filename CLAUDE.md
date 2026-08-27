@@ -96,6 +96,29 @@ If it is ever revived, the constraints that made it fragile still apply: `store.
 and **`/tmp` is ephemeral and per-instance**, so the JSON file was never a durable record — the
 email from `mailer.ts` was. It would need a real database.
 
+## Venue bookings
+
+The venue is hired out whole to groups for multi-day functions; that flow lives in:
+
+- `src/lib/db/` — Drizzle + Postgres (`DATABASE_URL`; local dev instance on port 5433, Neon pooled
+  in production). Migrations in `drizzle/`, applied with `npm run db:migrate`.
+- `src/lib/bookings.ts` — validation (limits read from `content/venue.ts`) and storage.
+- `/book` + `POST /api/bookings` — the public request form. Both are gated on `isVenueConfirmed()`;
+  while the venue is a placeholder the form is not rendered and the endpoint 503s.
+- `/dashboard/bookings` + `POST /api/dashboard/bookings` — staff review: six-month calendar,
+  conflict advisories, confirm/decline/cancel. Confirm and decline email the requester.
+
+Requests are provisional; staff hold the calendar. Any number of *pending* requests may overlap.
+Double-booking of *confirmed* stays is prevented by a partial exclusion constraint in Postgres
+(`bookings_no_overlapping_confirmed`), not by application code — an app-level check races. Spans are
+half-open `[start, end)`: departure day and arrival day may coincide. Dates are `date` columns and
+YYYY-MM-DD strings end to end; never convert them through local time.
+
+Two hard-won driver facts: under truly simultaneous confirmations Postgres may report a *deadlock*
+rather than an exclusion violation (`setBookingStatus` retries once, then maps both to
+`BookingConflictError` → 409), and Drizzle wraps pg errors in `DrizzleQueryError` with the real
+error at `.cause` — read codes via the cause chain, never the top-level error.
+
 ## Contact & mail
 
 `/api/contact` **is** live: `ContactForm` on `/contact` posts to it, and `mailer.ts` sends the

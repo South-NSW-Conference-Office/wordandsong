@@ -32,6 +32,22 @@ Preview and Development, **before the first deploy** (see the build-time note).
 | `SMTP_FROM` | From address | Falls back to `SMTP_USER` if unset |
 | `NEXT_PUBLIC_SITE_URL` | Public site URL, e.g. `https://wordandsong.org` | **Build-time — see below** |
 | `DASHBOARD_PASSWORD` | Admin dashboard password | **Must be set — see below** |
+| `DATABASE_URL` | Postgres connection string | Venue bookings — see below |
+
+### `DATABASE_URL` powers venue bookings
+
+The booking request system (`/book`, `/api/bookings`, `/dashboard/bookings`)
+stores bookings in Postgres. Use Neon's **pooled** connection string — serverless
+functions open a connection per invocation and the unpooled endpoint runs out
+under real traffic. Without this variable the rest of the site works, `/book`
+degrades to an email prompt, and the bookings dashboard shows a notice.
+
+After provisioning the database, apply the schema once from a machine with the
+variable set:
+
+```bash
+npm run db:migrate
+```
 
 ### `DASHBOARD_PASSWORD` is not optional
 

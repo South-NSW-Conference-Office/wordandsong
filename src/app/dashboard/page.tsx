@@ -2,6 +2,7 @@ import { getRegistrations } from '@/lib/store';
 import { getSubscribers } from '@/lib/newsletter';
 import type { Registration } from '@/lib/types';
 import Image from 'next/image';
+import Link from 'next/link';
 import { LogoutButton } from './LogoutButton';
 import { ExportButton } from './ExportButton';
 import { SubscriberExport } from './SubscriberExport';
@@ -35,7 +36,15 @@ export default function DashboardPage() {
             <p className="font-sans text-[13px] tracking-[0.15em] uppercase text-white">Registrations</p>
           </div>
         </div>
-        <LogoutButton />
+        <nav className="flex items-center gap-5">
+          <Link
+            href="/dashboard/bookings"
+            className="font-sans text-[11px] tracking-[0.2em] uppercase text-white/70 hover:text-white transition-colors"
+          >
+            Venue Bookings
+          </Link>
+          <LogoutButton />
+        </nav>
       </header>
 
       <div className="max-w-7xl mx-auto px-6 md:px-10 py-10">
