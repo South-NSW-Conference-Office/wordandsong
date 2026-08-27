@@ -32,8 +32,8 @@ There is no test suite. Verify changes by running the dev server and looking at 
 - `src/components/ui/` — smaller primitives (`Section`, `SectionDivider`, `GhostButton`,
   `FormField`).
 - `src/content/` — all site copy and data as typed TS modules (`site.ts`, `videos.ts`, `events.ts`,
-  `articles.ts`). This is the CMS. Adding a video or event means appending to an array here, not
-  touching a page.
+  `articles.ts`, `venue.ts`). This is the CMS. Adding a video or event means appending to an array
+  here, not touching a page.
 - `src/lib/` — `store.ts` (registrations), `mailer.ts` (nodemailer), `auth.ts`, `types.ts`.
 
 Import via the `@/*` alias, which maps to `src/*`.
@@ -50,8 +50,13 @@ button is hidden while they are — the guessed `@wordandsong` handles belong to
 Sections driven by content that may be empty (`featuredPlaylist`, the Worship/Sermons tabs) are
 written to hide themselves rather than render an empty shell. Keep that pattern.
 
-`articles.ts` is still marked PLACEHOLDER CONTENT and is the one deliberate exception, pending the
-ministry's real written teaching.
+`articles.ts` is still marked PLACEHOLDER CONTENT, pending the ministry's real written teaching.
+
+`venue.ts` is the other deliberate placeholder. The venue for the multi-day function bookings is not
+yet confirmed, so the module holds obviously-unreal values behind a `confirmed: false` flag. Anything
+displaying venue content — or soliciting a booking request — must check `isVenueConfirmed()` and hide
+itself while it is false. Do not fill in a plausible venue name, address, or photograph; that is the
+same trap as the guessed social handles above.
 
 ## Design system
 
