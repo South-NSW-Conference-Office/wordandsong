@@ -1,9 +1,7 @@
 import { NextResponse } from 'next/server';
-import { normaliseEmail, saveSubscriber } from '@/lib/newsletter';
+import { normaliseAndValidateEmail, saveSubscriber } from '@/lib/newsletter';
 import { DatabaseNotConfiguredError } from '@/lib/db';
 import { sendNewsletterNotification } from '@/lib/mailer';
-
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export async function POST(req: Request) {
   let body: Record<string, string>;
@@ -18,13 +16,10 @@ export async function POST(req: Request) {
   // Honeypot: bots fill the hidden "website" field. Pretend success, save nothing.
   if (website) return NextResponse.json({ ok: true });
 
-  // Normalise before validating, not after. The pattern rejects surrounding
-  // whitespace, so checking the raw value turned a pasted address with a
-  // trailing space into "invalid email" — a confusing rejection for something
-  // the store trims anyway.
-  const normalised = typeof email === 'string' ? normaliseEmail(email) : '';
+  // Normalises before validating — see normaliseAndValidateEmail.
+  const normalised = normaliseAndValidateEmail(email);
 
-  if (!normalised || !EMAIL_RE.test(normalised)) {
+  if (!normalised) {
     return NextResponse.json({ error: 'A valid email address is required' }, { status: 400 });
   }
 

@@ -213,7 +213,7 @@ const PG_DEADLOCK_DETECTED = '40P01';
  * into a generic 500. Walk the cause chain so the mapping survives however
  * many layers wrap it.
  */
-function pgErrorCode(err: unknown): string | undefined {
+export function pgErrorCode(err: unknown): string | undefined {
   let current: unknown = err;
   for (let depth = 0; depth < 5 && typeof current === 'object' && current !== null; depth++) {
     const { code, cause } = current as { code?: unknown; cause?: unknown };

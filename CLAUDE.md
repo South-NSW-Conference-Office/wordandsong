@@ -16,9 +16,15 @@ Read it before adding or restructuring a page.
 npm run dev      # dev server on :3000
 npm run build    # production build (also the typecheck — there is no separate tsc script)
 npm run lint     # next lint
+npm test         # vitest, unit tests for src/lib
+npm run db:migrate  # apply pending migrations (needs DATABASE_URL)
 ```
 
-There is no test suite. Verify changes by running the dev server and looking at the page.
+`npm test` covers the pure logic in `src/lib` — booking validation, date arithmetic, overlap, and
+email normalisation. It deliberately does not cover routes, pages, or the database; those are
+verified by running the dev server and driving the page, which is how every bug found so far
+actually surfaced. Add a unit test when logic is subtle enough to reason about wrongly, and prove
+it fails against the un-fixed code before trusting it.
 
 ## Layout
 

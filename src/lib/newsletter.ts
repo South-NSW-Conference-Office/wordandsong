@@ -24,6 +24,27 @@ export type { Subscriber };
 /** Trim and lowercase, so one person is one row however they typed it. */
 export const normaliseEmail = (email: string) => email.trim().toLowerCase();
 
+/**
+ * Permissive enough to accept real addresses, strict enough to catch typing a
+ * name into the box. The only true test of an address is whether mail arrives.
+ */
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+/**
+ * The normalised address, or null if it is not usable.
+ *
+ * Normalisation happens *before* the pattern runs. Checking the raw value
+ * first meant a pasted address with a trailing space failed `^[^\s@]+` and
+ * came back as invalid — on a form that sits in the site footer, so on every
+ * page. Keeping the two steps together in one function is what stops them
+ * drifting back apart.
+ */
+export function normaliseAndValidateEmail(raw: unknown): string | null {
+  if (typeof raw !== 'string') return null;
+  const normalised = normaliseEmail(raw);
+  return EMAIL_RE.test(normalised) ? normalised : null;
+}
+
 /** Newest first, for the dashboard. */
 export async function getSubscribers(): Promise<Subscriber[]> {
   return getDb().select().from(subscribers).orderBy(desc(subscribers.subscribedAt));
