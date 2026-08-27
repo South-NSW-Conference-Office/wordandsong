@@ -49,6 +49,21 @@ variable set:
 npm run db:migrate
 ```
 
+#### Provisioning Neon (one-time, ~10 minutes, no card required)
+
+1. Sign up at https://console.neon.tech with a **ministry-controlled email** —
+   not a personal account. The free tier is sufficient.
+2. Create a project named `wordandsong`. Pick the region nearest the site's
+   visitors (Sydney / `ap-southeast-2` for an Australian audience).
+3. On the project dashboard, copy the **pooled** connection string (the one
+   whose host contains `-pooler`). That value is `DATABASE_URL`.
+4. Put it in Vercel (Settings → Environment Variables) and, on whichever
+   machine runs the migration, in `.env.local` — never commit it.
+5. Run `npm run db:migrate` once. It creates the `bookings` table, its
+   indexes, and the no-double-booking constraint.
+6. **Settings → People: invite a second ministry admin.** A database only one
+   person can open is the same failure as the Vercel account, one layer down.
+
 ### `DASHBOARD_PASSWORD` is not optional
 
 `src/lib/auth.ts` falls back to a hardcoded literal when this is unset, and that literal
