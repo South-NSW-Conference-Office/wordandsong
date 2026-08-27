@@ -1,5 +1,7 @@
 import { getRegistrations } from '@/lib/store';
 import { getSubscribers } from '@/lib/newsletter';
+import { isDatabaseConfigured } from '@/lib/db';
+import type { Subscriber } from '@/lib/newsletter';
 import type { Registration } from '@/lib/types';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -13,9 +15,22 @@ export const dynamic = 'force-dynamic';
 
 const CAPACITY = 40;
 
-export default function DashboardPage() {
+export default async function DashboardPage() {
   const registrations = getRegistrations();
-  const subscribers = getSubscribers();
+
+  // Subscribers live in Postgres. Without a database — or if it is unreachable
+  // — the rest of the dashboard should still render, so the list degrades to
+  // empty and says why rather than taking the whole page down.
+  let subscribers: Subscriber[] = [];
+  let subscribersUnavailable = !isDatabaseConfigured();
+  if (!subscribersUnavailable) {
+    try {
+      subscribers = await getSubscribers();
+    } catch (err) {
+      console.error('Failed to load subscribers:', err);
+      subscribersUnavailable = true;
+    }
+  }
 
   const total = registrations.length;
   const confirmed = registrations.filter((r) => r.status === 'confirmed').length;
@@ -158,7 +173,16 @@ export default function DashboardPage() {
             <SubscriberExport subscribers={subscribers} />
           </div>
 
-          {subscribers.length === 0 ? (
+          {subscribersUnavailable ? (
+            <div className="text-center py-16">
+              <p className="font-sans text-[13px] tracking-[0.15em] uppercase text-charcoal/40 mb-2">
+                Subscribers unavailable
+              </p>
+              <p className="font-serif text-[15px] text-charcoal/50">
+                Set DATABASE_URL and redeploy to see newsletter signups.
+              </p>
+            </div>
+          ) : subscribers.length === 0 ? (
             <div className="text-center py-16">
               <p className="font-sans text-[13px] tracking-[0.15em] uppercase text-charcoal/30">No subscribers yet</p>
             </div>

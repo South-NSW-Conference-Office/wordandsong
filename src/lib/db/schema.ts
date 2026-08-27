@@ -74,3 +74,27 @@ export const bookings = pgTable(
 
 export type Booking = typeof bookings.$inferSelect;
 export type NewBooking = typeof bookings.$inferInsert;
+
+/**
+ * Newsletter subscribers.
+ *
+ * `email` is unique, and callers normalise to lowercase before writing so that
+ * "Foo@example.com" and "foo@example.com" are one person. The constraint is
+ * what makes signing up twice harmless: the insert is an upsert that reports
+ * whether a row was actually created, so "is this a new subscriber?" is
+ * answered atomically by the database rather than by reading the table first
+ * and deciding — which races, and which silently stopped working when the
+ * previous store kept its list in an ephemeral file.
+ *
+ * `source` records where someone signed up (footer, home, contact, support)
+ * and is kept from the first signup: an existing subscriber returning through
+ * a different page does not overwrite how they originally found the ministry.
+ */
+export const subscribers = pgTable('subscribers', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  email: text('email').notNull().unique(),
+  source: text('source').notNull().default('website'),
+  subscribedAt: timestamp('subscribed_at', { withTimezone: true }).notNull().defaultNow(),
+});
+
+export type Subscriber = typeof subscribers.$inferSelect;

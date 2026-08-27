@@ -103,6 +103,10 @@ The venue is hired out whole to groups for multi-day functions; that flow lives 
 - `src/lib/db/` — Drizzle + Postgres (`DATABASE_URL`; local dev instance on port 5433, Neon pooled
   in production). Migrations in `drizzle/`, applied with `npm run db:migrate`.
 - `src/lib/bookings.ts` — validation (limits read from `content/venue.ts`) and storage.
+- `src/lib/newsletter.ts` — subscribers, also in Postgres. Deduplication is a `UNIQUE` constraint on
+  the address plus an `ON CONFLICT DO NOTHING ... RETURNING` upsert, so `created` (which decides
+  whether staff are notified) is decided atomically. Normalise with `normaliseEmail` *before*
+  validating — the pattern rejects surrounding whitespace.
 - `/book` + `POST /api/bookings` — the public request form. Both are gated on `isVenueConfirmed()`;
   while the venue is a placeholder the form is not rendered and the endpoint 503s.
 - `/dashboard/bookings` + `POST /api/dashboard/bookings` — staff review: six-month calendar,
