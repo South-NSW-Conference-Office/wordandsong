@@ -1,16 +1,33 @@
 import { NextResponse } from 'next/server';
 import { cookies } from 'next/headers';
-import { AUTH_COOKIE, getPassword } from '@/lib/auth';
+import { AUTH_COOKIE, DashboardNotConfiguredError, getPassword } from '@/lib/auth';
 
 export async function POST(req: Request) {
   const { password } = await req.json();
 
-  if (password !== getPassword()) {
+  // Distinguish "wrong password" from "no password configured" — the second is a
+  // deployment fault, and reporting it as a bad password sends whoever hit it
+  // hunting for the wrong problem.
+  let expected: string;
+  try {
+    expected = getPassword();
+  } catch (err) {
+    if (err instanceof DashboardNotConfiguredError) {
+      console.error(err.message);
+      return NextResponse.json(
+        { error: 'The dashboard is not configured. Set DASHBOARD_PASSWORD and redeploy.' },
+        { status: 503 }
+      );
+    }
+    throw err;
+  }
+
+  if (password !== expected) {
     return NextResponse.json({ error: 'Invalid password' }, { status: 401 });
   }
 
   const cookieStore = await cookies();
-  cookieStore.set(AUTH_COOKIE, getPassword(), {
+  cookieStore.set(AUTH_COOKIE, expected, {
     httpOnly: true,
     secure: process.env.NODE_ENV === 'production',
     sameSite: 'lax',
