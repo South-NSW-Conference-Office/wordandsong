@@ -16,15 +16,9 @@ Read it before adding or restructuring a page.
 npm run dev      # dev server on :3000
 npm run build    # production build (also the typecheck — there is no separate tsc script)
 npm run lint     # next lint
-npm test         # vitest, unit tests for src/lib
-npm run db:migrate  # apply pending migrations (needs DATABASE_URL)
 ```
 
-`npm test` covers the pure logic in `src/lib` — booking validation, date arithmetic, overlap, and
-email normalisation. It deliberately does not cover routes, pages, or the database; those are
-verified by running the dev server and driving the page, which is how every bug found so far
-actually surfaced. Add a unit test when logic is subtle enough to reason about wrongly, and prove
-it fails against the un-fixed code before trusting it.
+There is no test suite. Verify changes by running the dev server and looking at the page.
 
 ## Layout
 
@@ -38,8 +32,8 @@ it fails against the un-fixed code before trusting it.
 - `src/components/ui/` — smaller primitives (`Section`, `SectionDivider`, `GhostButton`,
   `FormField`).
 - `src/content/` — all site copy and data as typed TS modules (`site.ts`, `videos.ts`, `events.ts`,
-  `articles.ts`, `venue.ts`). This is the CMS. Adding a video or event means appending to an array
-  here, not touching a page.
+  `articles.ts`). This is the CMS. Adding a video or event means appending to an array here, not
+  touching a page.
 - `src/lib/` — `store.ts` (registrations), `mailer.ts` (nodemailer), `auth.ts`, `types.ts`.
 
 Import via the `@/*` alias, which maps to `src/*`.
@@ -56,13 +50,8 @@ button is hidden while they are — the guessed `@wordandsong` handles belong to
 Sections driven by content that may be empty (`featuredPlaylist`, the Worship/Sermons tabs) are
 written to hide themselves rather than render an empty shell. Keep that pattern.
 
-`articles.ts` is still marked PLACEHOLDER CONTENT, pending the ministry's real written teaching.
-
-`venue.ts` is the other deliberate placeholder. The venue for the multi-day function bookings is not
-yet confirmed, so the module holds obviously-unreal values behind a `confirmed: false` flag. Anything
-displaying venue content — or soliciting a booking request — must check `isVenueConfirmed()` and hide
-itself while it is false. Do not fill in a plausible venue name, address, or photograph; that is the
-same trap as the guessed social handles above.
+`articles.ts` is still marked PLACEHOLDER CONTENT and is the one deliberate exception, pending the
+ministry's real written teaching.
 
 ## Design system
 
@@ -101,33 +90,6 @@ If it is ever revived, the constraints that made it fragile still apply: `store.
 `data/registrations.json` locally (gitignored — it's PII) and `/tmp/registrations.json` on Vercel,
 and **`/tmp` is ephemeral and per-instance**, so the JSON file was never a durable record — the
 email from `mailer.ts` was. It would need a real database.
-
-## Venue bookings
-
-The venue is hired out whole to groups for multi-day functions; that flow lives in:
-
-- `src/lib/db/` — Drizzle + Postgres (`DATABASE_URL`; local dev instance on port 5433, Neon pooled
-  in production). Migrations in `drizzle/`, applied with `npm run db:migrate`.
-- `src/lib/bookings.ts` — validation (limits read from `content/venue.ts`) and storage.
-- `src/lib/newsletter.ts` — subscribers, also in Postgres. Deduplication is a `UNIQUE` constraint on
-  the address plus an `ON CONFLICT DO NOTHING ... RETURNING` upsert, so `created` (which decides
-  whether staff are notified) is decided atomically. Normalise with `normaliseEmail` *before*
-  validating — the pattern rejects surrounding whitespace.
-- `/book` + `POST /api/bookings` — the public request form. Both are gated on `isVenueConfirmed()`;
-  while the venue is a placeholder the form is not rendered and the endpoint 503s.
-- `/dashboard/bookings` + `POST /api/dashboard/bookings` — staff review: six-month calendar,
-  conflict advisories, confirm/decline/cancel. Confirm and decline email the requester.
-
-Requests are provisional; staff hold the calendar. Any number of *pending* requests may overlap.
-Double-booking of *confirmed* stays is prevented by a partial exclusion constraint in Postgres
-(`bookings_no_overlapping_confirmed`), not by application code — an app-level check races. Spans are
-half-open `[start, end)`: departure day and arrival day may coincide. Dates are `date` columns and
-YYYY-MM-DD strings end to end; never convert them through local time.
-
-Two hard-won driver facts: under truly simultaneous confirmations Postgres may report a *deadlock*
-rather than an exclusion violation (`setBookingStatus` retries once, then maps both to
-`BookingConflictError` → 409), and Drizzle wraps pg errors in `DrizzleQueryError` with the real
-error at `.cause` — read codes via the cause chain, never the top-level error.
 
 ## Contact & mail
 

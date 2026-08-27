@@ -1,37 +1,22 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import ApplicationForm from "@/components/ApplicationForm";
 
 /**
  * The Sabbatical application — the Koivikko rooms video, the invitation copy,
- * and the embedded Google Form.
+ * and the site's own application form. It posts to /api/register; applications
+ * land in /dashboard and email the ministry a notification (lib/mailer.ts).
+ * This replaced an embedded Google Form.
  *
- * The form is an 1800px iframe, and this section sits at the foot of three
- * pages. Rendering it eagerly would make every one of those pages load a
- * Google Form nobody asked for, and bury the page footer under a wall of
- * questions. So it stays behind a button and is only mounted once opened —
- * the same trade VideoFacade makes for YouTube players.
- *
- * Arriving at #apply (the Sabbatical page's "Apply Now" button) opens it
- * automatically: following that link *is* the request to see the form.
+ * The form stays behind a "Begin Your Application" button so the foot of the
+ * home page isn't a wall of fields for a casual visitor. Arriving at #apply
+ * (the Sabbatical page's "Apply Now" links) opens it automatically — following
+ * that link *is* the request to see the form.
  *
  * Keeps `id="apply"` so `#apply` anchors resolve on whichever page renders it.
  * Rendered at the bottom of the home page and /sabbatical.
  */
-function CollapseButton({ onClick }: { onClick: () => void }) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      aria-expanded
-      aria-controls="apply-form"
-      className="font-sans text-[11px] tracking-[0.2em] uppercase text-charcoal/60 hover:text-charcoal transition-colors pb-0.5 border-b border-charcoal/20 hover:border-charcoal"
-    >
-      Hide the form
-    </button>
-  );
-}
-
 export function ApplySection() {
   const [open, setOpen] = useState(false);
 
@@ -86,29 +71,18 @@ export function ApplySection() {
         </p>
 
         {open ? (
-          <div className="animate-fade-in">
+          <div id="apply-form" className="animate-fade-in">
             <div className="flex justify-end mb-3">
-              <CollapseButton onClick={close} />
-            </div>
-
-            <div
-              id="apply-form"
-              className="bg-white border border-gray-200 shadow-xl overflow-hidden"
-            >
-              <iframe
-                src="https://docs.google.com/forms/d/e/1FAIpQLScvrE720Ox1xlkqQ-CqVaJrEc-5lLk-gV2KHbVapKc4iI_RCg/viewform?embedded=true"
-                className="w-full"
-                height={1800}
-                title="Word &amp; Song Sabbatical Application"
+              <button
+                type="button"
+                onClick={close}
+                className="font-sans text-[11px] tracking-[0.2em] uppercase text-charcoal/60 hover:text-charcoal transition-colors pb-0.5 border-b border-charcoal/20 hover:border-charcoal"
               >
-                Loading…
-              </iframe>
+                Hide the form
+              </button>
             </div>
-
-            {/* The form is 1800px tall — repeat the control so you don't have to
-                scroll all the way back up to close it. */}
-            <div className="flex justify-center mt-6">
-              <CollapseButton onClick={close} />
+            <div className="bg-white border border-gray-200 shadow-xl rounded p-6 md:p-8">
+              <ApplicationForm />
             </div>
           </div>
         ) : (

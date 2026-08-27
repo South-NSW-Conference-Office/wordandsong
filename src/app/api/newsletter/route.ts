@@ -1,7 +1,8 @@
 import { NextResponse } from 'next/server';
-import { normaliseAndValidateEmail, saveSubscriber } from '@/lib/newsletter';
-import { DatabaseNotConfiguredError } from '@/lib/db';
+import { saveSubscriber } from '@/lib/newsletter';
 import { sendNewsletterNotification } from '@/lib/mailer';
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export async function POST(req: Request) {
   let body: Record<string, string>;
@@ -16,24 +17,14 @@ export async function POST(req: Request) {
   // Honeypot: bots fill the hidden "website" field. Pretend success, save nothing.
   if (website) return NextResponse.json({ ok: true });
 
-  // Normalises before validating — see normaliseAndValidateEmail.
-  const normalised = normaliseAndValidateEmail(email);
-
-  if (!normalised) {
+  if (!email || !EMAIL_RE.test(email)) {
     return NextResponse.json({ error: 'A valid email address is required' }, { status: 400 });
   }
 
   let created = false;
   try {
-    ({ created } = await saveSubscriber(normalised, source || 'website'));
+    ({ created } = saveSubscriber(email, source || 'website'));
   } catch (err) {
-    if (err instanceof DatabaseNotConfiguredError) {
-      console.error(err.message);
-      return NextResponse.json(
-        { error: 'Signups are temporarily unavailable. Please email us instead.' },
-        { status: 503 }
-      );
-    }
     console.error('Subscriber store error:', err);
     return NextResponse.json({ error: 'Could not save your signup' }, { status: 500 });
   }
@@ -41,7 +32,7 @@ export async function POST(req: Request) {
   // Only notify on a genuinely new subscriber, and never fail the request over mail.
   if (created) {
     try {
-      await sendNewsletterNotification(normalised, source || 'website');
+      await sendNewsletterNotification(email, source || 'website');
     } catch (mailErr) {
       console.error('Newsletter notification failed:', mailErr);
     }

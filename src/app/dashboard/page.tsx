@@ -1,10 +1,7 @@
 import { getRegistrations } from '@/lib/store';
 import { getSubscribers } from '@/lib/newsletter';
-import { isDatabaseConfigured } from '@/lib/db';
-import type { Subscriber } from '@/lib/newsletter';
 import type { Registration } from '@/lib/types';
 import Image from 'next/image';
-import Link from 'next/link';
 import { LogoutButton } from './LogoutButton';
 import { ExportButton } from './ExportButton';
 import { SubscriberExport } from './SubscriberExport';
@@ -15,22 +12,9 @@ export const dynamic = 'force-dynamic';
 
 const CAPACITY = 40;
 
-export default async function DashboardPage() {
+export default function DashboardPage() {
   const registrations = getRegistrations();
-
-  // Subscribers live in Postgres. Without a database — or if it is unreachable
-  // — the rest of the dashboard should still render, so the list degrades to
-  // empty and says why rather than taking the whole page down.
-  let subscribers: Subscriber[] = [];
-  let subscribersUnavailable = !isDatabaseConfigured();
-  if (!subscribersUnavailable) {
-    try {
-      subscribers = await getSubscribers();
-    } catch (err) {
-      console.error('Failed to load subscribers:', err);
-      subscribersUnavailable = true;
-    }
-  }
+  const subscribers = getSubscribers();
 
   const total = registrations.length;
   const confirmed = registrations.filter((r) => r.status === 'confirmed').length;
@@ -51,15 +35,7 @@ export default async function DashboardPage() {
             <p className="font-sans text-[13px] tracking-[0.15em] uppercase text-white">Registrations</p>
           </div>
         </div>
-        <nav className="flex items-center gap-5">
-          <Link
-            href="/dashboard/bookings"
-            className="font-sans text-[11px] tracking-[0.2em] uppercase text-white/70 hover:text-white transition-colors"
-          >
-            Venue Bookings
-          </Link>
-          <LogoutButton />
-        </nav>
+        <LogoutButton />
       </header>
 
       <div className="max-w-7xl mx-auto px-6 md:px-10 py-10">
@@ -173,16 +149,7 @@ export default async function DashboardPage() {
             <SubscriberExport subscribers={subscribers} />
           </div>
 
-          {subscribersUnavailable ? (
-            <div className="text-center py-16">
-              <p className="font-sans text-[13px] tracking-[0.15em] uppercase text-charcoal/40 mb-2">
-                Subscribers unavailable
-              </p>
-              <p className="font-serif text-[15px] text-charcoal/50">
-                Set DATABASE_URL and redeploy to see newsletter signups.
-              </p>
-            </div>
-          ) : subscribers.length === 0 ? (
+          {subscribers.length === 0 ? (
             <div className="text-center py-16">
               <p className="font-sans text-[13px] tracking-[0.15em] uppercase text-charcoal/30">No subscribers yet</p>
             </div>

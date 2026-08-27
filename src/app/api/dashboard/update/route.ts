@@ -1,12 +1,12 @@
 import { NextResponse } from 'next/server';
 import { cookies } from 'next/headers';
-import { AUTH_COOKIE, isValidPassword } from '@/lib/auth';
+import { AUTH_COOKIE, getPassword } from '@/lib/auth';
 import { updateRegistrationStatus, deleteRegistration } from '@/lib/store';
 import type { Registration } from '@/lib/types';
 
 async function isAuthed() {
   const cookieStore = await cookies();
-  return isValidPassword(cookieStore.get(AUTH_COOKIE)?.value);
+  return cookieStore.get(AUTH_COOKIE)?.value === getPassword();
 }
 
 const handlers: Record<string, (body: Record<string, string>) => boolean> = {
