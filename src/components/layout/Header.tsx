@@ -58,9 +58,19 @@ export function Header() {
         </button>
       </div>
 
-      {/* Mobile full-screen overlay */}
+      {/* Mobile full-screen overlay.
+
+          Positioned `absolute` against the header, not `fixed` against the
+          viewport: the header's `backdrop-blur` makes it the containing block
+          for fixed descendants (backdrop-filter, like filter/transform, does
+          that per spec), so `fixed inset-0 top-16` resolved inside the 4rem
+          header and collapsed to a zero-height strip — the menu opened but
+          painted nothing. `top-full` pins the panel to the header's bottom
+          edge and the calc height fills the rest of the viewport; the sticky
+          header is a positioned ancestor, so this works whether or not the
+          browser applies the containing-block rule. */}
       {open && (
-        <div className="lg:hidden fixed inset-0 top-16 bg-forest z-40 overflow-y-auto">
+        <div className="lg:hidden absolute inset-x-0 top-full h-[calc(100dvh-4rem)] bg-forest z-40 overflow-y-auto">
           <nav className="flex flex-col items-center gap-7 py-16">
             {navItems.map((item) => (
               <Link

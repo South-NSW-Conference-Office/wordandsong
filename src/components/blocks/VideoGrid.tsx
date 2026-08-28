@@ -1,15 +1,20 @@
 import type { Video } from "@/content/videos";
 import { VideoFacade } from "./VideoFacade";
 
+/**
+ * A single full-width player. Uses the facade so the card shows the video's
+ * own still rather than YouTube's title bar, channel avatar and "Watch on
+ * YouTube" button — the card already carries the title and credits beneath it,
+ * so the embed's copy of them was duplication in someone else's typeface.
+ */
 export function VideoEmbed({ youtubeId, title }: { youtubeId: string; title: string }) {
   return (
     <div className="relative w-full aspect-video bg-charcoal rounded overflow-hidden">
-      <iframe
-        src={`https://www.youtube-nocookie.com/embed/${youtubeId}`}
+      <VideoFacade
+        youtubeId={youtubeId}
         title={title}
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-        allowFullScreen
-        className="absolute inset-0 w-full h-full"
+        size="lg"
+        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
       />
     </div>
   );
