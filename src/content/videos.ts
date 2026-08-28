@@ -72,6 +72,59 @@ export const videos: Video[] = [
 
   // Sabbath Singalong — the weekly worship gathering. The full run lives in the
   // featured playlist below; these are the most recent episodes.
+  //
+  // "Life is full of surprises" (1gg_iZmbJr8, 2026-05-18) is deliberately not
+  // listed: it has no description and its category can't be determined from the
+  // title. Classify it before adding — an uncertain video in "teaching" leads
+  // the Latest Teaching section, the same trap the Sabbatical promo fell into.
+  {
+    id: "singalong-331",
+    title: "Sabbath Singalong #331",
+    description: "Jana, Sanja, Ben & Marleta — with James, Luke, Olivia, Leonie & Tahliana.",
+    youtubeId: "rQCpFHKF-Ho",
+    category: "worship",
+    date: "2026-08-21",
+  },
+  {
+    id: "singalong-330",
+    title: "Sabbath Singalong #330",
+    description: "Sandra Entermann, Kylie Parmenter-Kelly, Loren Justins & Kristie Sipec.",
+    youtubeId: "7FYbveSHI3s",
+    category: "worship",
+    date: "2026-08-14",
+  },
+  {
+    id: "singalong-329",
+    title: "Sabbath Singalong #329",
+    description: "Sandra Entermann, JP Martinez, Annalise Cherry & Calum Entermann.",
+    youtubeId: "uVS5z6gM5XM",
+    category: "worship",
+    date: "2026-08-07",
+  },
+  {
+    id: "singalong-328",
+    title: "Sabbath Singalong #328",
+    description: "Dr Narko Tutuo & Dean Banks.",
+    youtubeId: "7pglOqEX9hw",
+    category: "worship",
+    date: "2026-07-31",
+  },
+  {
+    id: "singalong-327",
+    title: "Sabbath Singalong #327",
+    description: "Ozbane Mene, Sandra Entermann, Juliet, Cyrus, Lucas Ah Kuoi & Jeremy Ropati.",
+    youtubeId: "CC7VlSP4EEU",
+    category: "worship",
+    date: "2026-07-24",
+  },
+  {
+    id: "singalong-326",
+    title: "Sabbath Singalong #326",
+    description: "Vic Salomon, Jeremy Ropati, Ellen Stojkovic, Sandra & Marjorie Entermann.",
+    youtubeId: "0ChLeD_2t5I",
+    category: "worship",
+    date: "2026-07-17",
+  },
   {
     id: "singalong-325",
     title: "Sabbath Singalong #325",
