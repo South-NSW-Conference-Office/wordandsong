@@ -53,7 +53,8 @@ export default function WorshipPage() {
       {featuredPlaylist && (
         <Section width="default" className="bg-white border-y border-gray-200">
           <SectionDivider text="Every Sabbath" />
-          <FeaturedPlaylist {...featuredPlaylist} />
+          {/* Poster is the newest worship video, so it stays current by itself. */}
+          <FeaturedPlaylist {...featuredPlaylist} posterVideoId={worship[0]?.youtubeId} />
         </Section>
       )}
 

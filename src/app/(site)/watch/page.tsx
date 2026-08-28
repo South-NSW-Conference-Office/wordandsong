@@ -130,7 +130,8 @@ export default function WatchPage() {
       {featuredPlaylist && (
         <Section id="featured" width="default">
           <SectionDivider text="Featured Playlist" />
-          <FeaturedPlaylist {...featuredPlaylist} />
+          {/* Poster is the newest worship video, so it stays current by itself. */}
+          <FeaturedPlaylist {...featuredPlaylist} posterVideoId={byCategory("worship")[0]?.youtubeId} />
         </Section>
       )}
     </>
