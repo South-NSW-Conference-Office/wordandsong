@@ -31,6 +31,9 @@ yarn-error.log*
 # vercel
 .vercel
 
+# deploy secrets (snswserver only, never committed)
+deploy/.env.wordandsong
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts

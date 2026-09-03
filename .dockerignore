@@ -1,0 +1,14 @@
+# Keep the build context lean — the builder stage COPYs the whole context.
+node_modules
+.next
+.git
+.github
+deploy
+Dockerfile
+.dockerignore
+*.tsbuildinfo
+npm-debug.log*
+.env*
+data
+downloads
+docs

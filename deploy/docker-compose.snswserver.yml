@@ -1,0 +1,67 @@
+# =============================================================================
+# Word & Song ministry website — production docker-compose for the
+# **snswserver** host (Debian, linux/amd64, public IP 107.155.65.229).
+#
+# This file lives at /opt/wordandsong/docker-compose.yml on the host and is
+# the single source of truth for the running stack there. CI scp's it here,
+# then runs deploy/snswserver-release.sh (docker login + pull + up -d).
+# snswserver does ZERO building — it only pulls the prebuilt linux/amd64
+# image from GHCR (built on a GitHub-hosted ubuntu-latest runner).
+#
+# FRONT DOOR (TLS) — joins the box's existing SHARED reverse proxy + auto-TLS
+# stack (nginx-proxy + acme-companion, /opt/adventistpulse/proxy — deliberately
+# not owned by any single app) the same way every other app on this host does:
+# no new ports 80/443, just VIRTUAL_HOST / LETSENCRYPT_HOST env vars and
+# membership in the external `proxy-network`. DNS for sabbatical.wordandsong.org
+# currently CNAMEs to Vercel — it must be repointed at this host's public IP
+# before acme-companion can issue a cert here (see deploy/README.md).
+#
+# Secrets (SMTP_*, DASHBOARD_PASSWORD, NEXT_PUBLIC_SITE_URL) live in
+# .env.wordandsong on the host, gitignored — CI never writes that file.
+# =============================================================================
+
+services:
+  wordandsong:
+    # Defaults to :latest; CI sets IMAGE_TAG=<git-sha> to pin each release,
+    # which also makes rollbacks addressable by SHA.
+    image: ghcr.io/south-nsw-conference-office/wordandsong:${IMAGE_TAG:-latest}
+    container_name: wordandsong
+    restart: unless-stopped
+
+    env_file:
+      - .env.wordandsong
+
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - VIRTUAL_HOST=sabbatical.wordandsong.org
+      - VIRTUAL_PORT=3000
+      - LETSENCRYPT_HOST=sabbatical.wordandsong.org
+      - LETSENCRYPT_EMAIL=bem@gyocc.org
+
+    # Not published on the host at all — only nginx-proxy (same external
+    # network) reaches it, on the internal service DNS name.
+    expose:
+      - "3000"
+
+    networks:
+      - proxy-network
+
+    # Public homepage is a true 200 with no auth or backend dependency.
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
+
+networks:
+  # Owned by /opt/adventistpulse/proxy's compose project, not this one.
+  proxy-network:
+    external: true

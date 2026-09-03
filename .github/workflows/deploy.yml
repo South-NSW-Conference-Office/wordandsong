@@ -1,0 +1,122 @@
+# ---------------------------------------------------------------------------
+# wordandsong — CI/CD: build the website image (linux/amd64) on a
+# GitHub-hosted runner, push it to GHCR, then deploy to snswserver over SSH
+# (scp the compose file + release script, then run the script remotely).
+# snswserver does ZERO building — it only pulls the prebuilt image. This
+# mirrors the proven pipeline used by cedarvaleretreat / morpheustools /
+# login-adventistbot / adventistpulse on the same box.
+#
+# TLS + routing on the host are handled by the shared nginx-proxy +
+# acme-companion stack via the VIRTUAL_HOST / LETSENCRYPT_HOST env vars in
+# deploy/docker-compose.snswserver.yml (sabbatical.wordandsong.org).
+# ---------------------------------------------------------------------------
+
+name: deploy
+
+# Build + deploy on every push to main, and allow manual runs from the UI.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Least-privilege token: read the repo for checkout, write packages to push
+# images to GHCR (the GITHUB_TOKEN is used as the registry credential).
+permissions:
+  contents: read
+  packages: write
+
+# Cancel any in-flight run for this ref when a newer commit lands, so we never
+# deploy a superseded build. We do NOT cancel across refs.
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: true
+
+# GHCR image repository (org namespace, MUST be lowercase). Tags: `latest`
+# plus the short commit SHA, so deploys are reproducible and rollbacks are
+# addressable by SHA.
+env:
+  IMAGE: ghcr.io/south-nsw-conference-office/wordandsong
+
+jobs:
+  # -------------------------------------------------------------------------
+  # BUILD: native amd64 build on a GitHub-hosted runner, pushed to GHCR.
+  # -------------------------------------------------------------------------
+  build:
+    name: Build & push image (amd64)
+    runs-on: ubuntu-latest
+    outputs:
+      sha: ${{ steps.vars.outputs.sha }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # Short 7-char SHA used as the immutable image tag.
+      - name: Compute short SHA
+        id: vars
+        run: echo "sha=${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
+
+      # Authenticate to GHCR using the run's GITHUB_TOKEN (packages: write).
+      - name: Log in to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build & push image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: Dockerfile
+          platforms: linux/amd64
+          push: true
+          tags: |
+            ${{ env.IMAGE }}:latest
+            ${{ env.IMAGE }}:${{ steps.vars.outputs.sha }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  # -------------------------------------------------------------------------
+  # DEPLOY: pull-only release on snswserver, over SSH (no self-hosted runner
+  # on that box).
+  # -------------------------------------------------------------------------
+  deploy:
+    name: Deploy on snswserver (pull-only, over SSH)
+    needs: build
+    runs-on: ubuntu-latest
+    concurrency:
+      group: deploy-snswserver-wordandsong
+      cancel-in-progress: false
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Copy compose file + release script to server
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: 107.155.65.229
+          username: snswcomms
+          key: ${{ secrets.SNSW_SSH_KEY }}
+          source: "deploy/docker-compose.snswserver.yml,deploy/snswserver-release.sh"
+          target: /opt/wordandsong/
+
+      # `script_stop: true` matters as much as the script itself: without it
+      # the step's exit code comes from the LAST command, so a failed registry
+      # login and a denied pull can still go green as long as the trailing
+      # command succeeds.
+      - name: Pull and restart on server
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: 107.155.65.229
+          username: snswcomms
+          key: ${{ secrets.SNSW_SSH_KEY }}
+          envs: GHCR_TOKEN,GHCR_USER,IMAGE_TAG
+          script_stop: true
+          script: bash /opt/wordandsong/deploy/snswserver-release.sh
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GHCR_USER: ${{ github.actor }}
+          IMAGE_TAG: ${{ needs.build.outputs.sha }}
