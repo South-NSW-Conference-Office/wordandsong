@@ -1,5 +1,6 @@
 import nodemailer from 'nodemailer';
 import type { Registration } from './types';
+import { sabbaticalBatches } from '@/content/site';
 
 const transporter = nodemailer.createTransport({
   host: process.env.SMTP_HOST,
@@ -103,12 +104,22 @@ export async function sendNewsletterNotification(email: string, source: string) 
 }
 
 export async function sendRegistrationNotification(r: Registration) {
-  const roomLabel = r.room === 'private' ? 'Private Room — €1300' : 'Shared Room — €990';
+  // Room and phone are no longer asked for; older records may still carry them.
+  const roomLabel = r.room === 'private'
+    ? 'Private Room — €1300'
+    : r.room === 'shared'
+      ? 'Shared Room — €990'
+      : null;
+  const batchLabel = r.batch
+    ? sabbaticalBatches.find((b) => b.key === r.batch)?.label ?? r.batch
+    : 'Not specified';
 
   await transporter.sendMail({
     from: FROM,
     to: NOTIFY_TO,
-    subject: `New Application — ${r.name}`,
+    // The intake goes in the subject: this email is the durable record, and it
+    // is what the ministry sorts applicants by.
+    subject: `New Application (${batchLabel}) — ${r.name}`,
     html: `
       <div style="font-family: Georgia, serif; max-width: 600px; margin: 0 auto; color: #2c2c2c;">
         <div style="background: #3a5a3a; padding: 24px 32px;">
@@ -119,11 +130,12 @@ export async function sendRegistrationNotification(r: Registration) {
         <div style="background: #faf8f4; padding: 32px;">
           <table style="width: 100%; border-collapse: collapse;">
             ${[
+              ['Intake', batchLabel],
               ['Name', r.name],
               ['Email', r.email],
-              ['Phone', r.phone || '—'],
               ['Country', r.country],
-              ['Room', roomLabel],
+              ...(r.phone ? [['Phone', r.phone]] : []),
+              ...(roomLabel ? [['Room', roomLabel]] : []),
               ['How they heard', r.referral || '—'],
               ['Submitted', new Date(r.submittedAt).toLocaleString('en-GB', { dateStyle: 'long', timeStyle: 'short' })],
             ]

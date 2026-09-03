@@ -40,9 +40,9 @@ export function FeaturedPlaylist({
         )}
       </div>
       <div className="p-6 md:p-8 text-center">
-        <h3 className="font-serif text-2xl font-medium">{title}</h3>
+        <h3 className="font-serif text-xl font-medium md:text-2xl">{title}</h3>
         {description && (
-          <p className="font-serif text-[17px] text-charcoal/75 leading-relaxed mt-2 max-w-xl mx-auto">
+          <p className="font-serif text-[15px] text-charcoal/75 leading-relaxed mt-2 max-w-xl mx-auto md:text-[17px]">
             {description}
           </p>
         )}

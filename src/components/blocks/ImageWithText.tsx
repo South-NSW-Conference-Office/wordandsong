@@ -37,10 +37,10 @@ export function ImageWithText({
       </div>
       <div className={imageRight ? "md:order-1" : ""}>
         {eyebrow && <SectionDivider text={eyebrow} />}
-        <h2 className="font-serif text-3xl md:text-[38px] font-medium leading-tight mb-5">
+        <h2 className="font-serif text-2xl md:text-[38px] font-medium leading-tight mb-5">
           {title}
         </h2>
-        <div className="font-serif text-[19px] leading-relaxed text-charcoal/80 space-y-4">
+        <div className="font-serif text-[17px] leading-relaxed text-charcoal/80 space-y-4 md:text-[19px]">
           {children}
         </div>
         {cta && (

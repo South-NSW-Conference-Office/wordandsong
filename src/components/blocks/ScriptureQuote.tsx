@@ -10,7 +10,7 @@ export function ScriptureQuote({
   return (
     <blockquote className="text-center max-w-2xl mx-auto py-6">
       <p
-        className={`font-serif italic text-2xl md:text-[28px] leading-relaxed ${
+        className={`font-serif italic text-xl md:text-[28px] leading-relaxed ${
           light ? "text-white/95" : "text-charcoal"
         }`}
       >

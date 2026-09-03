@@ -18,13 +18,6 @@ const cards: JourneyCard[] = [
     image: "/images/cards/worship.jpg",
   },
   {
-    eyebrow: "Learn",
-    title: "Explore Teaching",
-    detail: "Bible teaching and preaching centred on Jesus and Sabbath.",
-    href: "/watch#teaching",
-    image: "/images/cards/learn.jpg",
-  },
-  {
     eyebrow: "Rest",
     title: "Learn More",
     detail: "The Word & Song Sabbatical — ten unhurried days to be with Him.",
@@ -35,7 +28,7 @@ const cards: JourneyCard[] = [
 
 export function JourneyCards() {
   return (
-    <div className="grid gap-8 md:grid-cols-3 max-w-5xl mx-auto">
+    <div className="grid gap-8 md:grid-cols-2 max-w-3xl mx-auto">
       {cards.map((card) => (
         <Link
           key={card.title}
@@ -56,14 +49,14 @@ export function JourneyCards() {
             <p className="font-sans text-[11px] tracking-[0.3em] uppercase text-white/75 mb-2">
               {card.eyebrow}
             </p>
-            <h3 className="font-serif text-[28px] font-medium leading-tight">
+            <h3 className="font-serif text-[25px] font-medium leading-tight md:text-[28px]">
               {card.title}
             </h3>
 
             {/* Detail — always visible on touch screens, revealed on hover from md up */}
             <div className="md:max-h-0 md:opacity-0 md:overflow-hidden md:transition-all md:duration-500 md:ease-out md:group-hover:max-h-32 md:group-hover:opacity-100">
               <span className="block w-10 h-px bg-white/50 my-3" />
-              <p className="font-serif italic text-[17px] leading-relaxed text-white/90">
+              <p className="font-serif italic text-[15px] leading-relaxed text-white/90 md:text-[17px]">
                 {card.detail}
               </p>
             </div>

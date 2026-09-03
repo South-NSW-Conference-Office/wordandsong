@@ -77,9 +77,9 @@ export function Header() {
                 key={item.href}
                 href={item.href}
                 onClick={() => setOpen(false)}
-                className={`font-serif text-3xl transition-colors ${
+                className={`font-serif text-2xl transition-colors ${
                   isActive(item.href) ? "text-gold" : "text-white hover:text-gold"
-                }`}
+                } md:text-3xl`}
               >
                 {item.label}
               </Link>

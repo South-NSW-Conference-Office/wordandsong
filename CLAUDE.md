@@ -75,9 +75,12 @@ not load three players on arrival. Don't drop a raw `<iframe>` into a page.
 
 The live application is an **embedded Google Form**, inside `components/blocks/ApplySection.tsx`.
 That block also carries the Koivikko rooms video and the invitation copy, and it keeps `id="apply"`
-so the `#apply` anchors on the Sabbatical page resolve on whichever page renders it. It is currently
-rendered at the bottom of the home page, `/sabbatical`, and `/be-restored` — so a change to the form
-or the copy is a single edit in that one block. Do not re-inline it into a page.
+so the `#apply` anchors resolve on whichever page renders it. Do not re-inline it into a page.
+
+It is rendered on **`/sabbatical` only**. That page is the single destination for the whole funnel —
+it holds `#details`, `#handbook` and `#apply`, and the home hero's Apply / View Details / View
+Handbook links all point into it. The home page deliberately does **not** carry its own copy of the
+form, so the application exists in exactly one place and cannot drift out of sync.
 
 ### The in-repo registration pipeline is dormant
 

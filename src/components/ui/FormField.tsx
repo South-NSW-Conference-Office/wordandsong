@@ -1,5 +1,5 @@
 export const inputCls =
-  'w-full border border-gray-300 bg-white px-4 py-3 font-serif text-[17px] text-charcoal focus:outline-none focus:border-forest transition-colors';
+  'w-full border border-gray-300 bg-white px-3.5 py-2.5 font-serif text-[17px] text-charcoal focus:outline-none focus:border-forest transition-colors';
 
 export function FormField({
   label,
@@ -10,7 +10,7 @@ export function FormField({
 }) {
   return (
     <div>
-      <label className="block font-sans text-[13px] tracking-[0.15em] uppercase text-charcoal/70 mb-1.5">
+      <label className="block font-sans text-[12px] tracking-[0.15em] uppercase text-charcoal/70 mb-1 md:text-[13px]">
         {label}
       </label>
       {children}

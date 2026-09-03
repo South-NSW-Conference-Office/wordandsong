@@ -32,7 +32,7 @@ export default function DashboardPage() {
           <Image src="https://s3.ap-southeast-2.wasabisys.com/adventistcommunityservices/wordandsong/logo.png" alt="Word & Song" width={120} height={80} className="w-24 object-contain" />
           <div className="border-l border-white/20 pl-4">
             <p className="font-sans text-[10px] tracking-[0.25em] uppercase text-white/60">Admin</p>
-            <p className="font-sans text-[13px] tracking-[0.15em] uppercase text-white">Registrations</p>
+            <p className="font-sans text-[12px] tracking-[0.15em] uppercase text-white md:text-[13px]">Registrations</p>
           </div>
         </div>
         <LogoutButton />
@@ -50,7 +50,7 @@ export default function DashboardPage() {
           ].map((s) => (
             <div key={s.label} className="bg-white border border-gray-200 p-5 text-center shadow-sm">
               <p className="font-sans text-[11px] tracking-[0.2em] uppercase text-charcoal/50 mb-1">{s.label}</p>
-              <p className="text-4xl text-charcoal mb-0.5">{s.value}</p>
+              <p className="text-3xl text-charcoal mb-0.5 md:text-4xl">{s.value}</p>
               <p className="font-sans text-[11px] text-charcoal/40">{s.sub}</p>
             </div>
           ))}
@@ -91,19 +91,19 @@ export default function DashboardPage() {
         {/* Table */}
         <div className="bg-white border border-gray-200 shadow-sm overflow-x-auto">
           <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100">
-            <h2 className="text-xl text-charcoal">All Registrations</h2>
+            <h2 className="text-lg text-charcoal md:text-xl">All Registrations</h2>
             <ExportButton registrations={registrations} />
           </div>
 
           {registrations.length === 0 ? (
             <div className="text-center py-20">
-              <p className="font-sans text-[13px] tracking-[0.15em] uppercase text-charcoal/30">No registrations yet</p>
+              <p className="font-sans text-[12px] tracking-[0.15em] uppercase text-charcoal/30 md:text-[13px]">No registrations yet</p>
             </div>
           ) : (
             <table className="w-full text-left">
               <thead>
                 <tr className="border-b border-gray-100 bg-cream/50">
-                  {['Name', 'Email', 'Phone', 'Country', 'Room', 'How they heard', 'Submitted', 'Status', 'Actions'].map((h) => (
+                  {['Intake', 'Name', 'Email', 'Phone', 'Country', 'Room', 'How they heard', 'Submitted', 'Status', 'Actions'].map((h) => (
                     <th key={h} className="px-4 py-3 font-sans text-[11px] tracking-[0.15em] uppercase text-charcoal/50 whitespace-nowrap">
                       {h}
                     </th>
@@ -113,17 +113,22 @@ export default function DashboardPage() {
               <tbody>
                 {registrations.map((r: Registration) => (
                   <tr key={r.id} className="border-b border-gray-50 hover:bg-cream/30 transition-colors">
-                    <td className="px-4 py-3 text-[15px] text-charcoal font-medium whitespace-nowrap">{r.name}</td>
-                    <td className="px-4 py-3 text-[14px] text-charcoal/70">{r.email}</td>
-                    <td className="px-4 py-3 text-[14px] text-charcoal/70 whitespace-nowrap">{r.phone || '—'}</td>
-                    <td className="px-4 py-3 text-[14px] text-charcoal/70 whitespace-nowrap">{r.country}</td>
                     <td className="px-4 py-3 whitespace-nowrap">
-                      <span className={`font-sans text-[11px] tracking-wide uppercase px-2 py-1 ${r.room === 'private' ? 'bg-gold/20 text-yellow-800' : 'bg-gray-100 text-charcoal/60'}`}>
-                        {r.room}
+                      <span className={`font-sans text-[11px] tracking-wide uppercase px-2 py-1 ${r.batch === 'winter' ? 'bg-forest/15 text-forest' : r.batch === 'fall' ? 'bg-gold/20 text-yellow-800' : 'bg-gray-100 text-charcoal/40'}`}>
+                        {r.batch ?? '—'}
                       </span>
                     </td>
-                    <td className="px-4 py-3 text-[13px] text-charcoal/50 max-w-[180px] truncate">{r.referral || '—'}</td>
-                    <td className="px-4 py-3 text-[13px] text-charcoal/50 whitespace-nowrap">
+                    <td className="px-4 py-3 text-[14px] text-charcoal font-medium whitespace-nowrap md:text-[15px]">{r.name}</td>
+                    <td className="px-4 py-3 text-[13px] text-charcoal/70 md:text-[14px]">{r.email}</td>
+                    <td className="px-4 py-3 text-[13px] text-charcoal/70 whitespace-nowrap md:text-[14px]">{r.phone || '—'}</td>
+                    <td className="px-4 py-3 text-[13px] text-charcoal/70 whitespace-nowrap md:text-[14px]">{r.country}</td>
+                    <td className="px-4 py-3 whitespace-nowrap">
+                      <span className={`font-sans text-[11px] tracking-wide uppercase px-2 py-1 ${r.room === 'private' ? 'bg-gold/20 text-yellow-800' : r.room ? 'bg-gray-100 text-charcoal/60' : 'bg-transparent text-charcoal/30'}`}>
+                        {r.room ?? '—'}
+                      </span>
+                    </td>
+                    <td className="px-4 py-3 text-[12px] text-charcoal/50 max-w-[180px] truncate md:text-[13px]">{r.referral || '—'}</td>
+                    <td className="px-4 py-3 text-[12px] text-charcoal/50 whitespace-nowrap md:text-[13px]">
                       {new Date(r.submittedAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}
                     </td>
                     <td className="px-4 py-3">
@@ -142,7 +147,7 @@ export default function DashboardPage() {
         {/* Newsletter subscribers */}
         <div className="bg-white border border-gray-200 shadow-sm overflow-x-auto mt-10">
           <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100">
-            <h2 className="text-xl text-charcoal">
+            <h2 className="text-lg text-charcoal md:text-xl">
               Newsletter Subscribers
               <span className="font-sans text-[12px] text-charcoal/40 ml-2">{subscribers.length}</span>
             </h2>
@@ -151,7 +156,7 @@ export default function DashboardPage() {
 
           {subscribers.length === 0 ? (
             <div className="text-center py-16">
-              <p className="font-sans text-[13px] tracking-[0.15em] uppercase text-charcoal/30">No subscribers yet</p>
+              <p className="font-sans text-[12px] tracking-[0.15em] uppercase text-charcoal/30 md:text-[13px]">No subscribers yet</p>
             </div>
           ) : (
             <table className="w-full text-left">
@@ -167,9 +172,9 @@ export default function DashboardPage() {
               <tbody>
                 {subscribers.map((s) => (
                   <tr key={s.id} className="border-b border-gray-50 hover:bg-cream/30 transition-colors">
-                    <td className="px-4 py-3 text-[15px] text-charcoal">{s.email}</td>
-                    <td className="px-4 py-3 text-[13px] text-charcoal/50 whitespace-nowrap">{s.source}</td>
-                    <td className="px-4 py-3 text-[13px] text-charcoal/50 whitespace-nowrap">
+                    <td className="px-4 py-3 text-[14px] text-charcoal md:text-[15px]">{s.email}</td>
+                    <td className="px-4 py-3 text-[12px] text-charcoal/50 whitespace-nowrap md:text-[13px]">{s.source}</td>
+                    <td className="px-4 py-3 text-[12px] text-charcoal/50 whitespace-nowrap md:text-[13px]">
                       {new Date(s.subscribedAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}
                     </td>
                   </tr>

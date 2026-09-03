@@ -19,9 +19,9 @@ export function CtaBanner({
             {eyebrow}
           </p>
         )}
-        <h2 className="font-serif text-3xl md:text-[38px] font-medium leading-tight">{title}</h2>
+        <h2 className="font-serif text-2xl md:text-[38px] font-medium leading-tight">{title}</h2>
         {text && (
-          <p className="font-serif text-[19px] text-white/85 leading-relaxed mt-4">{text}</p>
+          <p className="font-serif text-[17px] text-white/85 leading-relaxed mt-4 md:text-[19px]">{text}</p>
         )}
         <div className="mt-8">
           <GhostButton href={cta.href} variant="light">
