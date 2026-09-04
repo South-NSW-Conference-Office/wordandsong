@@ -1,9 +1,13 @@
 # ---------------------------------------------------------------------------
-# wordandsong — post a build report to Kolaboreyt on every push to main.
+# wordandsong — post build reports to Kolaboreyt.
 #
-# Writes one item per push to the "Word & Song — Build Log" board, so the
-# project management side has a record of what shipped without anyone
-# copying commit messages across by hand.
+# On every push to main, writes one item to the "Word & Song — Build Log"
+# board, so the project management side has a record of what shipped without
+# anyone copying commit messages across by hand.
+#
+# Can also be run by hand for two one-off jobs:
+#   mode=probe      describe the API (what mutations exist, board column ids)
+#   mode=backfill   post the project's existing history, paced and resumable
 #
 # This job is deliberately independent of `deploy.yml`: reporting must never
 # be able to fail, delay, or gate a production deploy. It only reads the repo.
@@ -20,8 +24,17 @@ on:
     branches: [main]
   workflow_dispatch:
     inputs:
-      probe:
-        description: 'Describe the Kolaboreyt API instead of posting a report'
+      mode:
+        description: 'What to run'
+        type: choice
+        options: [report, probe, backfill]
+        default: probe
+      limit:
+        description: 'backfill: stop after N new items (blank = all 88)'
+        type: string
+        default: '5'
+      dry_run:
+        description: 'backfill: list what would be posted, post nothing'
         type: boolean
         default: false
 
@@ -29,17 +42,27 @@ on:
 permissions:
   contents: read
 
+# Never let two runs post to the same board at once — concurrent backfills
+# would race past the dedupe check and create duplicate items.
+concurrency:
+  group: kolaboreyt-report
+  cancel-in-progress: false
+
 jobs:
   report:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Backfill walks the whole history, so it needs more than the
+          # single commit a default shallow checkout provides.
+          fetch-depth: 0
 
       - uses: actions/setup-node@v4
         with:
           node-version: 22
 
-      - name: Post build report
+      - name: Post to Kolaboreyt
         env:
           KOLABOREYT_API_TOKEN: ${{ secrets.KOLABOREYT_API_TOKEN }}
           KOLABOREYT_BOARD_ID: brd_81faca84e5c3e40bba544f5c
@@ -47,9 +70,21 @@ jobs:
           # run script, so a commit message containing shell metacharacters
           # cannot execute anything on the runner.
           COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
+          MODE: ${{ inputs.mode || 'report' }}
+          LIMIT: ${{ inputs.limit }}
+          DRY_RUN: ${{ inputs.dry_run }}
         run: |
-          if [ "${{ inputs.probe }}" = "true" ]; then
-            node scripts/kolaboreyt-report.mjs --probe
-          else
-            node scripts/kolaboreyt-report.mjs
-          fi
+          case "$MODE" in
+            probe)
+              node scripts/kolaboreyt-report.mjs --probe
+              ;;
+            backfill)
+              args="--backfill"
+              [ -n "$LIMIT" ] && args="$args --limit=$LIMIT"
+              [ "$DRY_RUN" = "true" ] && args="$args --dry-run"
+              node scripts/kolaboreyt-report.mjs $args
+              ;;
+            *)
+              node scripts/kolaboreyt-report.mjs
+              ;;
+          esac
