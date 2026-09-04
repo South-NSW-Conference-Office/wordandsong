@@ -65,7 +65,12 @@ jobs:
       - name: Post to Kolaboreyt
         env:
           KOLABOREYT_API_TOKEN: ${{ secrets.KOLABOREYT_API_TOKEN }}
-          KOLABOREYT_BOARD_ID: brd_81faca84e5c3e40bba544f5c
+          # The "Word and Song" board in the SNSW workspace — a live board that
+          # three people share. Reports go into its own CLING section so they
+          # stay clear of the What To Do / Working On It / Done columns people
+          # actually work from.
+          KOLABOREYT_BOARD_ID: brd_f98ae00477dba2310dbda227
+          KOLABOREYT_GROUP_NAME: CLING
           # Passed through the environment rather than interpolated into the
           # run script, so a commit message containing shell metacharacters
           # cannot execute anything on the runner.

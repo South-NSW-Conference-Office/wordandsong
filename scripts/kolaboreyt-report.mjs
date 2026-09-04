@@ -28,6 +28,9 @@ const ENDPOINT = process.env.KOLABOREYT_ENDPOINT ?? 'https://api.kolaboreyt.com/
 const API_VERSION = process.env.KOLABOREYT_API_VERSION ?? '2026-07';
 const TOKEN = process.env.KOLABOREYT_API_TOKEN;
 const BOARD_ID = process.env.KOLABOREYT_BOARD_ID;
+// Which section of the board to write into, matched by title. Resolved to an
+// id at runtime, because group ids are not surfaced anywhere in the web app.
+const GROUP_NAME = process.env.KOLABOREYT_GROUP_NAME ?? 'CLING';
 const REPO = process.env.GITHUB_REPOSITORY ?? 'South-NSW-Conference-Office/wordandsong';
 
 const arg = (name, fallback) => {
@@ -89,35 +92,37 @@ const reason = (r) =>
 // success so a long backfill doesn't re-try the losing shapes 88 times.
 let winner = null;
 
-function candidates(name, body) {
+function candidates(name, body, groupId) {
   return [
     {
-      label: 'create_item(board_id, item_name)',
-      query: `mutation ($board: ID!, $name: String!) {
-                create_item(board_id: $board, item_name: $name) { id name }
+      label: 'create_item(board_id, group_id, item_name)',
+      query: `mutation ($board: ID!, $group: ID!, $name: String!) {
+                create_item(board_id: $board, group_id: $group, item_name: $name) { id name }
               }`,
-      variables: { board: BOARD_ID, name },
+      variables: { board: BOARD_ID, group: groupId, name },
     },
     {
-      label: 'createItem(boardId, name)',
-      query: `mutation ($board: ID!, $name: String!) {
-                createItem(boardId: $board, name: $name) { id name }
+      label: 'createItem(boardId, groupId, name)',
+      query: `mutation ($board: ID!, $group: ID!, $name: String!) {
+                createItem(boardId: $board, groupId: $group, name: $name) { id name }
               }`,
-      variables: { board: BOARD_ID, name },
+      variables: { board: BOARD_ID, group: groupId, name },
     },
     {
-      label: 'createItem(input:{boardId,name,description})',
+      label: 'createItem(input:{boardId,groupId,name,description})',
       query: `mutation ($input: CreateItemInput!) {
                 createItem(input: $input) { id name }
               }`,
-      variables: { input: { boardId: BOARD_ID, name, description: body } },
+      variables: {
+        input: { boardId: BOARD_ID, groupId, name, description: body },
+      },
     },
   ];
 }
 
 // Returns the created item, or throws with every error the server gave us.
-async function createItem(name, body) {
-  const tries = candidates(name, body);
+async function createItem(name, body, groupId) {
+  const tries = candidates(name, body, groupId);
   const ordered = winner ? tries.filter((c) => c.label === winner) : tries;
   const errors = [];
 
@@ -146,6 +151,29 @@ async function existingItemNames() {
   }
   const items = res.data?.boards?.[0]?.items ?? [];
   return new Set(items.map((i) => i.name));
+}
+
+// Find the section to write into by title. Refuse to guess: writing 88 items
+// into the wrong section of a board three people share is not something to
+// recover from by hand.
+async function resolveGroupId() {
+  const res = await gql(
+    `query ($ids: [ID!]) { boards(ids: $ids) { groups { id title } } }`,
+    { ids: [BOARD_ID] },
+  );
+  if (failed(res)) {
+    throw new Error(`could not read board sections: ${reason(res)}`);
+  }
+  const groups = res.data?.boards?.[0]?.groups ?? [];
+  const match = groups.find(
+    (g) => g.title?.trim().toLowerCase() === GROUP_NAME.trim().toLowerCase(),
+  );
+  if (!match) {
+    const titles = groups.map((g) => `"${g.title}"`).join(', ') || '(none)';
+    throw new Error(`no section titled "${GROUP_NAME}" on this board. Found: ${titles}`);
+  }
+  console.log(`Writing into section "${match.title}" (${match.id})`);
+  return match.id;
 }
 
 // --- the commits -----------------------------------------------------------
@@ -251,7 +279,8 @@ async function report() {
   const item = itemFor(currentCommit());
   console.log(`Reporting "${item.name}" to board ${BOARD_ID}`);
   try {
-    console.log(JSON.stringify(await createItem(item.name, item.body), null, 2));
+    const groupId = await resolveGroupId();
+    console.log(JSON.stringify(await createItem(item.name, item.body, groupId), null, 2));
   } catch (err) {
     // Fail loudly: a reporting step that quietly does nothing is worse than no
     // reporting step, because the board then looks current when it isn't.
@@ -285,6 +314,8 @@ async function backfill() {
     return;
   }
 
+  const groupId = await resolveGroupId();
+
   let posted = 0;
   for (const item of todo) {
     if (posted >= LIMIT) {
@@ -292,7 +323,7 @@ async function backfill() {
       break;
     }
     try {
-      await createItem(item.name, item.body);
+      await createItem(item.name, item.body, groupId);
       posted += 1;
       console.log(`[${posted}/${Math.min(todo.length, LIMIT)}] ${item.name}`);
     } catch (err) {
