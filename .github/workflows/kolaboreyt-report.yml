@@ -1,0 +1,55 @@
+# ---------------------------------------------------------------------------
+# wordandsong — post a build report to Kolaboreyt on every push to main.
+#
+# Writes one item per push to the "Word & Song — Build Log" board, so the
+# project management side has a record of what shipped without anyone
+# copying commit messages across by hand.
+#
+# This job is deliberately independent of `deploy.yml`: reporting must never
+# be able to fail, delay, or gate a production deploy. It only reads the repo.
+#
+# The API token lives in the KOLABOREYT_API_TOKEN repo secret. It is scoped to
+# view boards / view items / create and edit items — it cannot create boards,
+# touch columns, read docs, or change automations.
+# ---------------------------------------------------------------------------
+
+name: kolaboreyt-report
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      probe:
+        description: 'Describe the Kolaboreyt API instead of posting a report'
+        type: boolean
+        default: false
+
+# Read-only: this job checks out the repo and talks to a third-party API.
+permissions:
+  contents: read
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Post build report
+        env:
+          KOLABOREYT_API_TOKEN: ${{ secrets.KOLABOREYT_API_TOKEN }}
+          KOLABOREYT_BOARD_ID: brd_81faca84e5c3e40bba544f5c
+          # Passed through the environment rather than interpolated into the
+          # run script, so a commit message containing shell metacharacters
+          # cannot execute anything on the runner.
+          COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
+        run: |
+          if [ "${{ inputs.probe }}" = "true" ]; then
+            node scripts/kolaboreyt-report.mjs --probe
+          else
+            node scripts/kolaboreyt-report.mjs
+          fi
