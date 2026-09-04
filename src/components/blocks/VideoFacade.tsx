@@ -70,17 +70,21 @@ export function VideoFacade({
         className="object-cover transition-transform duration-500 group-hover:scale-105"
       />
       <span className="absolute inset-0 bg-black/20 transition-colors group-hover:bg-black/10" />
-      <span className="absolute inset-0 flex items-center justify-center">
+      {/* Top-right rather than dead centre: the middle of a video still is
+          usually the subject's face, and the button sat on it. `items-start
+          justify-end` with padding keeps it clear of the rounded corner at
+          every size. */}
+      <span className="absolute inset-0 flex items-start justify-end p-2 sm:p-3">
         <span
           className={`flex items-center justify-center rounded-full bg-white/90 shadow-lg transition-transform group-hover:scale-110 ${
-            size === "lg" ? "w-12 h-12 sm:w-14 sm:h-14" : "w-6 h-6 sm:w-7 sm:h-7"
+            size === "lg" ? "w-8 h-8 sm:w-9 sm:h-9" : "w-5 h-5 sm:w-6 sm:h-6"
           }`}
         >
           {/* play triangle */}
           <svg
             viewBox="0 0 24 24"
             className={`ml-px fill-charcoal ${
-              size === "lg" ? "w-5 h-5 sm:w-6 sm:h-6" : "w-2.5 h-2.5 sm:w-3 sm:h-3"
+              size === "lg" ? "w-3.5 h-3.5 sm:w-4 sm:h-4" : "w-2 h-2 sm:w-2.5 sm:h-2.5"
             }`}
             aria-hidden="true"
           >
