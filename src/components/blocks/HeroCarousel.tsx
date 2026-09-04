@@ -109,7 +109,7 @@ export function HeroCarousel() {
             <p className="font-sans text-[11px] tracking-[0.3em] uppercase text-white/80 mb-3">
               {slide.eyebrow}
             </p>
-            <h1 className="font-serif text-[44px] leading-[1.08] font-medium drop-shadow-sm">
+            <h1 className="font-serif text-[39px] leading-[1.08] font-medium drop-shadow-sm md:text-[44px]">
               {slide.title}
             </h1>
             <span className="block w-16 h-px bg-white/60 my-5" />
@@ -118,7 +118,7 @@ export function HeroCarousel() {
             </p>
           </Link>
 
-          <p className="absolute inset-x-0 bottom-56 px-8 font-serif italic text-[19px] leading-relaxed text-white/90">
+          <p className="absolute inset-x-0 bottom-56 px-8 font-serif italic text-[17px] leading-relaxed text-white/90 md:text-[19px]">
             {slide.caption}
           </p>
         </div>

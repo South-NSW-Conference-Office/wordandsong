@@ -15,10 +15,10 @@ function ConfirmationModal({ onClose }: { onClose: () => void }) {
           <div className="inline-flex items-center justify-center w-12 h-12 border border-white/40 mb-4">
             <CheckIcon color="#fff" />
           </div>
-          <h2 className="font-serif text-2xl text-white">Message Sent</h2>
+          <h2 className="font-serif text-xl text-white md:text-2xl">Message Sent</h2>
         </div>
         <div className="px-8 py-8 text-center">
-          <p className="font-serif text-[18px] leading-relaxed text-charcoal mb-8">
+          <p className="font-serif text-[16px] leading-relaxed text-charcoal mb-8 md:text-[18px]">
             Thank you for reaching out.<br />
             We&apos;ll reply as soon as we can.
           </p>
@@ -81,21 +81,25 @@ export function ContactForm() {
     <>
       {showModal && <ConfirmationModal onClose={handleClose} />}
 
-      <form ref={formRef} onSubmit={handleSubmit} className="space-y-5">
-        <FormField label="Name">
-          <input type="text" name="name" required className={inputCls} />
-        </FormField>
+      <form ref={formRef} onSubmit={handleSubmit} className="space-y-3 md:space-y-4 text-left">
+        {/* Name and email share a row: two short fields stacked made the form
+            taller than the message box it exists to serve. */}
+        <div className="grid sm:grid-cols-2 gap-3 md:gap-4">
+          <FormField label="Name">
+            <input type="text" name="name" required className={inputCls} />
+          </FormField>
 
-        <FormField label="Email Address">
-          <input type="email" name="email" required className={inputCls} />
-        </FormField>
+          <FormField label="Email Address">
+            <input type="email" name="email" required className={inputCls} />
+          </FormField>
+        </div>
 
         <FormField label="Subject">
           <input type="text" name="subject" className={inputCls} />
         </FormField>
 
         <FormField label="Message">
-          <textarea name="message" rows={6} required className={`${inputCls} resize-none`} />
+          <textarea name="message" rows={4} required className={`${inputCls} resize-none h-20 md:h-auto`} />
         </FormField>
 
         {/* Honeypot — hidden from real users */}
@@ -107,18 +111,22 @@ export function ContactForm() {
         </div>
 
         {status === 'error' && (
-          <p className="font-sans text-[13px] text-red-500">
+          <p className="font-sans text-[12px] text-red-500 md:text-[13px]">
             Something went wrong. Please try again or email us directly.
           </p>
         )}
 
-        <button
-          type="submit"
-          disabled={status === 'loading'}
-          className="w-full bg-forest text-white font-sans text-[12px] tracking-[0.2em] uppercase py-4 hover:bg-forest/90 transition-colors disabled:opacity-60 mt-2"
-        >
-          {status === 'loading' ? 'Sending…' : 'Send Message'}
-        </button>
+        {/* Not full-width: this is the lesser of the page's two forms, and a
+            full-bleed forest bar here reads as loud as the application's. */}
+        <div className="text-center pt-1">
+          <button
+            type="submit"
+            disabled={status === 'loading'}
+            className="inline-block bg-forest text-white font-sans text-[10px] md:text-[12px] tracking-[0.15em] md:tracking-[0.2em] uppercase px-8 md:px-10 py-3 hover:bg-forest/90 transition-colors disabled:opacity-60"
+          >
+            {status === 'loading' ? 'Sending…' : 'Send Message'}
+          </button>
+        </div>
       </form>
     </>
   );

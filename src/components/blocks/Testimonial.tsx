@@ -16,7 +16,7 @@ export function Testimonial({
       }`}
     >
       <blockquote
-        className={`font-serif italic text-xl md:text-[22px] leading-relaxed ${
+        className={`font-serif italic text-lg md:text-[22px] leading-relaxed ${
           light ? "text-white/95" : "text-charcoal/85"
         }`}
       >
@@ -32,9 +32,9 @@ export function Testimonial({
         </span>
         {detail && (
           <span
-            className={`block font-serif text-[15px] mt-1 ${
+            className={`block font-serif text-[14px] mt-1 ${
               light ? "text-white/70" : "text-charcoal/60"
-            }`}
+            } md:text-[15px]`}
           >
             {detail}
           </span>

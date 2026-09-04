@@ -7,7 +7,6 @@ import { ScriptureQuote } from "@/components/blocks/ScriptureQuote";
 import { CtaBanner } from "@/components/blocks/CtaBanner";
 import { Section } from "@/components/ui/Section";
 import { SectionDivider } from "@/components/ui/SectionDivider";
-import { GhostButton } from "@/components/ui/GhostButton";
 import { byCategory, featuredPlaylist } from "@/content/videos";
 
 export const metadata: Metadata = {
@@ -62,13 +61,10 @@ export default function WorshipPage() {
       {worship.length > 0 && (
         <Section width="wide">
           <SectionDivider text="Recent Worship" />
-          <p className="font-serif text-[19px] text-charcoal/80 text-center max-w-2xl mx-auto mb-10">
+          <p className="font-serif text-[17px] text-charcoal/80 text-center max-w-2xl mx-auto mb-10 md:text-[19px]">
             The most recent singalongs and worship videos.
           </p>
           <VideoGrid videos={worship} />
-          <div className="text-center mt-10">
-            <GhostButton href="/watch#worship">See All Videos</GhostButton>
-          </div>
         </Section>
       )}
 

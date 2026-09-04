@@ -15,12 +15,12 @@ export function EventCard({ event }: { event: Event }) {
         <p className="font-sans text-[11px] tracking-[0.25em] uppercase text-gold mb-2">
           {event.dates} &middot; {event.location}
         </p>
-        <h3 className="font-serif text-2xl font-medium leading-snug mb-3">
+        <h3 className="font-serif text-xl font-medium leading-snug mb-3 md:text-2xl">
           <Link href={`/events/${event.slug}`} className="hover:text-forest transition-colors">
             {event.title}
           </Link>
         </h3>
-        <p className="font-serif text-[17px] leading-relaxed text-charcoal/75 flex-1">
+        <p className="font-serif text-[15px] leading-relaxed text-charcoal/75 flex-1 md:text-[17px]">
           {event.description}
         </p>
         <div className="mt-6">

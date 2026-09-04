@@ -35,7 +35,7 @@ export default function LoginPage() {
       <div className="w-full max-w-sm">
         <div className="text-center mb-8">
           <Image src="https://s3.ap-southeast-2.wasabisys.com/adventistcommunityservices/wordandsong/logo.png" alt="Word & Song" width={180} height={120} className="w-32 object-contain mx-auto mb-6" />
-          <h1 className="text-2xl text-charcoal mb-1">Dashboard</h1>
+          <h1 className="text-xl text-charcoal mb-1 md:text-2xl">Dashboard</h1>
           <p className="font-sans text-[12px] tracking-[0.2em] uppercase text-charcoal/50">Registrations</p>
         </div>
         <form onSubmit={handleSubmit} className="space-y-4">
@@ -48,7 +48,7 @@ export default function LoginPage() {
               className={inputCls}
             />
           </FormField>
-          {error && <p className="text-red-500 font-sans text-[13px]">{error}</p>}
+          {error && <p className="text-red-500 font-sans text-[12px] md:text-[13px]">{error}</p>}
           <button
             type="submit"
             disabled={loading}

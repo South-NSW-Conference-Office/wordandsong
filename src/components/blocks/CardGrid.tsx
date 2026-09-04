@@ -24,8 +24,8 @@ export function CardGrid({ items }: { items: CardItem[] }) {
           )}
           <div className="p-8 flex flex-col flex-1 text-center">
             {item.icon && <div className="flex justify-center mb-4">{item.icon}</div>}
-            <h3 className="font-serif text-2xl font-medium mb-3">{item.title}</h3>
-            <p className="font-serif text-[17px] leading-relaxed text-charcoal/75 flex-1">
+            <h3 className="font-serif text-xl font-medium mb-3 md:text-2xl">{item.title}</h3>
+            <p className="font-serif text-[15px] leading-relaxed text-charcoal/75 flex-1 md:text-[17px]">
               {item.text}
             </p>
             <div className="mt-6">

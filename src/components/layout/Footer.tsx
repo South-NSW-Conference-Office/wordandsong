@@ -15,7 +15,7 @@ export function Footer() {
             height={159}
             className="w-40 object-contain brightness-0 invert opacity-90"
           />
-          <p className="font-serif italic text-white/80 mt-4 text-lg leading-relaxed">
+          <p className="font-serif italic text-white/80 mt-4 text-base leading-relaxed md:text-lg">
             Come to Jesus. Find rest.
           </p>
         </div>
@@ -25,7 +25,7 @@ export function Footer() {
             <Link
               key={item.href}
               href={item.href}
-              className="font-sans text-[11px] tracking-[0.2em] uppercase text-white/70 hover:text-white transition-colors"
+              className="font-sans text-[11px] tracking-[0.2em] uppercase text-white/70 hover:text-white transition-colors py-2"
             >
               {item.label}
             </Link>
@@ -35,7 +35,7 @@ export function Footer() {
               href={site.social.youtube}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-sans text-[11px] tracking-[0.2em] uppercase text-white/70 hover:text-white transition-colors"
+              className="font-sans text-[11px] tracking-[0.2em] uppercase text-white/70 hover:text-white transition-colors py-2"
             >
               YouTube
             </a>
@@ -45,7 +45,7 @@ export function Footer() {
               href={site.social.facebook}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-sans text-[11px] tracking-[0.2em] uppercase text-white/70 hover:text-white transition-colors"
+              className="font-sans text-[11px] tracking-[0.2em] uppercase text-white/70 hover:text-white transition-colors py-2"
             >
               Facebook
             </a>

@@ -37,7 +37,7 @@ export function VideoList({ videos, light = false }: { videos: Video[]; light?: 
           </div>
           <div>
             <h3
-              className={`font-serif text-base sm:text-xl md:text-2xl font-medium leading-snug ${
+              className={`font-serif text-sm sm:text-xl md:text-2xl font-medium leading-snug ${
                 light ? "text-white" : ""
               }`}
             >
@@ -45,7 +45,7 @@ export function VideoList({ videos, light = false }: { videos: Video[]; light?: 
             </h3>
             {video.description && (
               <p
-                className={`font-serif text-[13px] sm:text-[16px] md:text-[17px] leading-snug sm:leading-relaxed mt-1 sm:mt-2 ${
+                className={`font-serif text-[12px] sm:text-[16px] md:text-[17px] leading-snug sm:leading-relaxed mt-1 sm:mt-2 ${
                   light ? "text-white/75" : "text-charcoal/70"
                 }`}
               >
@@ -66,9 +66,9 @@ export function VideoGrid({ videos }: { videos: Video[] }) {
         <div key={video.id} className="bg-white border border-gray-200 shadow-xl rounded overflow-hidden">
           <VideoEmbed youtubeId={video.youtubeId} title={video.title} />
           <div className="p-5">
-            <h3 className="font-serif text-xl font-medium leading-snug">{video.title}</h3>
+            <h3 className="font-serif text-lg font-medium leading-snug md:text-xl">{video.title}</h3>
             {video.description && (
-              <p className="font-serif text-[16px] text-charcoal/70 leading-relaxed mt-1.5">
+              <p className="font-serif text-[15px] text-charcoal/70 leading-relaxed mt-1.5 md:text-[16px]">
                 {video.description}
               </p>
             )}
