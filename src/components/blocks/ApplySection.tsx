@@ -1,66 +1,25 @@
-"use client";
-
-import { useCallback, useEffect, useState } from "react";
-import ApplicationForm from "@/components/ApplicationForm";
-import { sabbaticalBatches } from "@/content/site";
-import type { BatchKey } from "@/lib/types";
+import { applyFormUrl, sabbaticalBatches } from "@/content/site";
 
 /**
  * The Sabbatical application — the Koivikko rooms video, the invitation copy,
- * and the site's own application form. It posts to /api/register; applications
- * land in /dashboard and email the ministry a notification (lib/mailer.ts).
- * This replaced an embedded Google Form.
+ * and the intake buttons, which hand off to a Google Form in a new tab.
  *
- * The form stays behind a "Begin Your Application" button so the foot of the
- * home page isn't a wall of fields for a casual visitor. Arriving at #apply
- * (the Sabbatical page's "Apply Now" links) opens it automatically — following
- * that link *is* the request to see the form.
+ * The form used to be this site's own: ApplicationForm -> POST /api/register ->
+ * lib/store.ts -> /dashboard. That path still compiles but nothing imports it
+ * any more. It wrote applications to a JSON file on disk, and a failed write
+ * lost them; Google captures responses in a Sheet instead, which is the reason
+ * for the switch. Don't wire the in-repo form back up without deciding what
+ * durable storage it would write to.
+ *
+ * A new tab rather than same-tab navigation: the visitor keeps their place in
+ * the page they were reading, and the retreat detail is still there when they
+ * come back. It is not an embed because Google's frame headers make Forms
+ * unreliable inside an iframe.
  *
  * Keeps `id="apply"` so `#apply` anchors resolve on whichever page renders it.
  * Rendered at the bottom of the home page and /sabbatical.
  */
 export function ApplySection() {
-  const [open, setOpen] = useState(false);
-  // Which intake the visitor pressed; seeds the form's intake select.
-  const [chosen, setChosen] = useState<BatchKey>('fall');
-
-  useEffect(() => {
-    const openIfAnchored = () => {
-      if (window.location.hash === "#apply") setOpen(true);
-    };
-    openIfAnchored();
-    window.addEventListener("hashchange", openIfAnchored);
-    return () => window.removeEventListener("hashchange", openIfAnchored);
-  }, []);
-
-  const chosenBatch = sabbaticalBatches.find((b) => b.key === chosen);
-
-  const close = useCallback(() => {
-    setOpen(false);
-    // Drop the #apply hash on the way out. Leave it and the hash never *changes*
-    // on the next "Apply Now" click, so no hashchange fires and the form would
-    // refuse to reopen.
-    if (window.location.hash === "#apply") {
-      window.history.replaceState(null, "", window.location.pathname + window.location.search);
-    }
-  }, []);
-
-  // Escape closes it, and the page behind is locked so the background doesn't
-  // scroll under the dialog on a trackpad or phone.
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") close();
-    };
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    window.addEventListener("keydown", onKey);
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      window.removeEventListener("keydown", onKey);
-    };
-  }, [open, close]);
-
   return (
     // Rendered inside the handbook section, which owns the background and the
     // vertical padding — this block only owns its own anchor.
@@ -69,7 +28,7 @@ export function ApplySection() {
 
         {/* Video beside the invitation, rather than stacked above it — the two
             together are the pitch, and side by side they fit on one screen with
-            the button. The form below returns to a single narrow column. */}
+            the button. */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-14 items-center mb-12">
           {/* aspect-video reserves the height before the file's metadata loads.
               Without it the element is ~150px tall on first paint and jumps to
@@ -99,26 +58,22 @@ export function ApplySection() {
               <span className="block w-10 h-[1px] bg-charcoal/20" />
             </div>
             {/* The intakes again, in the hero's treatment, so choosing a season
-                is what opens the form. Each button toggles: pressing the open
-                one closes the form, pressing the other switches intake without
-                closing. */}
+                is what starts the application. Both lead to the same form —
+                which intake you want is a question inside it — so the choice
+                here is about presentation, not destination. */}
             <div className="grid sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-charcoal/15">
-              {sabbaticalBatches.map((batch) => {
-                const isOpen = open && chosen === batch.key;
-                return (
-                <button
+              {sabbaticalBatches.map((batch) => (
+                <a
                   key={batch.key}
-                  type="button"
-                  onClick={() => {
-                    if (isOpen) {
-                      close();
-                    } else {
-                      setChosen(batch.key);
-                      setOpen(true);
-                    }
-                  }}
-                  aria-expanded={isOpen}
-                  aria-controls="apply-form"
+                  href={applyFormUrl}
+                  target="_blank"
+                  // noopener keeps the new tab from reaching back into this one
+                  // via window.opener; noreferrer stops the referrer header.
+                  rel="noopener noreferrer"
+                  // The visible label is just "Apply", which on its own doesn't
+                  // say which intake or that the tab changes — both matter to a
+                  // screen reader arriving at the second identical-looking link.
+                  aria-label={`Apply for the ${batch.label} intake — opens the application form in a new tab`}
                   className="group px-6 py-6 text-center transition-colors hover:bg-charcoal/[0.04]"
                 >
                   <span className="block font-sans text-[11px] tracking-[0.25em] uppercase text-gold">
@@ -130,59 +85,16 @@ export function ApplySection() {
                     </span>
                   )}
                   <span className="inline-flex items-center gap-2 mt-4 font-sans text-[12px] tracking-[0.2em] uppercase text-charcoal/80 group-hover:text-charcoal">
-                    {isOpen ? "Hide" : "Apply"}
+                    Apply
                     <span className="border-b border-charcoal/40 w-6 transition-all duration-300 group-hover:w-10 group-hover:border-charcoal" />
                   </span>
-                </button>
-                );
-              })}
+                </a>
+              ))}
             </div>
           </div>
         </div>
 
       </div>
-
-      {/* The form is a dialog rather than an inline panel: revealing it in the
-          flow changed the page height on every open and close, which shifted
-          everything below it. An overlay leaves the page untouched. */}
-      {open && (
-        <div
-          className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto p-4 sm:p-8"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Sabbatical application"
-        >
-          <div
-            className="fixed inset-0 bg-black/50 backdrop-blur-sm"
-            onClick={close}
-            aria-hidden="true"
-          />
-
-          <div
-            id="apply-form"
-            className="relative w-full max-w-xl my-auto bg-white shadow-2xl rounded animate-fade-in"
-          >
-            <div className="flex items-center justify-between px-6 md:px-8 pt-6">
-              <p className="font-sans text-[11px] tracking-[0.2em] uppercase text-charcoal/50">
-                {chosenBatch?.label ?? "Application"}
-                {chosenBatch?.dates ? ` — ${chosenBatch.dates}` : ""}
-              </p>
-              <button
-                type="button"
-                onClick={close}
-                aria-label="Close the application form"
-                className="font-sans text-[11px] tracking-[0.2em] uppercase text-charcoal/60 hover:text-charcoal transition-colors pb-0.5 border-b border-charcoal/20 hover:border-charcoal"
-              >
-                Close
-              </button>
-            </div>
-
-            <div className="px-6 md:px-8 pb-6 md:pb-8 pt-5">
-              <ApplicationForm batch={chosen} onDone={close} />
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 }

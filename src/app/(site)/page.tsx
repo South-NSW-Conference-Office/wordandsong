@@ -1,4 +1,5 @@
 import { PageHero } from "@/components/blocks/PageHero";
+import { AtAGlance } from "@/components/blocks/AtAGlance";
 import { BatchChooser } from "@/components/blocks/BatchChooser";
 import HeroVideo from "@/components/HeroVideo";
 import { Section } from "@/components/ui/Section";
@@ -34,6 +35,10 @@ export default function Home() {
       >
         <BatchChooser />
       </PageHero>
+
+      {/* Flush against the hero: where, how long, when and how much, before the
+          visitor has to scroll or read anything. */}
+      <AtAGlance />
 
       {/* An unhurried look at the retreat before the detail starts.
           On a phone the video goes full-bleed: `-mx-6` cancels the section's

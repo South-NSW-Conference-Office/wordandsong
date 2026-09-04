@@ -9,7 +9,7 @@ import { RetreatDetailTabs } from "@/components/blocks/RetreatDetailTabs";
 
 function BookIcon() {
   return (
-    <svg viewBox="0 0 56 56" className="w-7 h-7 md:w-10 md:h-10 shrink-0" fill="none" stroke="#4a5a3a" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
+    <svg viewBox="0 0 56 56" className="w-6 h-6 md:w-8 md:h-8 shrink-0" fill="none" stroke="#4a5a3a" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
       {/* Open book with spine and pages */}
       <path d="M28 44V16" />
       <path d="M28 16 C20 14 12 15 8 17 L8 44 C12 42 20 41 28 44Z" />
@@ -30,7 +30,7 @@ function BookIcon() {
 
 function TreesIcon() {
   return (
-    <svg viewBox="0 0 56 56" className="w-7 h-7 md:w-10 md:h-10 shrink-0" fill="none" stroke="#4a5a3a" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
+    <svg viewBox="0 0 56 56" className="w-6 h-6 md:w-8 md:h-8 shrink-0" fill="none" stroke="#4a5a3a" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
       {/* Tall centre tree */}
       <line x1="28" y1="46" x2="28" y2="28" />
       <polygon points="28,10 18,28 38,28" />
@@ -53,7 +53,7 @@ function TreesIcon() {
 
 function MusicIcon() {
   return (
-    <svg viewBox="0 0 56 56" className="w-7 h-7 md:w-10 md:h-10 shrink-0" fill="none" stroke="#4a5a3a" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
+    <svg viewBox="0 0 56 56" className="w-6 h-6 md:w-8 md:h-8 shrink-0" fill="none" stroke="#4a5a3a" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
       {/* Staff lines */}
       <path d="M10 24 H46" strokeWidth="0.8" opacity="0.4"/>
       <path d="M10 28 H46" strokeWidth="0.8" opacity="0.4"/>
@@ -73,7 +73,7 @@ function MusicIcon() {
 
 function WheatIcon() {
   return (
-    <svg viewBox="0 0 56 56" className="w-7 h-7 md:w-10 md:h-10 shrink-0" fill="none" stroke="#4a5a3a" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
+    <svg viewBox="0 0 56 56" className="w-6 h-6 md:w-8 md:h-8 shrink-0" fill="none" stroke="#4a5a3a" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
       {/* Main stem */}
       <path d="M28 48 L28 12" />
       {/* Wheat head top */}
@@ -95,7 +95,7 @@ function WheatIcon() {
 
 function HandsIcon() {
   return (
-    <svg viewBox="0 0 56 56" className="w-7 h-7 md:w-10 md:h-10 shrink-0" fill="none" stroke="#4a5a3a" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
+    <svg viewBox="0 0 56 56" className="w-6 h-6 md:w-8 md:h-8 shrink-0" fill="none" stroke="#4a5a3a" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
       {/* Left hand */}
       <path d="M10 40 C10 34 13 28 18 24 L18 18 C18 16.5 19 16 20 16 C21 16 22 16.5 22 18 L22 28"/>
       <path d="M22 24 L22 16 C22 14.5 23 14 24 14 C25 14 26 14.5 26 16 L26 24"/>
@@ -139,10 +139,13 @@ export function SabbaticalSections() {
               Step away from the noise and rediscover true rest in Christ. Ten days of God&apos;s Word, nature, worship, and deep renewal.
             </p>
 
-            {/* Icons Row — all five abreast from `md` up, which is the intended
-                alignment. Below that the row would crush the captions, so it
-                steps down to three and then two. */}
-            <div className="flex flex-wrap justify-center gap-x-3 md:gap-x-4 gap-y-5 md:gap-y-10 mt-6 md:mt-10 max-w-4xl mx-auto">
+            {/* Icons Row — five abreast from `md` up.
+                This sits in the left half of a two-column grid, so the row only
+                has ~528px to work with, not the page width: five 150px items
+                needed 814px and wrapped to 3 + 2, with the second row centring
+                itself out of line with the columns above. The widths below are
+                sized to the column that actually contains them. */}
+            <div className="flex flex-wrap justify-center gap-x-3 md:gap-x-2 gap-y-5 md:gap-y-8 mt-6 md:mt-10 max-w-4xl mx-auto">
               {[
                 { icon: <BookIcon />, label: "Bible Study", desc: "Unhurried, thoughtful time in Scripture" },
                 { icon: <TreesIcon />, label: "Nature Walks", desc: "Forests, lakes, and space to breathe" },
@@ -150,7 +153,7 @@ export function SabbaticalSections() {
                 { icon: <WheatIcon />, label: "Plant-Based Meals", desc: "Nourishing, simple, prepared with care" },
                 { icon: <HandsIcon />, label: "Massage & Rest", desc: "Optional treatments and true stillness" },
               ].map((item) => (
-                <div key={item.label} className="w-[94px] md:w-[150px] flex flex-col items-center text-center">
+                <div key={item.label} className="w-[94px] md:w-[98px] flex flex-col items-center text-center">
                   {item.icon}
                   <span className="font-sans text-[10px] md:text-[11px] tracking-[0.1em] md:tracking-[0.15em] uppercase mt-2 md:mt-3 text-charcoal/70 text-balance">
                     {item.label}

@@ -2,21 +2,25 @@
 
 ## What this is
 
-The Word & Song ministry website — a Next.js 14 App Router site (TypeScript, Tailwind) with a
-public marketing/content site, a registration form for the 2026 Sabbatical retreat, and a
-password-protected admin dashboard for the resulting registrations.
+The Word & Song ministry website — a Next.js 14 App Router site (TypeScript, Tailwind), rebuilt as
+a **single-page booking site** for the Finland Sabbatical retreat. Home (`/`) carries the whole
+funnel; applications go out to a Google Form. There is also a password-protected admin dashboard,
+now vestigial (see below).
 
-`docs/user-flow-map.md` is the source of truth for site structure: it maps the ministry's
-"Website Blueprint" PDF into pages, sections, and the one primary action each page drives toward.
-Read it before adding or restructuring a page.
+`docs/user-flow-map.md` predates the single-page rebuild and describes the older multi-page
+structure. Treat it as history, not as the source of truth.
 
 ## Commands
 
 ```bash
-npm run dev      # dev server on :3000
+npm run dev      # defaults to :3000; ../.claude/launch.json runs it on :3006
 npm run build    # production build (also the typecheck — there is no separate tsc script)
 npm run lint     # next lint
+npx tsc --noEmit # typecheck WITHOUT building — use this while a dev server is running
 ```
+
+**Never run `npm run build` while the dev server is running** — it writes the same `.next`
+directory and corrupts it. Use `npx tsc --noEmit` for a typecheck instead.
 
 There is no test suite. Verify changes by running the dev server and looking at the page.
 
@@ -33,7 +37,8 @@ There is no test suite. Verify changes by running the dev server and looking at 
   `FormField`).
 - `src/content/` — all site copy and data as typed TS modules (`site.ts`, `videos.ts`, `events.ts`,
   `articles.ts`). This is the CMS. Adding a video or event means appending to an array here, not
-  touching a page.
+  touching a page. Note `events.ts` and `articles.ts` fed the `/events` and `/resources` routes,
+  which the single-page rebuild deleted — they are currently orphaned.
 - `src/lib/` — `store.ts` (registrations), `mailer.ts` (nodemailer), `auth.ts`, `types.ts`.
 
 Import via the `@/*` alias, which maps to `src/*`.
@@ -41,8 +46,9 @@ Import via the `@/*` alias, which maps to `src/*`.
 ## Content rules (these have bitten us before)
 
 **Only ship the ministry's own content.** Third-party videos (BibleProject, Reawaken Hymns, etc.)
-were once used as visual filler and had to be removed, because the Watch hub presents whatever is in
-`videos.ts` as Word & Song's own work. The same applies to social links: `site.social.youtube` and
+were once used as visual filler and had to be removed, because the Watch hub presented whatever was
+in `videos.ts` as Word & Song's own work. (`/watch` itself went in the single-page rebuild, but the
+rule stands for `/worship` and anything else that renders `videos.ts`.) The same applies to social links: `site.social.youtube` and
 `site.social.facebook` are `null` until the real ministry URLs are known, and every YouTube/Facebook
 button is hidden while they are — the guessed `@wordandsong` handles belong to other people. Do not
 "fill in" a plausible-looking URL or video ID.
@@ -64,8 +70,9 @@ Body copy is serif; eyebrows/labels/buttons are `font-sans text-[11px] tracking-
 Sections come from `<Section>`, which owns the vertical rhythm and max-widths — `band` renders the
 forest-green inverted variant.
 
-Home has a mobile/desktop split hero: `HeroCarousel` under `md:hidden`, static `PageHero` under
-`hidden md:block`.
+Home's hero is a single static `PageHero` with `BatchChooser` inside it. (It once had a
+mobile/desktop split with `HeroCarousel` under `md:hidden`; that went in the single-page rebuild and
+`HeroCarousel.tsx` now has no callers.)
 
 YouTube embeds go through `VideoFacade` (thumbnail + our own play button, iframe loaded on click).
 It exists because YouTube's embed chrome breaks below ~200px wide and because the home page should
@@ -73,26 +80,45 @@ not load three players on arrival. Don't drop a raw `<iframe>` into a page.
 
 ## Applying for the Sabbatical
 
-The live application is an **embedded Google Form**, inside `components/blocks/ApplySection.tsx`.
-That block also carries the Koivikko rooms video and the invitation copy, and it keeps `id="apply"`
-so the `#apply` anchors resolve on whichever page renders it. Do not re-inline it into a page.
+The application is a **Google Form, opened in a new tab** — not embedded. The URL lives in
+`content/site.ts` as `applyFormUrl`; the intake buttons are in `components/blocks/ApplySection.tsx`,
+which also carries the Koivikko rooms video and the invitation copy. It keeps `id="apply"` so the
+`#apply` anchors resolve on whichever page renders it.
 
-It is rendered on **`/sabbatical` only**. That page is the single destination for the whole funnel —
-it holds `#details`, `#handbook` and `#apply`, and the home hero's Apply / View Details / View
-Handbook links all point into it. The home page deliberately does **not** carry its own copy of the
-form, so the application exists in exactly one place and cannot drift out of sync.
+`?hl=en` on that URL is **load-bearing**: the form's own locale is Filipino, so without it
+applicants get English questions wrapped in Tagalog controls ("I-clear ang pinili", "Iba pa:").
+Drop the parameter only once the locale is fixed in the form's own settings.
+
+Not an iframe: Google's frame headers make Forms unreliable embedded. New tab rather than same-tab
+so the visitor keeps their place in the page.
+
+Both intake buttons point at the **same** URL — which season you want is a question inside the form.
+If they ever need to arrive pre-selected, Google's "Get pre-filled link" gives a per-intake URL.
+
+### Intakes: the form is the authority
+
+`sabbaticalBatches` in `content/site.ts` takes its labels and dates from the Google Form's own
+intake question — `Winter / January 18 – 28, 2027` and `Spring / June 7 – 17, 2027`. An applicant
+reads them on the site and then picks from those same options in the form, so the two must not
+drift. If the form's wording changes, change `site.ts` to match.
+
+**The `key` fields are legacy and no longer match the labels**: `key: "fall"` is the January/Winter
+intake and `key: "winter"` is the June/Spring one. They are opaque — nothing renders them — but they
+are baked into `BatchKey` (`lib/types.ts`), `/api/register` and the dashboard's colour coding, so
+renaming means touching all four. Read them as "first intake" and "second intake". The `handbooks`
+array uses the same keys and inherits the same mismatch.
 
 ### The in-repo registration pipeline is dormant
 
 `ApplicationForm.tsx` → `POST /api/register` → `lib/store.ts` → `/dashboard` is a complete,
-still-compiling path that **nothing currently imports**. `ApplicationForm` has no callers; the
-Google Form replaced it. Treat the dashboard as showing nothing in production, and don't "fix" the
-form by wiring it back up unless that's the actual ask.
+still-compiling path that **nothing imports**. It was briefly live, then replaced by the Google Form
+after applications were lost to a failed disk write. Treat the dashboard as empty, and don't wire
+the form back up unless that's the actual ask.
 
-If it is ever revived, the constraints that made it fragile still apply: `store.ts` writes to
-`data/registrations.json` locally (gitignored — it's PII) and `/tmp/registrations.json` on Vercel,
-and **`/tmp` is ephemeral and per-instance**, so the JSON file was never a durable record — the
-email from `mailer.ts` was. It would need a real database.
+If it is ever revived: `store.ts` picks its path off `process.env.VERCEL`, which is a leftover from
+Vercel hosting and is **unset on snswserver** — so it now writes `data/registrations.json` *inside
+the container*, which is destroyed on every redeploy. The JSON was never a durable record; the email
+from `mailer.ts` was. It needs a real database.
 
 ## Contact & mail
 
@@ -111,4 +137,21 @@ Env vars: `DASHBOARD_PASSWORD`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PAS
 - Remote images are allowlisted in `next.config.mjs` (Wasabi S3 for the logo, `i.ytimg.com` for
   YouTube thumbnails). A new remote host must be added there or `next/image` will throw.
 - Google Analytics is wired in `src/app/layout.tsx` via `@next/third-parties`.
-- Deployed on Vercel.
+
+## Deployment
+
+**Not Vercel** (that's stale — `store.ts` still carries a `process.env.VERCEL` branch from it).
+
+`.github/workflows/deploy.yml` builds a linux/amd64 image on a GitHub runner, pushes it to GHCR,
+then deploys to **snswserver** over SSH. The server only pulls the prebuilt image; it does zero
+building. TLS and routing come from the shared nginx-proxy + acme-companion stack via
+`VIRTUAL_HOST` / `LETSENCRYPT_HOST` in `deploy/docker-compose.snswserver.yml`. Live at
+**sabbatical.wordandsong.org**.
+
+It runs on **every push to `main`** — there is no preview step, so a push to main *is* a production
+release.
+
+Note there may be a second working copy of this same repo on disk (`../wordandsong`) sharing the
+same `origin`. If a push is rejected as "fetch first" while `git status` claims everything is up to
+date, check which folder you are in — a stale copy caches an old `origin/main` and reports clean
+while the real remote has moved on.

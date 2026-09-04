@@ -59,16 +59,39 @@ export function VideoList({ videos, light = false }: { videos: Video[]; light?: 
   );
 }
 
-export function VideoGrid({ videos }: { videos: Video[] }) {
+export function VideoGrid({
+  videos,
+  // Smaller card captions and tighter padding. These titles and credits are
+  // almost always a single line each, so the default size reads as oversized
+  // once several cards sit in a grid. Off by default — existing uses unchanged.
+  compact = false,
+}: {
+  videos: Video[];
+  compact?: boolean;
+}) {
   return (
-    <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+    <div className={`grid sm:grid-cols-2 lg:grid-cols-3 ${compact ? "gap-6" : "gap-8"}`}>
       {videos.map((video) => (
         <div key={video.id} className="bg-white border border-gray-200 shadow-xl rounded overflow-hidden">
           <VideoEmbed youtubeId={video.youtubeId} title={video.title} />
-          <div className="p-5">
-            <h3 className="font-serif text-lg font-medium leading-snug md:text-xl">{video.title}</h3>
+          <div className={compact ? "p-4" : "p-5"}>
+            {/* text-charcoal is explicit, not inherited: the card is always
+                white, but the grid may sit inside a `band` Section, which sets
+                text-white on everything under it — that rendered these titles
+                white-on-white and invisible. */}
+            <h3
+              className={`font-serif font-medium leading-snug text-charcoal ${
+                compact ? "text-[15px] md:text-base" : "text-lg md:text-xl"
+              }`}
+            >
+              {video.title}
+            </h3>
             {video.description && (
-              <p className="font-serif text-[15px] text-charcoal/70 leading-relaxed mt-1.5 md:text-[16px]">
+              <p
+                className={`font-serif text-charcoal/70 leading-relaxed mt-1.5 ${
+                  compact ? "text-[13px] md:text-[14px]" : "text-[15px] md:text-[16px]"
+                }`}
+              >
                 {video.description}
               </p>
             )}

@@ -13,8 +13,29 @@ export function Header() {
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname.startsWith(href);
 
+  /**
+   * /sabbatical drops out of `sticky` and sits in normal flow, so scrolling
+   * carries it off the top of its own accord and the page's sticky
+   * Worship/Teaching bar pins in its place. The tabs appear to push the header
+   * up, because they genuinely do — it is one scroll, no listener and no
+   * transform, so there is nothing to lag behind the finger.
+   *
+   * An earlier version animated the header away on a scroll listener. It
+   * worked, but the transform ran on its own 300ms clock and always trailed
+   * the scroll.
+   *
+   * Deliberately not site-wide: everywhere else the header is the only
+   * navigation on screen, and this page only gets away with it because the tab
+   * bar replaces it.
+   */
+  const scrollsAway = pathname === "/sabbatical";
+
   return (
-    <header className="sticky top-0 z-50 bg-cream/95 backdrop-blur border-b border-charcoal/10">
+    <header
+      className={`${
+        scrollsAway ? "relative" : "sticky top-0"
+      } z-50 bg-cream/95 backdrop-blur border-b border-charcoal/10`}
+    >
       <div className="max-w-6xl mx-auto flex items-center justify-between px-6 md:px-12 h-16">
         <Link href="/" className="flex items-center" onClick={() => setOpen(false)}>
           <Image
