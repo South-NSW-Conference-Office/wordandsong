@@ -33,17 +33,36 @@ export function getRegistrations(): Registration[] {
   }
 }
 
-export function saveRegistration(
+/**
+ * Build the record without touching the filesystem.
+ *
+ * Split from persistence deliberately: the notification email is the durable
+ * record of an application, so the caller must be able to send it even if the
+ * disk write is going to fail.
+ */
+export function buildRegistration(
   data: Omit<Registration, 'id' | 'submittedAt' | 'status'>
 ): Registration {
-  const all = readAll();
-  const registration: Registration = {
+  return {
     ...data,
     id: crypto.randomUUID(),
     submittedAt: new Date().toISOString(),
     status: 'pending',
   };
+}
+
+/** Append an already-built record. Throws if the file can't be written. */
+export function persistRegistration(registration: Registration): void {
+  const all = readAll();
   writeAll([...all, registration]);
+}
+
+/** Build and persist in one step — for callers that don't need them apart. */
+export function saveRegistration(
+  data: Omit<Registration, 'id' | 'submittedAt' | 'status'>
+): Registration {
+  const registration = buildRegistration(data);
+  persistRegistration(registration);
   return registration;
 }
 

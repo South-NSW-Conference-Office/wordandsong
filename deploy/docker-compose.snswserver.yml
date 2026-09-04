@@ -44,6 +44,14 @@ services:
     expose:
       - "3000"
 
+    # Applications are written to /app/data inside the container. Without a
+    # volume that directory is part of the image's writable layer, so every
+    # `docker compose up -d` (i.e. every deploy) discards the file. The
+    # notification email is still the primary record, but this keeps the
+    # dashboard's copy across releases.
+    volumes:
+      - wordandsong-data:/app/data
+
     networks:
       - proxy-network
 
@@ -60,6 +68,10 @@ services:
       options:
         max-size: "10m"
         max-file: "5"
+
+volumes:
+  # Registration data (PII). Lives on the host so releases don't wipe it.
+  wordandsong-data:
 
 networks:
   # Owned by /opt/adventistpulse/proxy's compose project, not this one.
