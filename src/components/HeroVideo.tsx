@@ -20,15 +20,24 @@
 export default function HeroVideo() {
   return (
     <div className="relative w-full aspect-video overflow-hidden bg-charcoal">
+      {/* No `poster`. It used to be banner.jpeg — the hero's own background —
+          so on every refresh the page showed the hero photograph a second time
+          and then cut to unrelated aerial footage. A wrong still is worse than
+          none; the dark backdrop above covers the moment before the first frame.
+
+          `preload="auto"` matters more than it looks. With "metadata" the
+          browser fetched the index and stopped, so nothing buffered until
+          playback was attempted — which is what left that image sitting there.
+          The file has its moov atom at the front, so the first frame needs a
+          few hundred KB, not the whole 36MB. */}
       <video
         className="absolute inset-0 w-full h-full object-cover"
         src="/sabbatical-hero.mp4"
-        poster="/images/banner.jpeg"
         autoPlay
         muted
         loop
         playsInline
-        preload="metadata"
+        preload="auto"
         aria-label="Aerial view of the lake and forest at Koivikko at sunset"
       />
     </div>
