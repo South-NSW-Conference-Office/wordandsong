@@ -1,19 +1,21 @@
 # ---------------------------------------------------------------------------
-# wordandsong — CI/CD: build the website image (linux/amd64) on a
-# GitHub-hosted runner, push it to GHCR, then deploy to snswserver over SSH
-# (scp the compose file + release script, then run the script remotely).
-# snswserver does ZERO building — it only pulls the prebuilt image. This
-# mirrors the proven pipeline used by cedarvaleretreat / morpheustools /
-# login-adventistbot / adventistpulse on the same box.
+# wordandsong — CI: build the website image (linux/amd64) on a GitHub-hosted
+# runner and push it to GHCR (`latest` + short SHA). That is all CI does.
 #
-# TLS + routing on the host are handled by the shared nginx-proxy +
-# acme-companion stack via the VIRTUAL_HOST / LETSENCRYPT_HOST env vars in
-# deploy/docker-compose.snswserver.yml (sabbatical.wordandsong.org).
+# Deploy is pull-based (since 2026-11-20): snswserver's root-owned
+# `site-pull` timer checks GHCR every 2 minutes and restarts the site when
+# `latest` changes. CI has no server access. The live compose file + env are
+# root-owned on the server in /etc/site-pull/wordandsong/ (repo copy in
+# deploy/ is for reference). Pin/rollback: put IMAGE_TAG=<sha> in that
+# folder's .env.
+#
+# TLS + routing: shared nginx-proxy + acme-companion via VIRTUAL_HOST /
+# LETSENCRYPT_HOST (sabbatical.wordandsong.org).
 # ---------------------------------------------------------------------------
 
 name: deploy
 
-# Build + deploy on every push to main, and allow manual runs from the UI.
+# Build on every push to main, and allow manual runs from the UI.
 on:
   push:
     branches: [main]
@@ -78,45 +80,3 @@ jobs:
             ${{ env.IMAGE }}:${{ steps.vars.outputs.sha }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
-
-  # -------------------------------------------------------------------------
-  # DEPLOY: pull-only release on snswserver, over SSH (no self-hosted runner
-  # on that box).
-  # -------------------------------------------------------------------------
-  deploy:
-    name: Deploy on snswserver (pull-only, over SSH)
-    needs: build
-    runs-on: ubuntu-latest
-    concurrency:
-      group: deploy-snswserver-wordandsong
-      cancel-in-progress: false
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Copy compose file + release script to server
-        uses: appleboy/scp-action@v0.1.7
-        with:
-          host: 107.155.65.229
-          username: snswcomms
-          key: ${{ secrets.SNSW_SSH_KEY }}
-          source: "deploy/docker-compose.snswserver.yml,deploy/snswserver-release.sh"
-          target: /opt/wordandsong/
-
-      # `script_stop: true` matters as much as the script itself: without it
-      # the step's exit code comes from the LAST command, so a failed registry
-      # login and a denied pull can still go green as long as the trailing
-      # command succeeds.
-      - name: Pull and restart on server
-        uses: appleboy/ssh-action@v1.0.3
-        with:
-          host: 107.155.65.229
-          username: snswcomms
-          key: ${{ secrets.SNSW_SSH_KEY }}
-          envs: GHCR_TOKEN,GHCR_USER,IMAGE_TAG
-          script_stop: true
-          script: bash /opt/wordandsong/deploy/snswserver-release.sh
-        env:
-          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GHCR_USER: ${{ github.actor }}
-          IMAGE_TAG: ${{ needs.build.outputs.sha }}

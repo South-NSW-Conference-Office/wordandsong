@@ -1,3 +1,6 @@
+# REFERENCE COPY. The live file is root-owned on snswserver at
+# /etc/site-pull/wordandsong/docker-compose.yml (pull-based deploy, 2026-11-20).
+# Changing it is a server step (sudo).
 # =============================================================================
 # Word & Song ministry website — production docker-compose for the
 # **snswserver** host (Debian, linux/amd64, public IP 107.155.65.229).
