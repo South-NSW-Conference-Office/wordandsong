@@ -26,7 +26,15 @@ export function ImageWithText({
           imageRight ? "md:order-2" : ""
         }`}
       >
-        <Image src={image} alt="" fill className="object-cover" quality={85} />
+        {/* Half of a max-w-6xl section from md up: (1152px - the 64px gap) / 2. */}
+        <Image
+          src={image}
+          alt=""
+          fill
+          sizes="(min-width: 1280px) 544px, (min-width: 768px) 50vw, 100vw"
+          className="object-cover"
+          quality={85}
+        />
       </div>
       <div className={imageRight ? "md:order-1" : ""}>
         {eyebrow && <SectionDivider text={eyebrow} light={light} />}

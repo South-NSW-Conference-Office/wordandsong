@@ -1,4 +1,5 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
-  "entry": ["scripts/checks/*.mjs", "scripts/smoke/*.test.mjs", "eslint/plugin/rules/*.js"]
+  "entry": ["scripts/checks/*.mjs", "scripts/smoke/*.test.mjs", "eslint/plugin/rules/*.js"],
+  "ignoreDependencies": ["sharp"]
 }

@@ -79,8 +79,8 @@ export function Header() {
           <Image
             src="/images/logo.png"
             alt="Word & Song"
-            width={580}
-            height={159}
+            width={128}
+            height={35}
             className="w-32 object-contain brightness-0 opacity-75"
             priority
           />

@@ -11,8 +11,8 @@ export function Footer() {
           <Image
             src="/images/logo.png"
             alt="Word & Song"
-            width={580}
-            height={159}
+            width={160}
+            height={44}
             className="w-40 object-contain brightness-0 invert opacity-90"
           />
           <p className="font-serif italic text-white/80 mt-4 text-base leading-relaxed md:text-lg">
