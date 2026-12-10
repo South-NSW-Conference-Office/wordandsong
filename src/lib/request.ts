@@ -21,17 +21,26 @@ function hostOf(origin: string): string | null {
 }
 
 /**
+ * Whether the request came from the site's own pages. Sec-Fetch-Site is set by
+ * the browser and decides alone when present, so modern browsers never depend
+ * on what Host the proxy forwards. Older browsers send only Origin; a request
+ * with neither is not a cross-site browser request.
+ */
+function isSameOrigin(req: Request): boolean {
+  const fetchSite = req.headers.get('sec-fetch-site');
+  if (fetchSite) return fetchSite === 'same-origin';
+  const origin = req.headers.get('origin');
+  if (!origin) return true;
+  return hostOf(origin) === (req.headers.get('x-forwarded-host') ?? req.headers.get('host'));
+}
+
+/**
  * Reads the JSON object a same-origin request sends. The site's own forms
  * always send one. Refusing other origins and other content types stops a
  * cross-site <form>, which can post text/plain with no CORS preflight.
  */
 export async function readJson(req: Request): Promise<JsonBody> {
-  const origin = req.headers.get('origin');
-  const fetchSite = req.headers.get('sec-fetch-site');
-  const crossOrigin = origin !== null && hostOf(origin) !== req.headers.get('host');
-  if (crossOrigin || (fetchSite !== null && fetchSite !== 'same-origin')) {
-    return refuse(403, 'Cross-site requests are not accepted.');
-  }
+  if (!isSameOrigin(req)) return refuse(403, 'Cross-site requests are not accepted.');
   if (!/^application\/json\s*(;|$)/i.test(req.headers.get('content-type') ?? '')) {
     return refuse(415, 'Send the form as JSON.');
   }

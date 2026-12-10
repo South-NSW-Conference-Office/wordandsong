@@ -46,8 +46,8 @@ let signingKey: Promise<CryptoKey> | undefined;
 /**
  * The HMAC key that signs sessions, stretched from the password with PBKDF2
  * once per process, so that a stolen session cookie is no quick way to guess
- * the password offline. Throws DashboardNotConfiguredError when
- * the password is unset.
+ * the password offline. Throws DashboardNotConfiguredError when the password
+ * is unset.
  */
 function sessionKey(): Promise<CryptoKey> {
   signingKey ??= crypto.subtle

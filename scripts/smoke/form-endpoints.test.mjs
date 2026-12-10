@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 import { dashboardHtml, newClient } from "./client.mjs";
+import { BASE_URL, SMOKE_PASSWORD } from "./server.mjs";
 
 // Every request here is invalid or trips the honeypot, so none of them sends
 // mail or stores a subscriber on a server that handles them correctly.
@@ -78,7 +79,7 @@ describe("S10 the form endpoints accept only same-origin JSON", () => {
   const endpoints = [
     ["/api/contact", { name: "Bot", email: "bot@example.com", message: "Hi", website: "x" }],
     ["/api/newsletter", { email: "bot@example.com", website: "x" }],
-    ["/api/dashboard/login", { password: "smoke-test-password" }],
+    ["/api/dashboard/login", { password: SMOKE_PASSWORD }],
   ];
   for (const [path, body] of endpoints) {
     test(`${path} refuses a text/plain body with 415`, async () => {
@@ -96,6 +97,18 @@ describe("S10 the form endpoints accept only same-origin JSON", () => {
     test(`${path} refuses a cross-site fetch with 403`, async () => {
       const res = await newClient().post(path, body, { "sec-fetch-site": "cross-site" });
       assert.equal(res.status, 403);
+    });
+  }
+
+  // The other way to get this wrong: refusing the site's own forms.
+  const sameOrigin = [
+    ["a current browser", { origin: BASE_URL, "sec-fetch-site": "same-origin" }],
+    ["a browser that sends only Origin", { origin: BASE_URL }],
+  ];
+  for (const [label, headers] of sameOrigin) {
+    test(`the login form's own request from ${label} is accepted`, async () => {
+      const res = await newClient().post("/api/dashboard/login", { password: SMOKE_PASSWORD }, headers);
+      assert.equal(res.status, 200);
     });
   }
 });
