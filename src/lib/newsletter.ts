@@ -8,6 +8,10 @@ export interface Subscriber {
   subscribedAt: string;
 }
 
+// Far beyond any list this site will gather. Without a cap, a flood of fake
+// signups grows the file, and every request's read and rewrite of it, for ever.
+const MAX_SUBSCRIBERS = 5000;
+
 // Vercel's project dir is read-only, so use /tmp there.
 // /tmp is ephemeral and per-instance — the SMTP notification is the durable
 // record. If the list starts to matter, move this to a real database.
@@ -40,16 +44,13 @@ export function getSubscribers(): Subscriber[] {
   }
 }
 
-// Idempotent: a repeat email returns the existing record with created=false,
-// so signing up twice is harmless and never sends a duplicate notification.
-export function saveSubscriber(
-  email: string,
-  source = 'website'
-): { subscriber: Subscriber; created: boolean } {
+// Idempotent: a repeat email is 'existing', so signing up twice is harmless and
+// never sends a duplicate notification.
+export function saveSubscriber(email: string, source = 'website'): 'created' | 'existing' | 'full' {
   const all = readAll();
   const normalized = email.trim().toLowerCase();
-  const existing = all.find((s) => s.email === normalized);
-  if (existing) return { subscriber: existing, created: false };
+  if (all.some((s) => s.email === normalized)) return 'existing';
+  if (all.length >= MAX_SUBSCRIBERS) return 'full';
 
   const subscriber: Subscriber = {
     id: crypto.randomUUID(),
@@ -58,5 +59,5 @@ export function saveSubscriber(
     subscribedAt: new Date().toISOString(),
   };
   writeAll([...all, subscriber]);
-  return { subscriber, created: true };
+  return 'created';
 }

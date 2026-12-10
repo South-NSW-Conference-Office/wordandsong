@@ -1,29 +1,45 @@
 import { NextResponse } from 'next/server';
 import { saveSubscriber } from '@/lib/newsletter';
 import { sendNewsletterNotification } from '@/lib/mailer';
+import { clientIp, createRateLimit, tooManyRequests } from '@/lib/rate-limit';
 import { readJson } from '@/lib/request';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+// One person signs up once. Five in ten minutes is a script.
+const signups = createRateLimit({ max: 5, windowMs: 10 * 60_000 });
+
 export async function POST(req: Request) {
+  const client = clientIp(req);
+  const wait = signups.retryAfter(client);
+  if (wait > 0) return tooManyRequests(wait);
+  signups.hit(client);
+
   const body = await readJson(req);
   if (!body.ok) return body.response;
   const { email, source, website } = body.fields as Record<string, string>;
 
-  // Honeypot: bots fill the hidden "website" field. Pretend success, save nothing.
-  if (website) return NextResponse.json({ ok: true });
+  // Honeypot: the form always sends `website` and only a bot fills it in, so a
+  // request with it missing or filled did not come from a person. Pretend
+  // success, save nothing.
+  if (website !== '') return NextResponse.json({ ok: true });
 
   if (!email || !EMAIL_RE.test(email)) {
     return NextResponse.json({ error: 'A valid email address is required' }, { status: 400 });
   }
 
-  let created = false;
+  let saved: ReturnType<typeof saveSubscriber>;
   try {
-    ({ created } = saveSubscriber(email, source || 'website'));
+    saved = saveSubscriber(email, source || 'website');
   } catch (err) {
     console.error('Subscriber store error:', err);
     return NextResponse.json({ error: 'Could not save your signup' }, { status: 500 });
   }
+  if (saved === 'full') {
+    console.error('Newsletter signup refused: the subscriber list is full');
+    return NextResponse.json({ error: 'Signups are closed for now' }, { status: 503 });
+  }
+  const created = saved === 'created';
 
   // Only notify on a genuinely new subscriber, and never fail the request over mail.
   if (created) {
