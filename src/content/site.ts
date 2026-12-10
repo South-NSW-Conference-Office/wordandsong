@@ -162,6 +162,9 @@ export const retreatGallery: GallerySlide[] = [
 ];
 
 export const site = {
+  // Next inlines NEXT_PUBLIC_* at build time, and CI builds the image without
+  // it, so in production this is the fallback.
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://sabbatical.wordandsong.org",
   email: "wordandsong@outlook.com",
   // The ministry's channel is "Word and Song with Sandra Entermann" — not a
   // @wordandsong handle (those belong to other people). Confirmed: it hosts the
