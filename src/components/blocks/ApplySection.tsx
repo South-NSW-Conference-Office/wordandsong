@@ -1,4 +1,5 @@
 import { applyFormUrl, sabbaticalBatches } from "@/content/site";
+import { RoomsVideo } from "@/components/blocks/RoomsVideo";
 
 /**
  * The Sabbatical application — the Koivikko rooms video, the invitation copy,
@@ -34,12 +35,7 @@ export function ApplySection() {
               padding, and the rounded corners come off since there is no longer
               an edge for them to soften. Unchanged from md up. */}
           <div className="-mx-6 md:mx-0 shadow-xl overflow-hidden md:rounded aspect-video">
-            <video className="w-full h-full object-cover" autoPlay muted loop playsInline>
-              <source
-                src="https://s3.ap-southeast-2.wasabisys.com/adventistcommunityservices/wordandsong/koivikko-rooms.mp4"
-                type="video/mp4"
-              />
-            </video>
+            <RoomsVideo />
           </div>
 
           <div className="text-center">
