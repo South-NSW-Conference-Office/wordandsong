@@ -37,7 +37,7 @@ export function useMotion() {
  * `lazy` holds the download back (`preload="none"`) until the video is within
  * half a screen of the viewport.
  */
-export function useAmbientVideo(ref: RefObject<HTMLVideoElement>, { lazy = false } = {}) {
+export function useAmbientVideo(ref: RefObject<HTMLVideoElement | null>, { lazy = false } = {}) {
   const [shouldPlay, choose] = useMotion();
   const [near, setNear] = useState(!lazy);
   const [playing, setPlaying] = useState(false);

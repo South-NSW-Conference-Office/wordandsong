@@ -1,6 +1,7 @@
 import { Section } from "@/components/ui/Section";
 import { SectionDivider } from "@/components/ui/SectionDivider";
 import { ContactForm } from "@/components/ContactForm";
+import { site } from "@/content/site";
 
 /**
  * The message form at the foot of the home page.
@@ -20,6 +21,16 @@ export function ContactSection() {
         </p>
 
         <ContactForm />
+
+        <p className="font-serif text-[15px] md:text-[17px] text-charcoal/75 mt-8 md:mt-10">
+          Or email us at{" "}
+          <a
+            href={`mailto:${site.email}`}
+            className="text-charcoal underline underline-offset-2 hover:text-forest"
+          >
+            {site.email}
+          </a>
+        </p>
       </div>
     </Section>
   );

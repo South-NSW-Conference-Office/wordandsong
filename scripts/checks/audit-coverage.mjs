@@ -7,8 +7,8 @@ import { pathToFileURL } from "node:url";
 import { ROOT, read } from "../lib/repo.mjs";
 
 // Rows still waiting for their PR may say `pending`. The last PR of the audit
-// sets this to false, after which every row must name a real check.
-const ALLOW_PENDING = true;
+// set this to false, so every row must name its PR and a real check.
+const ALLOW_PENDING = false;
 
 const REGISTRY = "docs/audit-2026-12.md";
 const require = createRequire(import.meta.url);
@@ -75,10 +75,9 @@ export default {
 
     for (const { id, fixedIn, check } of rows) {
       if (!fixedIn) failures.push(`${id}: "Fixed in" is empty`);
-      if (/^pending\b/.test(check)) {
-        if (!ALLOW_PENDING) failures.push(`${id}: still pending`);
-        continue;
-      }
+      const pending = [fixedIn, check].some((cell) => /^pending\b/.test(cell));
+      if (pending && !ALLOW_PENDING) failures.push(`${id}: still pending`);
+      if (/^pending\b/.test(check)) continue;
       const names = [...check.matchAll(/`([^`]+)`/g)].map((m) => m[1]);
       if (names.length === 0) failures.push(`${id}: Check names nothing`);
 
