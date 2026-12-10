@@ -1,0 +1,57 @@
+# Lint, typecheck, repo checks, build, then smoke tests against the built
+# server. Runs on every pull request and on every push to main. deploy.yml
+# builds the image separately; this workflow never touches GHCR or a server.
+
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      NEXT_TELEMETRY_DISABLED: 1
+    steps:
+      - uses: actions/checkout@v4
+
+      # The production image runs node:20-alpine.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+      - run: npm run lint
+      - run: npx tsc --noEmit
+      - run: npm run check
+      - run: npm run build
+
+      - name: Start the production server
+        run: |
+          DASHBOARD_PASSWORD=smoke-test-password npx next start -p 3000 > server.log 2>&1 &
+          for _ in $(seq 1 60); do
+            [ "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:3000/)" = 200 ] && exit 0
+            sleep 1
+          done
+          echo "Server did not answer 200 within 60s"
+          cat server.log
+          exit 1
+
+      - run: npm run smoke
+        env:
+          BASE_URL: http://localhost:3000
+
+      - name: Server log
+        if: failure()
+        run: cat server.log || true

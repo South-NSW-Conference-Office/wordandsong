@@ -15,14 +15,28 @@ structure. Treat it as history, not as the source of truth.
 ```bash
 npm run dev      # defaults to :3000; ../.claude/launch.json runs it on :3006
 npm run build    # production build (also the typecheck — there is no separate tsc script)
-npm run lint     # next lint
+npm run lint     # next lint, including the project's own rules in eslint/plugin
 npx tsc --noEmit # typecheck WITHOUT building — use this while a dev server is running
+npm run check    # repo checks in scripts/checks/
+npm run smoke    # smoke tests against BASE_URL, a running `next start` (see below)
 ```
 
 **Never run `npm run build` while the dev server is running** — it writes the same `.next`
 directory and corrupts it. Use `npx tsc --noEmit` for a typecheck instead.
 
-There is no test suite. Verify changes by running the dev server and looking at the page.
+There is no unit test suite. `.github/workflows/ci.yml` runs lint, the typecheck, `npm run check`,
+the build and `npm run smoke` on every pull request. To run the smoke tests locally, start a
+production server the way CI does:
+
+```bash
+npm run build && DASHBOARD_PASSWORD=smoke-test-password npx next start -p 3210
+BASE_URL=http://localhost:3210 npm run smoke
+```
+
+Every finding from the December 2026 audit is listed in `docs/audit-2026-12.md` with the check that
+fails if it comes back. A new check goes in `scripts/checks/`, `scripts/smoke/` or
+`eslint/plugin/rules/`, and its row in that file names it. Still verify UI changes by looking at
+the page.
 
 ## Layout
 
