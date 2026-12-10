@@ -20,7 +20,10 @@ WORKDIR /app
 # deps — deterministic install against the committed lockfile.
 # ----------------------------------------------------------------------------
 FROM base AS deps
-COPY package.json package-lock.json ./
+COPY package.json package-lock.json .npmrc ./
+# The project's ESLint plugin is a file: dependency, linked from here, so it
+# must exist before the install. `next build` lints with it.
+COPY eslint/plugin ./eslint/plugin
 RUN npm ci
 
 # ----------------------------------------------------------------------------
