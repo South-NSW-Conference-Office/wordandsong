@@ -1,5 +1,6 @@
 import fs from 'fs';
 import path from 'path';
+import type { Email } from '@/lib/email';
 
 export interface Subscriber {
   id: string;
@@ -46,7 +47,7 @@ export function getSubscribers(): Subscriber[] {
 
 // Idempotent: a repeat email is 'existing', so signing up twice is harmless and
 // never sends a duplicate notification.
-export function saveSubscriber(email: string, source = 'website'): 'created' | 'existing' | 'full' {
+export function saveSubscriber(email: Email, source = 'website'): 'created' | 'existing' | 'full' {
   const all = readAll();
   const normalized = email.trim().toLowerCase();
   if (all.some((s) => s.email === normalized)) return 'existing';

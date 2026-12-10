@@ -1,4 +1,5 @@
 import nodemailer from 'nodemailer';
+import type { Email } from '@/lib/email';
 
 const transporter = nodemailer.createTransport({
   host: process.env.SMTP_HOST,
@@ -15,7 +16,7 @@ const FROM = process.env.SMTP_FROM ?? process.env.SMTP_USER;
 
 export type ContactMessage = {
   name: string;
-  email: string;
+  email: Email;
   subject: string;
   message: string;
 };
@@ -66,7 +67,7 @@ export async function sendContactNotification(raw: ContactMessage) {
   });
 }
 
-export async function sendNewsletterNotification(email: string, source: string) {
+export async function sendNewsletterNotification(email: Email, source: string) {
   const e = escapeHtml(email);
   const s = escapeHtml(source);
   await transporter.sendMail({

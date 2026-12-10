@@ -1,10 +1,9 @@
 import { NextResponse } from 'next/server';
+import { parseEmail } from '@/lib/email';
 import { saveSubscriber } from '@/lib/newsletter';
 import { sendNewsletterNotification } from '@/lib/mailer';
 import { clientIp, createRateLimit, tooManyRequests } from '@/lib/rate-limit';
 import { readJson } from '@/lib/request';
-
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 // One person signs up once. Five in ten minutes is a script.
 const signups = createRateLimit({ max: 5, windowMs: 10 * 60_000 });
@@ -17,14 +16,15 @@ export async function POST(req: Request) {
 
   const body = await readJson(req);
   if (!body.ok) return body.response;
-  const { email, source, website } = body.fields as Record<string, string>;
+  const { source, website } = body.fields as Record<string, string>;
 
   // Honeypot: the form always sends `website` and only a bot fills it in, so a
   // request with it missing or filled did not come from a person. Pretend
   // success, save nothing.
   if (website !== '') return NextResponse.json({ ok: true });
 
-  if (!email || !EMAIL_RE.test(email)) {
+  const email = parseEmail(body.fields.email);
+  if (!email) {
     return NextResponse.json({ error: 'A valid email address is required' }, { status: 400 });
   }
 
