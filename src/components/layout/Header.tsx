@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -9,6 +9,43 @@ import { navItems } from "@/content/site";
 export function Header() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
+  const headerRef = useRef<HTMLElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+
+  // The open phone menu covers the page, so it behaves as a modal: focus moves
+  // into it, everything beside the header goes inert (out of the Tab order and
+  // the screen reader's reach), the page underneath stops scrolling, and Escape
+  // closes it and hands focus back to the button. Widening the window past
+  // `lg`, where the menu is hidden, closes it too, or the page would stay
+  // locked.
+  useEffect(() => {
+    const header = headerRef.current;
+    if (!open || !header) return;
+
+    const behind = Array.from(header.parentElement?.children ?? []).filter(
+      (el): el is HTMLElement => el !== header && el instanceof HTMLElement
+    );
+    behind.forEach((el) => (el.inert = true));
+    document.documentElement.style.overflow = "hidden";
+    header.querySelector<HTMLElement>("#mobile-menu a")?.focus();
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      buttonRef.current?.focus();
+    };
+    const wide = window.matchMedia("(min-width: 1024px)");
+    const onWide = () => wide.matches && setOpen(false);
+    document.addEventListener("keydown", onKeyDown);
+    wide.addEventListener("change", onWide);
+
+    return () => {
+      behind.forEach((el) => (el.inert = false));
+      document.documentElement.style.overflow = "";
+      document.removeEventListener("keydown", onKeyDown);
+      wide.removeEventListener("change", onWide);
+    };
+  }, [open]);
 
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname.startsWith(href);
@@ -32,6 +69,7 @@ export function Header() {
 
   return (
     <header
+      ref={headerRef}
       className={`${
         scrollsAway ? "relative" : "sticky top-0"
       } z-50 bg-cream/95 backdrop-blur border-b border-charcoal/10`}
@@ -67,9 +105,11 @@ export function Header() {
 
         {/* Mobile hamburger */}
         <button
+          ref={buttonRef}
           type="button"
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
+          aria-controls="mobile-menu"
           className="lg:hidden flex flex-col justify-center items-center gap-[5px] w-10 h-10"
           onClick={() => setOpen(!open)}
         >
@@ -91,7 +131,7 @@ export function Header() {
           header is a positioned ancestor, so this works whether or not the
           browser applies the containing-block rule. */}
       {open && (
-        <div className="lg:hidden absolute inset-x-0 top-full h-[calc(100dvh-4rem)] bg-forest z-40 overflow-y-auto">
+        <div id="mobile-menu" className="lg:hidden absolute inset-x-0 top-full h-[calc(100dvh-4rem)] bg-forest z-40 overflow-y-auto">
           <nav className="flex flex-col items-center gap-7 py-16">
             {navItems.map((item) => (
               <Link
