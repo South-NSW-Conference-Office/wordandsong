@@ -174,7 +174,7 @@ export function SabbaticalSections() {
            as one section the same content reads as a single answer to "what
            actually is this". The old ids are kept on the sub-blocks so any
            existing #who / #rhythm / #hosts links still resolve. ═══════════ */}
-      <section id="details" className="bg-white py-16 md:py-24 px-6 md:px-12">
+      <section id="details" className="bg-white scroll-mt-20 py-16 md:py-24 px-6 md:px-12">
         <div className="max-w-5xl mx-auto space-y-10 md:space-y-20">
 
           {/* Who this is for */}
@@ -248,7 +248,7 @@ export function SabbaticalSections() {
            only thing dividing them was a double gap. Reading the handbook and
            applying are the same step of the decision, so they share a block.
            `#handbook` and `#apply` both still resolve. ═══════════════════ */}
-      <section id="handbook" className="bg-cream py-16 md:py-24 px-6 md:px-12">
+      <section id="handbook" className="bg-cream scroll-mt-20 py-16 md:py-24 px-6 md:px-12">
         <div className="max-w-5xl mx-auto">
           <div className="text-center max-w-2xl mx-auto">
             <SectionDivider text="Participant Handbook" />
