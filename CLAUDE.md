@@ -132,18 +132,26 @@ notification (recipients hardcoded there, HTML-escaped via `escapeHtml`).
 and emails the same recipients. `/dashboard` lists those subscribers with a CSV export, and that is
 all it does.
 
-The dashboard is protected by a single shared password compared against a plaintext cookie in
-`middleware.ts`. `DASHBOARD_PASSWORD` has **no production fallback**. If it is unset, every request
-is refused and login answers 503. `npm run dev` falls back to `dev-only-not-a-secret`. It's
+The dashboard is protected by a single shared password. Login sets a signed session cookie that
+expires after 12 hours (`src/lib/auth.ts`), and `middleware.ts` verifies it; changing
+`DASHBOARD_PASSWORD` ends every session. Five wrong passwords lock that client out for 15 minutes.
+`DASHBOARD_PASSWORD` has **no production fallback**. If it is unset, every request is refused and
+login answers 503. `npm run dev` falls back to `dev-only-not-a-secret`. It's
 deliberately minimal, so treat it as low-assurance and don't put anything more sensitive behind it.
+
+The POST routes read their bodies through `readJson()` in `src/lib/request.ts`, which refuses
+cross-site and non-JSON requests. The contact and newsletter routes take five requests per client
+per ten minutes, the client being `X-Real-IP` as nginx-proxy sets it.
 
 Env vars: `DASHBOARD_PASSWORD`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM`,
 `NEXT_PUBLIC_SITE_URL`.
 
 ## Notes
 
-- Remote images are allowlisted in `next.config.mjs` (Wasabi S3 for the logo, `i.ytimg.com` for
-  YouTube thumbnails). A new remote host must be added there or `next/image` will throw.
+- Remote images are allowlisted in `next.config.mjs` (the ministry's Wasabi folder for the logo,
+  YouTube's video thumbnails). A new remote image must be added there or `next/image` will throw.
+- `next.config.mjs` also sends the Content-Security-Policy, which names every outside host a page
+  loads from. A new embed, script or media host must be added there or the browser blocks it.
 - Google Analytics is wired in `src/app/layout.tsx` via `@next/third-parties`.
 - `/about`, `/contact` and `/worship` were deleted with the single-page rebuild. `next.config.mjs`
   redirects them permanently to `/#sabbatical`, `/#contact` and `/sabbatical#worship`.
