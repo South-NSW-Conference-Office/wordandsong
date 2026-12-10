@@ -1,5 +1,5 @@
 export const inputCls =
-  'w-full border border-charcoal/25 bg-white px-3.5 py-2.5 font-serif text-[17px] text-charcoal focus:outline-none focus:border-forest transition-colors';
+  'w-full border border-charcoal/55 bg-white px-3.5 py-2.5 font-serif text-[17px] text-charcoal focus:outline-none focus:border-forest transition-colors';
 
 // The label wraps its field, which is what ties the two together: a screen
 // reader announces the label on the field, and clicking the label focuses it.

@@ -3,10 +3,16 @@
   "entry": [
     "scripts/checks/*.mjs",
     "scripts/smoke/*.test.mjs",
+    "eslint/plugin/index.js",
     "eslint/plugin/rules/*.js",
     "scripts/smoke/smtp-sink.mjs"
   ],
+  // knip does not read .eslintrc.json under ESLint 9 with eslint-config-next, so it cannot see that
+  // next lint uses ESLint, the Next config and the project's plugin.
   "ignoreDependencies": [
-    "sharp"
+    "sharp",
+    "eslint",
+    "eslint-config-next",
+    "eslint-plugin-wordandsong"
   ]
 }

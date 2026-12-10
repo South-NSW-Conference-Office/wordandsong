@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { sabbaticalBatches } from "@/content/site";
 import { CheckIcon } from "@/components/icons";
 import { SectionDivider } from "@/components/ui/SectionDivider";
@@ -15,7 +15,11 @@ function PanelHeading({ text }: { text: string }) {
   );
 }
 
-const TABS = ["Practical Details", "What's Included", "Your Hosts"] as const;
+const TABS = [
+  { key: "practical", label: "Practical Details" },
+  { key: "included", label: "What's Included" },
+  { key: "hosts", label: "Your Hosts" },
+] as const;
 
 /**
  * The three detail blocks. On a phone they are tabs — stacked, they ran to
@@ -25,8 +29,28 @@ const TABS = ["Practical Details", "What's Included", "Your Hosts"] as const;
  */
 export function RetreatDetailTabs() {
   const [active, setActive] = useState(0);
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   // Hidden on mobile unless selected; always visible from md up.
   const panel = (i: number) => (active === i ? "block" : "hidden") + " md:block";
+  // Each panel names its tab, which names it back. From md up the tab bar is
+  // hidden and the panels keep their tabs' names as labels.
+  const panelProps = (i: number) => ({
+    id: `retreat-${TABS[i].key}`,
+    role: "tabpanel",
+    "aria-labelledby": `retreat-${TABS[i].key}-tab`,
+  });
+
+  // Arrow keys, Home and End move between the tabs, and only the selected tab
+  // is in the Tab order, as in WatchTabs.
+  const onTabKeyDown = (e: React.KeyboardEvent) => {
+    const targets: Record<string, number> = { ArrowLeft: active - 1, ArrowRight: active + 1, Home: 0, End: TABS.length - 1 };
+    const target = targets[e.key];
+    if (target === undefined) return;
+    e.preventDefault();
+    const next = Math.max(0, Math.min(TABS.length - 1, target));
+    setActive(next);
+    tabRefs.current[next]?.focus();
+  };
 
   return (
     <div>
@@ -37,18 +61,25 @@ export function RetreatDetailTabs() {
       >
         {TABS.map((t, i) => (
           <button
-            key={t}
+            key={t.key}
+            ref={(el) => {
+              tabRefs.current[i] = el;
+            }}
             role="tab"
             type="button"
+            id={`retreat-${t.key}-tab`}
             aria-selected={active === i}
+            aria-controls={`retreat-${t.key}`}
+            tabIndex={active === i ? 0 : -1}
             onClick={() => setActive(i)}
+            onKeyDown={onTabKeyDown}
             className={`flex-1 font-sans text-[10px] tracking-[0.12em] uppercase py-3 -mb-px border-b-2 transition-colors ${
               active === i
                 ? "border-charcoal text-charcoal"
                 : "border-transparent text-charcoal/65"
             }`}
           >
-            {t}
+            {t.label}
           </button>
         ))}
       </div>
@@ -58,7 +89,7 @@ export function RetreatDetailTabs() {
           from md up, where all three render together anyway. */}
       <div className="min-h-[280px] md:min-h-0">
       <div className="max-w-4xl mx-auto md:grid md:grid-cols-2 md:gap-16">
-        <div className={panel(0)}>
+        <div {...panelProps(0)} className={panel(0)}>
             <PanelHeading text="Practical Details" />
             <dl className="space-y-3 md:space-y-5">
               {[
@@ -83,7 +114,7 @@ export function RetreatDetailTabs() {
             </dl>
         </div>
 
-        <div className={panel(1)}>
+        <div {...panelProps(1)} className={panel(1)}>
                         <PanelHeading text="What's Included" />
                         <ul className="space-y-2 md:space-y-2.5 mb-5 md:mb-8">
                           {[
@@ -116,7 +147,7 @@ export function RetreatDetailTabs() {
         </div>
       </div>
 
-      <div className={panel(2) + " mt-0 md:mt-20"}>
+      <div {...panelProps(2)} className={panel(2) + " mt-0 md:mt-20"}>
           <div id="hosts" className="max-w-2xl mx-auto text-center scroll-mt-20">
                       <PanelHeading text="Your Hosts" />
                       <p className="font-serif text-[14px] leading-relaxed text-charcoal/75 mb-3 md:mb-6 md:text-[17px]">

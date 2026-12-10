@@ -138,9 +138,11 @@ Smoke tests mail a local sink, `scripts/smoke/smtp-sink.mjs`, and read who was m
 `SMTP_HOST=127.0.0.1 SMTP_PORT=<sink port>`, or the contact-email smoke test fails. `/dashboard` lists those subscribers with a CSV export, and that is
 all it does.
 
-The dashboard is protected by a single shared password. Login sets a signed session cookie that
-expires after 12 hours (`src/lib/auth.ts`), and `middleware.ts` verifies it; changing
-`DASHBOARD_PASSWORD` ends every session. Five wrong passwords lock that client out for 15 minutes.
+The dashboard is protected by a single shared password. Login sets a random session cookie that
+expires after 12 hours and records it in `data/sessions.json` (`src/lib/auth.ts`). `middleware.ts`
+runs on the Node.js runtime so it can check every request against that file, which is how signing
+out ends a session for every copy of its cookie. Changing `DASHBOARD_PASSWORD` ends every session.
+Five wrong passwords lock that client out for 15 minutes.
 `DASHBOARD_PASSWORD` has **no production fallback**. If it is unset, every request is refused and
 login answers 503. `npm run dev` falls back to `dev-only-not-a-secret`. It's
 deliberately minimal, so treat it as low-assurance and don't put anything more sensitive behind it.
@@ -159,18 +161,22 @@ Env vars: `DASHBOARD_PASSWORD`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PAS
 - `next.config.mjs` also sends the Content-Security-Policy, which names every outside host a page
   loads from. A new embed, script or media host must be added there or the browser blocks it.
 - Google Analytics is wired in `src/app/layout.tsx` via `@next/third-parties`.
-- `npm run check` includes `npm audit --omit=dev` and fails on any high or critical advisory in a
-  production dependency, so a newly published advisory can turn it red with no change to the code.
-  It needs the npm registry, and fails rather than passes without it.
+- `npm run check` includes `npm audit` and fails on any high or critical advisory in any
+  dependency, development ones included, so a newly published advisory can turn it red with no
+  change to the code. It needs the npm registry, and fails rather than passes without it.
 - `package.json` overrides the postcss inside Next with the project's own: Next 15.5 pins 8.4.31,
   which has high advisories. Next 16 ships a fixed postcss, so the override goes with that upgrade,
-  which must also replace `next lint`: Next 15.5 deprecates it and Next 16 removes it.
+  which must also replace `next lint`: Next 15.5 deprecates it and Next 16 removes it. ESLint is 9,
+  which `next lint` runs on `.eslintrc.json` in its legacy-config mode; ESLint 10 drops that mode,
+  so moving to ESLint 10 means moving to a flat config first.
 - `/about`, `/contact` and `/worship` were deleted with the single-page rebuild. `next.config.mjs`
   redirects them permanently to `/#sabbatical`, `/#contact` and `/sabbatical#worship`.
 
 ## Deployment
 
 **Not Vercel** (that's stale — `lib/newsletter.ts` still carries a `process.env.VERCEL` branch from it).
+A Vercel integration is still attached to the repository; `vercel.json` turns off its git
+deployments, so it builds no branch. Removing the integration itself is done in Vercel's dashboard.
 
 `.github/workflows/deploy.yml` builds a linux/amd64 image on a GitHub runner and pushes it to GHCR
 as `latest` and the short commit SHA. That is all CI does; it has no access to the server.

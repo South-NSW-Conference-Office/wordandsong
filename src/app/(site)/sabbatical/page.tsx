@@ -8,7 +8,8 @@ import { byCategory } from "@/content/videos";
 import { WatchTabs } from "./WatchTabs";
 
 export const metadata: Metadata = {
-  title: "Study the Bible",
+  // The nav's name for the page, then the page's own heading.
+  title: "Watch: Worship & Teaching",
   description: "Worship, teaching, and sermons from Word & Song.",
 };
 
