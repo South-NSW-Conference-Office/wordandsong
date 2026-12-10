@@ -23,7 +23,13 @@ export function siteRoutes(files = repoFiles()) {
       .filter((f) => new RegExp(`^src/app/(.+/)?${kind}\\.(tsx?|jsx?)$`).test(f))
       .map((file) => ({ file, route: routeOf(file), pattern: routePattern(routeOf(file)) }));
   const pages = routes("page");
-  const apis = routes("route");
+  // Metadata routes (robots.ts serves /robots.txt) answer like API routes.
+  const metadata = files
+    .map((file) => file.match(/^src\/app\/(robots|sitemap|manifest)\.(tsx?|jsx?)$/)?.[1])
+    .filter(Boolean)
+    .map((name) => `/${name}.${{ robots: "txt", sitemap: "xml", manifest: "webmanifest" }[name]}`)
+    .map((route) => ({ route, pattern: new RegExp(`^${route.replace(".", "\\.")}$`) }));
+  const apis = [...routes("route"), ...metadata];
   const publicFiles = files.filter((f) => f.startsWith("public/")).map((f) => f.slice("public".length));
   const known = [...pages, ...apis].map((r) => r.route).concat(publicFiles);
 
