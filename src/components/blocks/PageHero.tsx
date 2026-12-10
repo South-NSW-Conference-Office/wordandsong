@@ -24,6 +24,7 @@ export function PageHero({
         src={image}
         alt=""
         fill
+        sizes="100vw"
         className="object-cover"
         quality={90}
         priority
@@ -38,6 +39,7 @@ export function PageHero({
               alt={logo.alt}
               width={logo.width}
               height={logo.height}
+              sizes="(min-width: 768px) 480px, (min-width: 640px) 320px, 192px"
               className="w-48 sm:w-80 md:w-[480px] object-contain mx-auto mb-4 md:mb-5"
               priority
             />
