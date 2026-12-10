@@ -1,3 +1,6 @@
+import fs from 'fs';
+import path from 'path';
+
 export const AUTH_COOKIE = 'ws_auth';
 
 /** How long a dashboard session lasts. Changing DASHBOARD_PASSWORD ends every session at once. */
@@ -38,16 +41,15 @@ function getPassword(): string {
   return DEV_PASSWORD;
 }
 
-// Middleware verifies sessions on the edge runtime, which has no node:crypto,
-// so everything below is Web Crypto.
 const encoder = new TextEncoder();
 let signingKey: Promise<CryptoKey> | undefined;
 
 /**
- * The HMAC key that signs sessions, stretched from the password with PBKDF2
- * once per process, so that a stolen session cookie is no quick way to guess
- * the password offline. Throws DashboardNotConfiguredError when the password
- * is unset.
+ * The HMAC key, stretched from the password with PBKDF2 once per process, so
+ * that a session cookie and the session store are no quick way to guess the
+ * password offline. It compares passwords and names the sessions in the store,
+ * so changing the password orphans every stored session. Throws
+ * DashboardNotConfiguredError when the password is unset.
  */
 function sessionKey(): Promise<CryptoKey> {
   signingKey ??= crypto.subtle
@@ -64,39 +66,84 @@ function sessionKey(): Promise<CryptoKey> {
   return signingKey;
 }
 
-const base64url = (bytes: ArrayBuffer) =>
+const base64url = (bytes: ArrayBuffer | Uint8Array) =>
   btoa(String.fromCharCode(...Array.from(new Uint8Array(bytes))))
     .replace(/\+/g, '-')
     .replace(/\//g, '_')
     .replace(/=+$/, '');
 
-const fromBase64url = (text: string) =>
-  Uint8Array.from(atob(text.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0));
+/**
+ * The sessions that are signed in: the HMAC of each session cookie, mapped to
+ * when it expires in unix seconds. Middleware runs on the Node.js runtime and
+ * reads this on every dashboard request, so ending a session here ends every
+ * copy of its cookie at once. The file holds no cookie, so reading it opens no
+ * session.
+ */
+type Sessions = Record<string, number>;
 
-// `<expiry in unix seconds>.<HMAC-SHA256 of the expiry>`. The last character of
-// 32 bytes in base64url carries two padding bits, which must be zero; any
-// other spelling of the same bytes is refused.
-const SESSION = /^(\d{10,12})\.([\w-]{42}[AEIMQUYcgkosw048])$/;
+const SESSIONS_FILE = path.join(process.cwd(), 'data', 'sessions.json');
 
-/** A session cookie value that expires SESSION_SECONDS from now. */
+/** The unexpired sessions. A missing or unreadable store has none, so the dashboard fails closed. */
+function readSessions(now: number): Sessions {
+  let stored: unknown;
+  try {
+    stored = JSON.parse(fs.readFileSync(SESSIONS_FILE, 'utf-8'));
+  } catch {
+    return {};
+  }
+  if (!stored || typeof stored !== 'object') return {};
+  return Object.fromEntries(
+    Object.entries(stored).filter(([, expires]) => typeof expires === 'number' && expires * 1000 > now)
+  );
+}
+
+// A temporary file renamed into place, as in lib/newsletter.ts. Two sign-ins
+// in the same instant can still drop one of them, which then signs in again.
+function writeSessions(sessions: Sessions) {
+  fs.mkdirSync(path.dirname(SESSIONS_FILE), { recursive: true });
+  const temporary = `${SESSIONS_FILE}.${process.pid}.tmp`;
+  fs.writeFileSync(temporary, JSON.stringify(sessions));
+  fs.renameSync(temporary, SESSIONS_FILE);
+}
+
+// A session cookie is 32 random bytes in base64url.
+const SESSION = /^[\w-]{43}$/;
+
+async function storeKey(cookie: string): Promise<string> {
+  return base64url(await crypto.subtle.sign('HMAC', await sessionKey(), encoder.encode(cookie)));
+}
+
+/** Starts a session that lasts SESSION_SECONDS and returns its cookie value. */
 export async function createSession(now = Date.now()): Promise<string> {
-  const expires = String(Math.floor(now / 1000) + SESSION_SECONDS);
-  const mac = await crypto.subtle.sign('HMAC', await sessionKey(), encoder.encode(expires));
-  return `${expires}.${base64url(mac)}`;
+  const cookie = base64url(crypto.getRandomValues(new Uint8Array(32)));
+  const sessions = readSessions(now);
+  sessions[await storeKey(cookie)] = Math.floor(now / 1000) + SESSION_SECONDS;
+  writeSessions(sessions);
+  return cookie;
 }
 
 /**
- * Whether `cookie` is an unexpired session this server signed. Never throws:
- * with the password unset nothing verifies, so the dashboard fails closed.
+ * Whether `cookie` names a session that has neither expired nor been ended.
+ * Never throws: with the password unset nothing verifies, so the dashboard
+ * fails closed.
  */
 export async function isValidSession(cookie: string | undefined, now = Date.now()): Promise<boolean> {
-  const match = cookie?.match(SESSION);
-  if (!match || Number(match[1]) * 1000 <= now) return false;
+  if (!cookie || !SESSION.test(cookie)) return false;
   try {
-    return await crypto.subtle.verify('HMAC', await sessionKey(), fromBase64url(match[2]), encoder.encode(match[1]));
+    return Object.hasOwn(readSessions(now), await storeKey(cookie));
   } catch {
     return false;
   }
+}
+
+/** Ends the session `cookie` names, if it names one, for every copy of the cookie. */
+export async function endSession(cookie: string | undefined, now = Date.now()): Promise<void> {
+  if (!cookie || !SESSION.test(cookie)) return;
+  const sessions = readSessions(now);
+  const key = await storeKey(cookie);
+  if (!Object.hasOwn(sessions, key)) return;
+  delete sessions[key];
+  writeSessions(sessions);
 }
 
 /**

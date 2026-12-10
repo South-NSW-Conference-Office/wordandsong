@@ -17,5 +17,8 @@ export async function middleware(req: NextRequest) {
 }
 
 export const config = {
+  // Not the edge runtime: a session is valid only while lib/auth.ts's store on
+  // disk still lists it, so that signing out can end it.
+  runtime: 'nodejs',
   matcher: ['/dashboard/:path*', '/api/dashboard/:path*'],
 };

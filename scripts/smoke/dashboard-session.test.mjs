@@ -16,7 +16,7 @@ async function loginCookie() {
 
 const opens = async (cookie) => (await request("/dashboard", { headers: { cookie } })).status === 200;
 
-describe("S6 the dashboard session is a signed, expiring token", () => {
+describe("S6 the dashboard session cookie is opaque, HttpOnly and expiring", () => {
   test("the session cookie does not carry the password", async () => {
     const { value } = await loginCookie();
     const decoded = decodeURIComponent(value);

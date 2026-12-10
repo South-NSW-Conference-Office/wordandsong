@@ -132,9 +132,11 @@ notification (recipients hardcoded there, HTML-escaped via `escapeHtml`).
 and emails the same recipients. `/dashboard` lists those subscribers with a CSV export, and that is
 all it does.
 
-The dashboard is protected by a single shared password. Login sets a signed session cookie that
-expires after 12 hours (`src/lib/auth.ts`), and `middleware.ts` verifies it; changing
-`DASHBOARD_PASSWORD` ends every session. Five wrong passwords lock that client out for 15 minutes.
+The dashboard is protected by a single shared password. Login sets a random session cookie that
+expires after 12 hours and records it in `data/sessions.json` (`src/lib/auth.ts`). `middleware.ts`
+runs on the Node.js runtime so it can check every request against that file, which is how signing
+out ends a session for every copy of its cookie. Changing `DASHBOARD_PASSWORD` ends every session.
+Five wrong passwords lock that client out for 15 minutes.
 `DASHBOARD_PASSWORD` has **no production fallback**. If it is unset, every request is refused and
 login answers 503. `npm run dev` falls back to `dev-only-not-a-secret`. It's
 deliberately minimal, so treat it as low-assurance and don't put anything more sensitive behind it.
