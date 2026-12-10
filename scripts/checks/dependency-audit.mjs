@@ -1,7 +1,9 @@
-// No production dependency may carry a high or critical advisory. What ships
-// is what package-lock.json resolves, and npm audit sends that tree to the
-// registry's advisory database, so this fails, rather than passes, when the
-// registry cannot be reached. `npm audit --omit=dev` lists the advisories.
+// No dependency may carry a high or critical advisory: not a production one,
+// which ships, and not a development one, which runs in CI, in the image build
+// and on every developer's machine. npm audit sends the tree
+// package-lock.json resolves to the registry's advisory database, so this
+// fails, rather than passes, when the registry cannot be reached. `npm audit`
+// lists the advisories.
 import { spawnSync } from "node:child_process";
 import { ROOT } from "../lib/repo.mjs";
 
@@ -9,9 +11,9 @@ const BLOCKING = new Set(["high", "critical"]);
 
 export default {
   name: "dependency-audit",
-  audit: ["S4"],
+  audit: ["S4", "O3"],
   async run() {
-    const npm = spawnSync("npm", ["audit", "--omit=dev", "--json"], { cwd: ROOT, encoding: "utf8" });
+    const npm = spawnSync("npm", ["audit", "--json"], { cwd: ROOT, encoding: "utf8" });
     let report;
     try {
       report = JSON.parse(npm.stdout);
