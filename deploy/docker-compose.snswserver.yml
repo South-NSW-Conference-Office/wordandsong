@@ -5,19 +5,16 @@
 # Word & Song ministry website — production docker-compose for the
 # **snswserver** host (Debian, linux/amd64, public IP 107.155.65.229).
 #
-# This file lives at /opt/wordandsong/docker-compose.yml on the host and is
-# the single source of truth for the running stack there. CI scp's it here,
-# then runs deploy/snswserver-release.sh (docker login + pull + up -d).
-# snswserver does ZERO building — it only pulls the prebuilt linux/amd64
-# image from GHCR (built on a GitHub-hosted ubuntu-latest runner).
+# The server's site-pull timer checks GHCR every 2 minutes and restarts the
+# site when `latest` changes. snswserver does ZERO building — it
+# only pulls the prebuilt linux/amd64 image from GHCR (built on a
+# GitHub-hosted ubuntu-latest runner). CI never touches the server.
 #
 # FRONT DOOR (TLS) — joins the box's existing SHARED reverse proxy + auto-TLS
 # stack (nginx-proxy + acme-companion, /opt/adventistpulse/proxy — deliberately
 # not owned by any single app) the same way every other app on this host does:
 # no new ports 80/443, just VIRTUAL_HOST / LETSENCRYPT_HOST env vars and
-# membership in the external `proxy-network`. DNS for sabbatical.wordandsong.org
-# currently CNAMEs to Vercel — it must be repointed at this host's public IP
-# before acme-companion can issue a cert here (see deploy/README.md).
+# membership in the external `proxy-network`.
 #
 # Secrets (SMTP_*, DASHBOARD_PASSWORD, NEXT_PUBLIC_SITE_URL) live in
 # .env.wordandsong on the host, gitignored — CI never writes that file.
@@ -25,8 +22,8 @@
 
 services:
   wordandsong:
-    # Defaults to :latest; CI sets IMAGE_TAG=<git-sha> to pin each release,
-    # which also makes rollbacks addressable by SHA.
+    # Defaults to :latest. To pin or roll back, set IMAGE_TAG=<git-sha> in the
+    # server folder's .env.
     image: ghcr.io/south-nsw-conference-office/wordandsong:${IMAGE_TAG:-latest}
     container_name: wordandsong
     restart: unless-stopped

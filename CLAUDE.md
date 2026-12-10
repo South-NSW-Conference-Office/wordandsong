@@ -2,10 +2,10 @@
 
 ## What this is
 
-The Word & Song ministry website — a Next.js 14 App Router site (TypeScript, Tailwind), rebuilt as
-a **single-page booking site** for the Finland Sabbatical retreat. Home (`/`) carries the whole
-funnel; applications go out to a Google Form. There is also a password-protected admin page that
-lists newsletter subscribers (see Contact & mail).
+The Word & Song ministry website — a Next.js 15 App Router site (React 19, TypeScript, Tailwind),
+rebuilt as a **single-page booking site** for the Finland Sabbatical retreat. Home (`/`) carries the
+whole funnel; applications go out to a Google Form. There is also a password-protected admin page
+that lists newsletter subscribers (see Contact & mail).
 
 `docs/user-flow-map.md` predates the single-page rebuild and describes the older multi-page
 structure. Treat it as history, not as the source of truth.
@@ -15,14 +15,28 @@ structure. Treat it as history, not as the source of truth.
 ```bash
 npm run dev      # defaults to :3000; ../.claude/launch.json runs it on :3006
 npm run build    # production build (also the typecheck — there is no separate tsc script)
-npm run lint     # next lint
+npm run lint     # next lint, including the project's own rules in eslint/plugin
 npx tsc --noEmit # typecheck WITHOUT building — use this while a dev server is running
+npm run check    # repo checks in scripts/checks/
+npm run smoke    # smoke tests against BASE_URL, a running `next start` (see below)
 ```
 
 **Never run `npm run build` while the dev server is running** — it writes the same `.next`
 directory and corrupts it. Use `npx tsc --noEmit` for a typecheck instead.
 
-There is no test suite. Verify changes by running the dev server and looking at the page.
+There is no unit test suite. `.github/workflows/ci.yml` runs lint, the typecheck, `npm run check`,
+the build and `npm run smoke` on every pull request. To run the smoke tests locally, start a
+production server the way CI does:
+
+```bash
+npm run build && DASHBOARD_PASSWORD=smoke-test-password npx next start -p 3210
+BASE_URL=http://localhost:3210 npm run smoke
+```
+
+Every finding from the December 2026 audit is listed in `docs/audit-2026-12.md` with the check that
+fails if it comes back. A new check goes in `scripts/checks/`, `scripts/smoke/` or
+`eslint/plugin/rules/`, and its row in that file names it. Still verify UI changes by looking at
+the page.
 
 ## Layout
 
@@ -30,15 +44,12 @@ There is no test suite. Verify changes by running the dev server and looking at 
   `(site)/layout.tsx`.
 - `src/app/dashboard/` and `src/app/api/dashboard/` — the admin area, outside the `(site)` group so
   it gets no site chrome. Gated by `src/middleware.ts`.
-- `src/components/blocks/` — the page-composition vocabulary (`PageHero`, `Section` bands,
-  `CardGrid`, `VideoGrid`, `CtaBanner`, `ScriptureQuote`, …). Pages are assembled almost entirely
+- `src/components/blocks/` — the page-composition vocabulary (`PageHero`, `ImageWithText`,
+  `VideoGrid`, `ScriptureQuote`, …). Pages are assembled almost entirely
   from these; prefer composing existing blocks over writing bespoke markup in a page file.
-- `src/components/ui/` — smaller primitives (`Section`, `SectionDivider`, `GhostButton`,
-  `FormField`).
-- `src/content/` — all site copy and data as typed TS modules (`site.ts`, `videos.ts`, `events.ts`,
-  `articles.ts`). This is the CMS. Adding a video or event means appending to an array here, not
-  touching a page. Note `events.ts` and `articles.ts` fed the `/events` and `/resources` routes,
-  which the single-page rebuild deleted — they are currently orphaned.
+- `src/components/ui/` — smaller primitives (`Section`, `SectionDivider`, `FormField`).
+- `src/content/` — all site copy and data as typed TS modules (`site.ts`, `videos.ts`). This is
+  the CMS. Adding a video means appending to an array here, not touching a page.
 - `src/lib/` — `newsletter.ts` (subscribers), `mailer.ts` (nodemailer), `auth.ts`.
 
 Import via the `@/*` alias, which maps to `src/*`.
@@ -47,17 +58,15 @@ Import via the `@/*` alias, which maps to `src/*`.
 
 **Only ship the ministry's own content.** Third-party videos (BibleProject, Reawaken Hymns, etc.)
 were once used as visual filler and had to be removed, because the Watch hub presented whatever was
-in `videos.ts` as Word & Song's own work. (`/watch` itself went in the single-page rebuild, but the
-rule stands for `/worship` and anything else that renders `videos.ts`.) The same applies to social links: `site.social.youtube` and
-`site.social.facebook` are `null` until the real ministry URLs are known, and every YouTube/Facebook
-button is hidden while they are — the guessed `@wordandsong` handles belong to other people. Do not
-"fill in" a plausible-looking URL or video ID.
+in `videos.ts` as Word & Song's own work. The rule stands for `/sabbatical`, which renders
+`videos.ts` now, and for anything else that does. The same applies to social links.
+`site.social.youtube` is the ministry's confirmed channel, `@SandraEntermann`. The guessed
+`@wordandsong` handles belong to other people. `site.social.facebook` stays `null`, which hides
+every Facebook button, until its URL is confirmed the same way. Do not "fill in" a plausible-looking
+URL or video ID.
 
-Sections driven by content that may be empty (`featuredPlaylist`, the Worship/Sermons tabs) are
+Sections driven by content that may be empty (the Worship and Teaching tabs on `/sabbatical`) are
 written to hide themselves rather than render an empty shell. Keep that pattern.
-
-`articles.ts` is still marked PLACEHOLDER CONTENT and is the one deliberate exception, pending the
-ministry's real written teaching.
 
 ## Design system
 
@@ -70,9 +79,7 @@ Body copy is serif; eyebrows/labels/buttons are `font-sans text-[11px] tracking-
 Sections come from `<Section>`, which owns the vertical rhythm and max-widths — `band` renders the
 forest-green inverted variant.
 
-Home's hero is a single static `PageHero` with `BatchChooser` inside it. (It once had a
-mobile/desktop split with `HeroCarousel` under `md:hidden`; that went in the single-page rebuild and
-`HeroCarousel.tsx` now has no callers.)
+Home's hero is a single static `PageHero` with `BatchChooser` inside it.
 
 YouTube embeds go through `VideoFacade` (thumbnail + our own play button, iframe loaded on click).
 It exists because YouTube's embed chrome breaks below ~200px wide and because the home page should
@@ -109,47 +116,74 @@ and as the handbook toggle's id, so they can be renamed as long as `sabbaticalBa
 
 ### The site takes no applications itself
 
-The site once had its own pipeline (`ApplicationForm.tsx` → `POST /api/register` → `lib/store.ts`
-→ `/dashboard`). It was replaced by the Google Form after applications were lost to a failed disk
-write, and later deleted because the unused route could still be reached and mailed staff unescaped
-input. It is in git history before that deletion if anyone needs it. Bringing it back needs a real
+The site once had its own pipeline: an application form posting to an API route that stored to a
+JSON file and listed applicants on the dashboard. It was replaced by the Google Form after
+applications were lost to a failed disk write, and deleted in #5 because the unused route could
+still be reached and mailed staff unescaped input. It is in git history before that deletion if
+anyone needs it. Bringing it back needs a real
 database first. A JSON file in the container was never a durable record.
 
 ## Contact & mail
 
-`/api/contact` **is** live: `ContactForm` on `/contact` posts to it, and `mailer.ts` sends the
-notification (recipients hardcoded there, HTML-escaped via `escapeHtml`).
+`/api/contact` **is** live: `ContactForm` at the foot of `/` posts to it, and `mailer.ts` mails the
+message (HTML-escaped via `escapeHtml`) to `site.email` in `content/site.ts`, which is
+**Sabbatical@koivikko.org**, the Sabbatical team's inbox. The same constant is the address the page
+lists under the form and in the footer, so what visitors see and where messages go cannot drift.
 
 `/api/newsletter` is live too: the footer signup posts to it, it appends to `data/subscribers.json`
-and emails the same recipients. `/dashboard` lists those subscribers with a CSV export, and that is
+and notifies the ministry's own inboxes (`NEWSLETTER_NOTIFY_TO` in `mailer.ts`).
+
+Smoke tests mail a local sink, `scripts/smoke/smtp-sink.mjs`, and read who was mailed from its log
+(`SMOKE_SMTP_LOG`). CI starts it before the server. Locally, start it yourself and give the server
+`SMTP_HOST=127.0.0.1 SMTP_PORT=<sink port>`, or the contact-email smoke test fails. `/dashboard` lists those subscribers with a CSV export, and that is
 all it does.
 
-The dashboard is protected by a single shared password compared against a plaintext cookie in
-`middleware.ts`. `DASHBOARD_PASSWORD` has **no production fallback**. If it is unset, every request
-is refused and login answers 503. `npm run dev` falls back to `dev-only-not-a-secret`. It's
+The dashboard is protected by a single shared password. Login sets a signed session cookie that
+expires after 12 hours (`src/lib/auth.ts`), and `middleware.ts` verifies it; changing
+`DASHBOARD_PASSWORD` ends every session. Five wrong passwords lock that client out for 15 minutes.
+`DASHBOARD_PASSWORD` has **no production fallback**. If it is unset, every request is refused and
+login answers 503. `npm run dev` falls back to `dev-only-not-a-secret`. It's
 deliberately minimal, so treat it as low-assurance and don't put anything more sensitive behind it.
+
+The POST routes read their bodies through `readJson()` in `src/lib/request.ts`, which refuses
+cross-site and non-JSON requests. The contact and newsletter routes take five requests per client
+per ten minutes, the client being `X-Real-IP` as nginx-proxy sets it.
 
 Env vars: `DASHBOARD_PASSWORD`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM`,
 `NEXT_PUBLIC_SITE_URL`.
 
 ## Notes
 
-- Remote images are allowlisted in `next.config.mjs` (Wasabi S3 for the logo, `i.ytimg.com` for
-  YouTube thumbnails). A new remote host must be added there or `next/image` will throw.
+- Remote images are allowlisted in `next.config.mjs` (the ministry's Wasabi folder for the logo,
+  YouTube's video thumbnails). A new remote image must be added there or `next/image` will throw.
+- `next.config.mjs` also sends the Content-Security-Policy, which names every outside host a page
+  loads from. A new embed, script or media host must be added there or the browser blocks it.
 - Google Analytics is wired in `src/app/layout.tsx` via `@next/third-parties`.
+- `npm run check` includes `npm audit --omit=dev` and fails on any high or critical advisory in a
+  production dependency, so a newly published advisory can turn it red with no change to the code.
+  It needs the npm registry, and fails rather than passes without it.
+- `package.json` overrides the postcss inside Next with the project's own: Next 15.5 pins 8.4.31,
+  which has high advisories. Next 16 ships a fixed postcss, so the override goes with that upgrade,
+  which must also replace `next lint`: Next 15.5 deprecates it and Next 16 removes it.
+- `/about`, `/contact` and `/worship` were deleted with the single-page rebuild. `next.config.mjs`
+  redirects them permanently to `/#sabbatical`, `/#contact` and `/sabbatical#worship`.
 
 ## Deployment
 
 **Not Vercel** (that's stale — `lib/newsletter.ts` still carries a `process.env.VERCEL` branch from it).
 
-`.github/workflows/deploy.yml` builds a linux/amd64 image on a GitHub runner, pushes it to GHCR,
-then deploys to **snswserver** over SSH. The server only pulls the prebuilt image; it does zero
-building. TLS and routing come from the shared nginx-proxy + acme-companion stack via
-`VIRTUAL_HOST` / `LETSENCRYPT_HOST` in `deploy/docker-compose.snswserver.yml`. Live at
+`.github/workflows/deploy.yml` builds a linux/amd64 image on a GitHub runner and pushes it to GHCR
+as `latest` and the short commit SHA. That is all CI does; it has no access to the server.
+
+Deploy is pull-based. On **snswserver**, a root-owned `site-pull` timer checks GHCR every 2 minutes
+and restarts the site when `latest` changes. The live compose file and env are root-owned on the
+server in `/etc/site-pull/wordandsong/`; `deploy/docker-compose.snswserver.yml` is a reference copy.
+To pin or roll back, put `IMAGE_TAG=<sha>` in that folder's `.env`. TLS and routing come from the
+shared nginx-proxy + acme-companion stack via `VIRTUAL_HOST` / `LETSENCRYPT_HOST`. Live at
 **sabbatical.wordandsong.org**.
 
-It runs on **every push to `main`** — there is no preview step, so a push to main *is* a production
-release.
+The image builds on **every push to `main`** and goes live within minutes. There is no preview step,
+so a push to main *is* a production release.
 
 Note there may be a second working copy of this same repo on disk (`../wordandsong`) sharing the
 same `origin`. If a push is rejected as "fetch first" while `git status` claims everything is up to

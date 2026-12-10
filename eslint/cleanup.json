@@ -1,0 +1,6 @@
+{
+  "plugins": ["wordandsong"],
+  "rules": {
+    "wordandsong/no-secret-env-fallback": "error"
+  }
+}

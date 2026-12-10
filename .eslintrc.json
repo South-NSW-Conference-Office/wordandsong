@@ -1,3 +1,10 @@
 {
-  "extends": ["next/core-web-vitals", "next/typescript"]
+  "extends": [
+    "next/core-web-vitals",
+    "next/typescript",
+    "./eslint/cleanup.json",
+    "./eslint/server.json",
+    "./eslint/frontend.json",
+    "./eslint/perf.json"
+  ]
 }

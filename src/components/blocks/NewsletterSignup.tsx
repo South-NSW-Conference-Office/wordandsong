@@ -70,7 +70,7 @@ export function NewsletterSignup({
         <button
           type="submit"
           disabled={status === "loading"}
-          className="font-sans text-[11px] tracking-[0.2em] uppercase px-5 border border-gold bg-gold text-white hover:bg-gold/90 transition-colors disabled:opacity-60"
+          className="font-sans text-[11px] tracking-[0.2em] uppercase px-5 border border-gold bg-gold text-charcoal hover:bg-gold/90 transition-colors disabled:opacity-60"
         >
           {status === "loading" ? "…" : "Sign Up"}
         </button>
@@ -85,12 +85,12 @@ export function NewsletterSignup({
       </div>
 
       {status === "error" && (
-        <p className={`font-sans text-[11px] text-red-500 mt-2 ${compact ? "" : "text-center"}`}>
+        <p className={`font-sans text-[11px] mt-2 ${compact ? "text-white" : "text-charcoal text-center"}`}>
           Something went wrong. Please try again.
         </p>
       )}
       {!compact && status !== "error" && (
-        <p className="font-sans text-[11px] text-charcoal/50 mt-3 text-center">
+        <p className="font-sans text-[11px] text-charcoal/65 mt-3 text-center">
           Occasional letters. No noise. Unsubscribe anytime.
         </p>
       )}

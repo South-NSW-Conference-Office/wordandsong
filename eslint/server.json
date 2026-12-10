@@ -1,0 +1,8 @@
+{
+  "plugins": ["wordandsong"],
+  "rules": {
+    "wordandsong/no-secret-equality": "error",
+    "wordandsong/atomic-file-write": "error",
+    "wordandsong/no-unchecked-request-body": "error"
+  }
+}

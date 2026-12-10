@@ -1,22 +1,20 @@
 import { applyFormUrl, sabbaticalBatches } from "@/content/site";
+import { RoomsVideo } from "@/components/blocks/RoomsVideo";
 
 /**
  * The Sabbatical application — the Koivikko rooms video, the invitation copy,
  * and the intake buttons, which hand off to a Google Form in a new tab.
  *
- * The form used to be this site's own, posting to /api/register, which wrote a
- * JSON file on disk. A failed write lost applications. Google captures
- * responses in a Sheet instead, which is the reason for the switch. That
- * pipeline has since been deleted. If the site ever takes applications itself
- * again, decide on durable storage first.
+ * Google captures responses in a Sheet. An earlier form on this site wrote
+ * applications to a JSON file and lost them to a failed write, so if the site
+ * ever takes applications itself again, decide on durable storage first.
  *
  * A new tab rather than same-tab navigation: the visitor keeps their place in
  * the page they were reading, and the retreat detail is still there when they
  * come back. It is not an embed because Google's frame headers make Forms
  * unreliable inside an iframe.
  *
- * Keeps `id="apply"` so `#apply` anchors resolve on whichever page renders it.
- * Rendered at the bottom of the home page and /sabbatical.
+ * Keeps `id="apply"` so `#apply` anchors resolve.
  */
 export function ApplySection() {
   return (
@@ -37,12 +35,7 @@ export function ApplySection() {
               padding, and the rounded corners come off since there is no longer
               an edge for them to soften. Unchanged from md up. */}
           <div className="-mx-6 md:mx-0 shadow-xl overflow-hidden md:rounded aspect-video">
-            <video className="w-full h-full object-cover" autoPlay muted loop playsInline>
-              <source
-                src="https://s3.ap-southeast-2.wasabisys.com/adventistcommunityservices/wordandsong/koivikko-rooms.mp4"
-                type="video/mp4"
-              />
-            </video>
+            <RoomsVideo />
           </div>
 
           <div className="text-center">
@@ -75,7 +68,7 @@ export function ApplySection() {
                   aria-label={`Apply for the ${batch.label} intake — opens the application form in a new tab`}
                   className="group px-6 py-6 text-center transition-colors hover:bg-charcoal/[0.04]"
                 >
-                  <span className="block font-sans text-[11px] tracking-[0.25em] uppercase text-gold">
+                  <span className="block font-sans text-[11px] tracking-[0.25em] uppercase text-forest">
                     {batch.label}
                   </span>
                   {batch.dates && (

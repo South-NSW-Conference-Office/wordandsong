@@ -10,8 +10,7 @@ import { ContactSection } from "@/components/sections/ContactSection";
  * "what is this" to a submitted application, so it carries the retreat detail,
  * the handbook, the form and a way to ask a question — and nothing else.
  *
- * The ministry content (worship, teaching, Sabbath, Our Story) still exists on
- * /worship and /about; it is simply not part of the booking funnel.
+ * The ministry's videos live on /sabbatical, outside the funnel.
  */
 export default function Home() {
   return (
@@ -27,10 +26,9 @@ export default function Home() {
         eyebrow="A 10-day retreat to rest, renew & encounter Jesus"
         subtitle="Koivikko, Mikkeli, Finland"
         ctas={[
-          { label: "View Details", href: "#details", subtle: true },
-          { label: "View Handbook", href: "#handbook", subtle: true },
+          { label: "View Details", href: "#details" },
+          { label: "View Handbook", href: "#handbook" },
         ]}
-        tall
       >
         <BatchChooser />
       </PageHero>
@@ -45,7 +43,7 @@ export default function Home() {
           Come and see the rest we practise &mdash; worship, the Word, and the
           gift of slowing down.
         </p>
-        <div className="-mx-6 md:mx-0 shadow-xl md:bg-white md:border md:border-gray-200 md:p-3">
+        <div className="-mx-6 md:mx-0 shadow-xl md:bg-white md:border md:border-charcoal/15 md:p-3">
           <HeroVideo />
         </div>
       </Section>

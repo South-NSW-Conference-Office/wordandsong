@@ -1,36 +1,47 @@
 'use client';
 
-import { useState, useRef } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import { CheckIcon } from '@/components/icons';
 import { FormField, inputCls } from '@/components/ui/FormField';
+import { site } from '@/content/site';
 
 type SubmitStatus = 'idle' | 'loading' | 'success' | 'error';
 
+// A native modal <dialog>: showModal() makes the page behind it inert, moves
+// focus in, and closes it on Escape, which fires onClose like the button does.
 function ConfirmationModal({ onClose }: { onClose: () => void }) {
+  const ref = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    ref.current?.showModal();
+  }, []);
+
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center px-4">
-      <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={onClose} />
-      <div className="relative bg-white max-w-md w-full shadow-2xl animate-fade-in">
-        <div className="bg-forest px-8 py-6 text-center">
-          <div className="inline-flex items-center justify-center w-12 h-12 border border-white/40 mb-4">
-            <CheckIcon color="#fff" />
-          </div>
-          <h2 className="font-serif text-xl text-white md:text-2xl">Message Sent</h2>
+    <dialog
+      ref={ref}
+      onClose={onClose}
+      aria-labelledby="contact-sent-title"
+      className="bg-white max-w-md w-[calc(100%-2rem)] p-0 shadow-2xl animate-fade-in backdrop:bg-black/60 backdrop:backdrop-blur-sm"
+    >
+      <div className="bg-forest px-8 py-6 text-center">
+        <div className="inline-flex items-center justify-center w-12 h-12 border border-white/40 mb-4">
+          <CheckIcon color="#fff" />
         </div>
-        <div className="px-8 py-8 text-center">
-          <p className="font-serif text-[16px] leading-relaxed text-charcoal mb-8 md:text-[18px]">
-            Thank you for reaching out.<br />
-            We&apos;ll reply as soon as we can.
-          </p>
+        <h2 id="contact-sent-title" className="font-serif text-xl text-white md:text-2xl">Message Sent</h2>
+      </div>
+      <div className="px-8 py-8 text-center">
+        <p className="font-serif text-[16px] leading-relaxed text-charcoal mb-8 md:text-[18px]">
+          Thank you for reaching out.<br />
+          We&apos;ll reply as soon as we can.
+        </p>
+        <form method="dialog">
           <button
-            onClick={onClose}
             className="w-full bg-forest text-white font-sans text-[12px] tracking-[0.2em] uppercase py-3 hover:bg-forest/90 transition-colors"
           >
             Close
           </button>
-        </div>
+        </form>
       </div>
-    </div>
+    </dialog>
   );
 }
 
@@ -111,8 +122,12 @@ export function ContactForm() {
         </div>
 
         {status === 'error' && (
-          <p className="font-sans text-[12px] text-red-500 md:text-[13px]">
-            Something went wrong. Please try again or email us directly.
+          <p role="alert" className="font-sans text-[12px] text-charcoal border-l-2 border-gold pl-3 md:text-[13px]">
+            Something went wrong. Please try again or email us directly at{' '}
+            <a href={`mailto:${site.email}`} className="underline underline-offset-2 hover:text-forest">
+              {site.email}
+            </a>
+            .
           </p>
         )}
 
