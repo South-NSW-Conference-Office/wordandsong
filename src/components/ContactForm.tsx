@@ -3,6 +3,7 @@
 import { useState, useRef } from 'react';
 import { CheckIcon } from '@/components/icons';
 import { FormField, inputCls } from '@/components/ui/FormField';
+import { site } from '@/content/site';
 
 type SubmitStatus = 'idle' | 'loading' | 'success' | 'error';
 
@@ -111,8 +112,12 @@ export function ContactForm() {
         </div>
 
         {status === 'error' && (
-          <p className="font-sans text-[12px] text-charcoal border-l-2 border-gold pl-3 md:text-[13px]">
-            Something went wrong. Please try again or email us directly.
+          <p role="alert" className="font-sans text-[12px] text-charcoal border-l-2 border-gold pl-3 md:text-[13px]">
+            Something went wrong. Please try again or email us directly at{' '}
+            <a href={`mailto:${site.email}`} className="underline underline-offset-2 hover:text-forest">
+              {site.email}
+            </a>
+            .
           </p>
         )}
 
