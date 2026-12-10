@@ -70,7 +70,6 @@ export function PhotoCarousel() {
               alt={slide.title}
               fill
               className="object-cover"
-              quality={85}
               sizes="(min-width: 1024px) 45vw, 100vw"
               priority={i === 0}
             />
