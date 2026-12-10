@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { retreatGallery } from "@/content/site";
+import { useMotion } from "@/lib/motion";
+import { PlayPauseButton } from "@/components/ui/PlayPauseButton";
 
 const AUTO_ADVANCE_MS = 5000;
 const INTERACTION_PAUSE_MS = 10000;
@@ -13,12 +15,16 @@ const SWIPE_THRESHOLD_PX = 50;
  * card sits in a column beside the icon row, and a horizontal slide there reads
  * as the page moving. Pauses briefly after any interaction so it doesn't advance
  * out from under someone reading a caption.
+ *
+ * It advances on its own only for visitors who have not asked for reduced
+ * motion, and the play/pause button beside the dots overrides that either way.
  */
 export function PhotoCarousel() {
   const [index, setIndex] = useState(0);
   const pausedUntil = useRef(0);
   const touchStartX = useRef<number | null>(null);
   const count = retreatGallery.length;
+  const [advancing, setAdvancing] = useMotion();
 
   const go = (next: number) => {
     pausedUntil.current = performance.now() + INTERACTION_PAUSE_MS;
@@ -26,12 +32,13 @@ export function PhotoCarousel() {
   };
 
   useEffect(() => {
+    if (!advancing) return;
     const id = setInterval(() => {
       if (performance.now() < pausedUntil.current) return;
       setIndex((i) => (i + 1) % count);
     }, AUTO_ADVANCE_MS);
     return () => clearInterval(id);
-  }, [count]);
+  }, [count, advancing]);
 
   return (
     // Capped rather than filling the column: below `lg` the grid collapses to a
@@ -39,7 +46,7 @@ export function PhotoCarousel() {
     // viewport.
     <div className="max-w-md mx-auto">
       <div
-        className="relative aspect-[4/3] md:aspect-[4/5] bg-white border border-gray-200 shadow-xl overflow-hidden rounded"
+        className="relative aspect-[4/3] md:aspect-[4/5] bg-white border border-charcoal/15 shadow-xl overflow-hidden rounded"
         onTouchStart={(e) => {
           touchStartX.current = e.touches[0].clientX;
         }}
@@ -82,6 +89,12 @@ export function PhotoCarousel() {
 
       {/* Dots — gap tightened because each button now carries its own padding */}
       <div className="flex items-center justify-center gap-1 mt-3">
+        <PlayPauseButton
+          playing={advancing}
+          onToggle={() => setAdvancing(!advancing)}
+          what="slideshow"
+          className="h-11 w-11 flex items-center justify-center text-charcoal/70 hover:text-charcoal"
+        />
         {retreatGallery.map((slide, i) => (
           // The button is a 44px-tall touch target with the dot drawn inside
           // it. A bare 6px dot is unhittable on a phone.

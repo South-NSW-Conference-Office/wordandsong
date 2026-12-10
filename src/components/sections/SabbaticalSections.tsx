@@ -9,7 +9,7 @@ import { SectionDivider } from "@/components/ui/SectionDivider";
 
 function BookIcon() {
   return (
-    <svg viewBox="0 0 56 56" className="w-6 h-6 md:w-8 md:h-8 shrink-0" fill="none" stroke="#4a5a3a" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
+    <svg viewBox="0 0 56 56" className="w-6 h-6 md:w-8 md:h-8 shrink-0" fill="none" stroke="#2D3B2D" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
       {/* Open book with spine and pages */}
       <path d="M28 44V16" />
       <path d="M28 16 C20 14 12 15 8 17 L8 44 C12 42 20 41 28 44Z" />
@@ -30,11 +30,11 @@ function BookIcon() {
 
 function TreesIcon() {
   return (
-    <svg viewBox="0 0 56 56" className="w-6 h-6 md:w-8 md:h-8 shrink-0" fill="none" stroke="#4a5a3a" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
+    <svg viewBox="0 0 56 56" className="w-6 h-6 md:w-8 md:h-8 shrink-0" fill="none" stroke="#2D3B2D" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
       {/* Tall centre tree */}
       <line x1="28" y1="46" x2="28" y2="28" />
       <polygon points="28,10 18,28 38,28" />
-      <polygon points="28,18 19,32 37,32" strokeWidth="0" fill="#4a5a3a" fillOpacity="0.08"/>
+      <polygon points="28,18 19,32 37,32" strokeWidth="0" fill="#2D3B2D" fillOpacity="0.08"/>
       {/* Left smaller tree */}
       <line x1="14" y1="46" x2="14" y2="34" />
       <polygon points="14,20 7,34 21,34" />
@@ -44,16 +44,16 @@ function TreesIcon() {
       {/* Ground line */}
       <path d="M6 46 Q28 44 50 46" strokeWidth="1" opacity="0.5"/>
       {/* Stars / sparkles */}
-      <circle cx="8" cy="18" r="1.2" fill="#4a5a3a" stroke="none"/>
-      <circle cx="48" cy="14" r="1" fill="#4a5a3a" stroke="none"/>
-      <path d="M5 24 L6 22 L7 24 L5 24" fill="#4a5a3a" stroke="none"/>
+      <circle cx="8" cy="18" r="1.2" fill="#2D3B2D" stroke="none"/>
+      <circle cx="48" cy="14" r="1" fill="#2D3B2D" stroke="none"/>
+      <path d="M5 24 L6 22 L7 24 L5 24" fill="#2D3B2D" stroke="none"/>
     </svg>
   );
 }
 
 function MusicIcon() {
   return (
-    <svg viewBox="0 0 56 56" className="w-6 h-6 md:w-8 md:h-8 shrink-0" fill="none" stroke="#4a5a3a" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
+    <svg viewBox="0 0 56 56" className="w-6 h-6 md:w-8 md:h-8 shrink-0" fill="none" stroke="#2D3B2D" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
       {/* Staff lines */}
       <path d="M10 24 H46" strokeWidth="0.8" opacity="0.4"/>
       <path d="M10 28 H46" strokeWidth="0.8" opacity="0.4"/>
@@ -73,7 +73,7 @@ function MusicIcon() {
 
 function WheatIcon() {
   return (
-    <svg viewBox="0 0 56 56" className="w-6 h-6 md:w-8 md:h-8 shrink-0" fill="none" stroke="#4a5a3a" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
+    <svg viewBox="0 0 56 56" className="w-6 h-6 md:w-8 md:h-8 shrink-0" fill="none" stroke="#2D3B2D" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
       {/* Main stem */}
       <path d="M28 48 L28 12" />
       {/* Wheat head top */}
@@ -95,7 +95,7 @@ function WheatIcon() {
 
 function HandsIcon() {
   return (
-    <svg viewBox="0 0 56 56" className="w-6 h-6 md:w-8 md:h-8 shrink-0" fill="none" stroke="#4a5a3a" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
+    <svg viewBox="0 0 56 56" className="w-6 h-6 md:w-8 md:h-8 shrink-0" fill="none" stroke="#2D3B2D" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
       {/* Left hand */}
       <path d="M10 40 C10 34 13 28 18 24 L18 18 C18 16.5 19 16 20 16 C21 16 22 16.5 22 18 L22 28"/>
       <path d="M22 24 L22 16 C22 14.5 23 14 24 14 C25 14 26 14.5 26 16 L26 24"/>
@@ -106,7 +106,7 @@ function HandsIcon() {
       <path d="M28 8 C26 6 23 6 23 8 C23 10 26 11 28 8Z" strokeWidth="1.1"/>
       <path d="M28 8 C30 6 33 6 33 8 C33 10 30 11 28 8Z" strokeWidth="1.1"/>
       <path d="M28 8 C27 5 28 3 28 3 C28 3 29 5 28 8Z" strokeWidth="1.1"/>
-      <circle cx="28" cy="9" r="1.2" fill="#4a5a3a" stroke="none"/>
+      <circle cx="28" cy="9" r="1.2" fill="#2D3B2D" stroke="none"/>
     </svg>
   );
 }
@@ -121,7 +121,7 @@ export function SabbaticalSections() {
 
           {/* Left Column — description, icons */}
           <div className="text-center pt-0 md:pt-14">
-            <p className="font-serif text-[15px] leading-relaxed text-gray-600 mb-6 max-w-xl mx-auto md:text-[19px]">
+            <p className="font-serif text-[15px] leading-relaxed text-charcoal/75 mb-6 max-w-xl mx-auto md:text-[19px]">
               Step away from the noise and rediscover true rest in Christ. Ten days of God&apos;s Word, nature, worship, and deep renewal.
             </p>
 
@@ -144,7 +144,7 @@ export function SabbaticalSections() {
                   <span className="font-sans text-[10px] md:text-[11px] tracking-[0.1em] md:tracking-[0.15em] uppercase mt-2 md:mt-3 text-charcoal/70 text-balance">
                     {item.label}
                   </span>
-                  <span className="font-serif text-[11px] md:text-[12px] text-gray-500 mt-1.5 md:mt-2 leading-snug text-balance">
+                  <span className="font-serif text-[11px] md:text-[12px] text-charcoal/70 mt-1.5 md:mt-2 leading-snug text-balance">
                     {item.desc}
                   </span>
                 </div>
@@ -174,18 +174,18 @@ export function SabbaticalSections() {
            as one section the same content reads as a single answer to "what
            actually is this". The old ids are kept on the sub-blocks so any
            existing #who / #rhythm / #hosts links still resolve. ═══════════ */}
-      <section id="details" className="bg-white py-16 md:py-24 px-6 md:px-12">
+      <section id="details" className="bg-white scroll-mt-20 py-16 md:py-24 px-6 md:px-12">
         <div className="max-w-5xl mx-auto space-y-10 md:space-y-20">
 
           {/* Who this is for */}
           <div id="who" className="max-w-2xl mx-auto text-center scroll-mt-20">
             <SectionDivider text="Who This Is For" />
-            <p className="font-serif text-[15px] leading-normal text-gray-500 italic mb-10 md:text-[19px]">
+            <p className="font-serif text-[15px] leading-normal text-charcoal/70 italic mb-10 md:text-[19px]">
               For people carrying full lives &mdash;<br />
               responsibility, work, ministry, family &mdash;<br />
               and sensing the invitation to slow down.
             </p>
-            <p className="font-sans text-[11px] tracking-[0.25em] uppercase text-charcoal/50 mb-6">It&apos;s especially suited for</p>
+            <p className="font-sans text-[11px] tracking-[0.25em] uppercase text-charcoal/65 mb-6">It&apos;s especially suited for</p>
             {/* max-w-md, not sm: the longest item ("Couples wanting to
                 reconnect with God and each other") wraps at sm. Left to wrap
                 rather than forced nowrap, which would overflow on a phone. */}
@@ -196,7 +196,7 @@ export function SabbaticalSections() {
                 "Ministry leaders seeking renewal",
                 "Retirees longing for meaningful community",
               ].map((item) => (
-                <li key={item} className="flex items-start gap-3 font-serif text-[14px] text-gray-600 md:text-[17px]">
+                <li key={item} className="flex items-start gap-3 font-serif text-[14px] text-charcoal/75 md:text-[17px]">
                   <span className="text-forest mt-0.5">&mdash;</span>
                   <span>{item}</span>
                 </li>
@@ -215,7 +215,7 @@ export function SabbaticalSections() {
             </div>
 
             <div className="max-w-2xl mx-auto text-center mb-14">
-              <p className="font-serif text-[17px] text-gold italic mb-6 md:text-[22px]">This is not a conference.</p>
+              <p className="font-serif text-2xl text-gold italic mb-6 md:text-[28px]">This is not a conference.</p>
               <p className="font-serif text-white text-[16px] leading-relaxed font-medium md:text-[20px]">
                 You won&apos;t just learn about Sabbath.<br />
                 You&apos;ll experience it.
@@ -229,7 +229,7 @@ export function SabbaticalSections() {
                 { title: "Evening", desc: "Dinner together, singalong & reflection" },
               ].map((period) => (
                 <div key={period.title}>
-                  <h3 className="font-serif italic text-lg text-gold mb-3 md:text-2xl">{period.title}</h3>
+                  <h3 className="font-serif italic text-2xl text-gold mb-3">{period.title}</h3>
                   <p className="font-serif text-white/80 text-[15px] leading-relaxed md:text-[18px]">{period.desc}</p>
                 </div>
               ))}
@@ -248,7 +248,7 @@ export function SabbaticalSections() {
            only thing dividing them was a double gap. Reading the handbook and
            applying are the same step of the decision, so they share a block.
            `#handbook` and `#apply` both still resolve. ═══════════════════ */}
-      <section id="handbook" className="bg-cream py-16 md:py-24 px-6 md:px-12">
+      <section id="handbook" className="bg-cream scroll-mt-20 py-16 md:py-24 px-6 md:px-12">
         <div className="max-w-5xl mx-auto">
           <div className="text-center max-w-2xl mx-auto">
             <SectionDivider text="Participant Handbook" />

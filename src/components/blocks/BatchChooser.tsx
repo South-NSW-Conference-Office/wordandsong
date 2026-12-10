@@ -22,7 +22,7 @@ export function BatchChooser() {
           aria-label={`Apply for the ${batch.label} intake`}
           className="group block px-3 sm:px-14 py-5 md:py-7 text-center transition-colors hover:bg-white/[0.07]"
         >
-          <p className="font-sans text-[10px] md:text-[11px] tracking-[0.2em] md:tracking-[0.25em] uppercase text-gold">
+          <p className="font-sans text-[10px] md:text-[11px] tracking-[0.2em] md:tracking-[0.25em] uppercase text-cream">
             {batch.label}
           </p>
 

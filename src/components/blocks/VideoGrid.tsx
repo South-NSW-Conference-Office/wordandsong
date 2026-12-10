@@ -24,7 +24,7 @@ export function VideoGrid({ videos }: { videos: Video[] }) {
   return (
     <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
       {videos.map((video) => (
-        <div key={video.id} className="bg-white border border-gray-200 shadow-xl rounded overflow-hidden">
+        <div key={video.id} className="bg-white border border-charcoal/15 shadow-xl rounded overflow-hidden">
           <VideoEmbed youtubeId={video.youtubeId} title={video.title} />
           <div className="p-4">
             {/* text-charcoal is explicit, not inherited: the card is always
