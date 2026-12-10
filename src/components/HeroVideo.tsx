@@ -24,8 +24,10 @@ import { useRef, useState } from "react";
  * they go hunting for the off switch for.
  *
  * The source is a 58s aerial of the lake at sunset, transcoded from a 1.16 GB
- * ProRes master to 960x540 H.264 with the moov atom at the front, so it starts
- * playing before the whole file has arrived.
+ * ProRes master to 960x540 H.264 at 1.2 Mbps (9.6 MB; it was 4.7 Mbps and
+ * 36 MB) with the moov atom at the front, so it starts playing before the
+ * whole file has arrived. The file name carries its content hash because
+ * /videos/ is cached for a year: a new encode needs a new name.
  */
 export default function HeroVideo() {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -56,11 +58,11 @@ export default function HeroVideo() {
           browser fetched the index and stopped, so nothing buffered until
           playback was attempted — which is what left that image sitting there.
           The file has its moov atom at the front, so the first frame needs a
-          few hundred KB, not the whole 36MB. */}
+          few hundred KB, not the whole file. */}
       <video
         ref={videoRef}
         className="absolute inset-0 w-full h-full object-cover"
-        src="/sabbatical-hero.mp4"
+        src="/videos/sabbatical-hero-484a7d37.mp4"
         autoPlay
         muted
         loop
