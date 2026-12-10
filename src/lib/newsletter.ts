@@ -8,7 +8,7 @@ export interface Subscriber {
   subscribedAt: string;
 }
 
-// Mirrors lib/store.ts: Vercel's project dir is read-only, so use /tmp there.
+// Vercel's project dir is read-only, so use /tmp there.
 // /tmp is ephemeral and per-instance — the SMTP notification is the durable
 // record. If the list starts to matter, move this to a real database.
 const DATA_FILE = process.env.VERCEL

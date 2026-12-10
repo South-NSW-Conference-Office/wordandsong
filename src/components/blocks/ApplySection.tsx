@@ -4,12 +4,11 @@ import { applyFormUrl, sabbaticalBatches } from "@/content/site";
  * The Sabbatical application — the Koivikko rooms video, the invitation copy,
  * and the intake buttons, which hand off to a Google Form in a new tab.
  *
- * The form used to be this site's own: ApplicationForm -> POST /api/register ->
- * lib/store.ts -> /dashboard. That path still compiles but nothing imports it
- * any more. It wrote applications to a JSON file on disk, and a failed write
- * lost them; Google captures responses in a Sheet instead, which is the reason
- * for the switch. Don't wire the in-repo form back up without deciding what
- * durable storage it would write to.
+ * The form used to be this site's own, posting to /api/register, which wrote a
+ * JSON file on disk. A failed write lost applications. Google captures
+ * responses in a Sheet instead, which is the reason for the switch. That
+ * pipeline has since been deleted. If the site ever takes applications itself
+ * again, decide on durable storage first.
  *
  * A new tab rather than same-tab navigation: the visitor keeps their place in
  * the page they were reading, and the retreat detail is still there when they

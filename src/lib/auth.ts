@@ -3,10 +3,9 @@ export const AUTH_COOKIE = 'ws_auth';
 /**
  * The dashboard password.
  *
- * There is deliberately no production fallback. This gates newsletter subscribers
- * and — if the registration pipeline is ever revived — applicants' names, emails
- * and phone numbers, with export and delete controls behind the same door. A
- * default here would sit in a public repository and so would be no gate at all.
+ * There is deliberately no production fallback. This gates the newsletter
+ * subscriber list and its export. A default here would sit in a public
+ * repository and so would be no gate at all.
  *
  * Unset in production is a misconfiguration, not a mode of operation, so this
  * throws rather than guessing. Callers are expected to fail closed: middleware

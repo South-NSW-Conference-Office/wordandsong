@@ -49,7 +49,7 @@ ENV HOSTNAME=0.0.0.0
 
 # `WORKDIR /app` above ran as root, so /app is root-owned. Create the data
 # directory and hand it to `node` BEFORE dropping privileges — otherwise
-# store.ts's mkdir/write throws EACCES and every application is rejected.
+# lib/newsletter.ts's mkdir/write throws EACCES and every signup is rejected.
 RUN mkdir -p /app/data && chown -R node:node /app/data
 
 USER node

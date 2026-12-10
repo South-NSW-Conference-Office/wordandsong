@@ -50,10 +50,9 @@ export const applyFormUrl =
 export type Batch = {
   // WARNING: the keys are legacy identifiers and no longer match the labels.
   // "fall" is the January/Winter intake and "winter" is the June/Spring one.
-  // They are opaque plumbing — nothing renders them — but they are also baked
-  // into `BatchKey` in lib/types.ts, /api/register and the dashboard's colour
-  // coding, so renaming them means touching all four. Read them as "first
-  // intake" and "second intake", never as season names.
+  // Nothing renders them. They are React keys and the handbook toggle's id, so
+  // renaming means changing `handbooks` below to match. Until then, read them
+  // as "first intake" and "second intake", never as season names.
   key: "fall" | "winter";
   label: string;
   // The card hides each line when unset, so filling them in here is all that's

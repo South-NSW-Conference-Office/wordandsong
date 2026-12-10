@@ -4,8 +4,8 @@
 
 The Word & Song ministry website — a Next.js 14 App Router site (TypeScript, Tailwind), rebuilt as
 a **single-page booking site** for the Finland Sabbatical retreat. Home (`/`) carries the whole
-funnel; applications go out to a Google Form. There is also a password-protected admin dashboard,
-now vestigial (see below).
+funnel; applications go out to a Google Form. There is also a password-protected admin page that
+lists newsletter subscribers (see Contact & mail).
 
 `docs/user-flow-map.md` predates the single-page rebuild and describes the older multi-page
 structure. Treat it as history, not as the source of truth.
@@ -39,7 +39,7 @@ There is no test suite. Verify changes by running the dev server and looking at 
   `articles.ts`). This is the CMS. Adding a video or event means appending to an array here, not
   touching a page. Note `events.ts` and `articles.ts` fed the `/events` and `/resources` routes,
   which the single-page rebuild deleted — they are currently orphaned.
-- `src/lib/` — `store.ts` (registrations), `mailer.ts` (nodemailer), `auth.ts`, `types.ts`.
+- `src/lib/` — `newsletter.ts` (subscribers), `mailer.ts` (nodemailer), `auth.ts`.
 
 Import via the `@/*` alias, which maps to `src/*`.
 
@@ -103,31 +103,31 @@ reads them on the site and then picks from those same options in the form, so th
 drift. If the form's wording changes, change `site.ts` to match.
 
 **The `key` fields are legacy and no longer match the labels**: `key: "fall"` is the January/Winter
-intake and `key: "winter"` is the June/Spring one. They are opaque — nothing renders them — but they
-are baked into `BatchKey` (`lib/types.ts`), `/api/register` and the dashboard's colour coding, so
-renaming means touching all four. Read them as "first intake" and "second intake". The `handbooks`
-array uses the same keys and inherits the same mismatch.
+intake and `key: "winter"` is the June/Spring one. Nothing renders them. They serve only as React keys
+and as the handbook toggle's id, so they can be renamed as long as `sabbaticalBatches` and
+`handbooks` change together. Until then, read them as "first intake" and "second intake".
 
-### The in-repo registration pipeline is dormant
+### The site takes no applications itself
 
-`ApplicationForm.tsx` → `POST /api/register` → `lib/store.ts` → `/dashboard` is a complete,
-still-compiling path that **nothing imports**. It was briefly live, then replaced by the Google Form
-after applications were lost to a failed disk write. Treat the dashboard as empty, and don't wire
-the form back up unless that's the actual ask.
-
-If it is ever revived: `store.ts` picks its path off `process.env.VERCEL`, which is a leftover from
-Vercel hosting and is **unset on snswserver** — so it now writes `data/registrations.json` *inside
-the container*, which is destroyed on every redeploy. The JSON was never a durable record; the email
-from `mailer.ts` was. It needs a real database.
+The site once had its own pipeline (`ApplicationForm.tsx` → `POST /api/register` → `lib/store.ts`
+→ `/dashboard`). It was replaced by the Google Form after applications were lost to a failed disk
+write, and later deleted because the unused route could still be reached and mailed staff unescaped
+input. It is in git history before that deletion if anyone needs it. Bringing it back needs a real
+database first. A JSON file in the container was never a durable record.
 
 ## Contact & mail
 
 `/api/contact` **is** live: `ContactForm` on `/contact` posts to it, and `mailer.ts` sends the
 notification (recipients hardcoded there, HTML-escaped via `escapeHtml`).
 
+`/api/newsletter` is live too: the footer signup posts to it, it appends to `data/subscribers.json`
+and emails the same recipients. `/dashboard` lists those subscribers with a CSV export, and that is
+all it does.
+
 The dashboard is protected by a single shared password compared against a plaintext cookie in
-`middleware.ts` (`DASHBOARD_PASSWORD`, with a hardcoded fallback). It's deliberately minimal; treat
-it as low-assurance and don't put anything more sensitive behind it.
+`middleware.ts`. `DASHBOARD_PASSWORD` has **no production fallback**. If it is unset, every request
+is refused and login answers 503. `npm run dev` falls back to `dev-only-not-a-secret`. It's
+deliberately minimal, so treat it as low-assurance and don't put anything more sensitive behind it.
 
 Env vars: `DASHBOARD_PASSWORD`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM`,
 `NEXT_PUBLIC_SITE_URL`.
@@ -140,7 +140,7 @@ Env vars: `DASHBOARD_PASSWORD`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PAS
 
 ## Deployment
 
-**Not Vercel** (that's stale — `store.ts` still carries a `process.env.VERCEL` branch from it).
+**Not Vercel** (that's stale — `lib/newsletter.ts` still carries a `process.env.VERCEL` branch from it).
 
 `.github/workflows/deploy.yml` builds a linux/amd64 image on a GitHub runner, pushes it to GHCR,
 then deploys to **snswserver** over SSH. The server only pulls the prebuilt image; it does zero
