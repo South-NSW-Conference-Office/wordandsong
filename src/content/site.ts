@@ -1,10 +1,8 @@
 export type NavItem = { label: string; href: string };
 
-// A single-page booking site: every nav item is an anchor into `/`, and the
-// list is ordered as the decision itself runs — what it is, what to bring,
-// apply, ask. The standalone /about, /sabbatical, /contact and /worship routes
-// still exist and render the same sections, so old links keep working; they are
-// just no longer part of the funnel.
+// A single-page booking site: every nav item but the first is an anchor into
+// `/`, and the list is ordered as the decision itself runs — what it is, what
+// to bring, apply, ask.
 export const navItems: NavItem[] = [
   // The one nav item that leaves the single page: a real route with its own
   // hero and metadata, not an anchor into `/`. Keep it a bare path — writing it

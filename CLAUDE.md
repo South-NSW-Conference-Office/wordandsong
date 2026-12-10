@@ -31,7 +31,7 @@ There is no test suite. Verify changes by running the dev server and looking at 
 - `src/app/dashboard/` and `src/app/api/dashboard/` — the admin area, outside the `(site)` group so
   it gets no site chrome. Gated by `src/middleware.ts`.
 - `src/components/blocks/` — the page-composition vocabulary (`PageHero`, `Section` bands,
-  `CardGrid`, `VideoGrid`, `CtaBanner`, `ScriptureQuote`, …). Pages are assembled almost entirely
+  `CardGrid`, `VideoGrid`, `ScriptureQuote`, …). Pages are assembled almost entirely
   from these; prefer composing existing blocks over writing bespoke markup in a page file.
 - `src/components/ui/` — smaller primitives (`Section`, `SectionDivider`, `GhostButton`,
   `FormField`).
@@ -47,13 +47,13 @@ Import via the `@/*` alias, which maps to `src/*`.
 
 **Only ship the ministry's own content.** Third-party videos (BibleProject, Reawaken Hymns, etc.)
 were once used as visual filler and had to be removed, because the Watch hub presented whatever was
-in `videos.ts` as Word & Song's own work. (`/watch` itself went in the single-page rebuild, but the
-rule stands for `/worship` and anything else that renders `videos.ts`.) The same applies to social links: `site.social.youtube` and
+in `videos.ts` as Word & Song's own work. The rule stands for `/sabbatical`, which renders
+`videos.ts` now, and for anything else that does. The same applies to social links: `site.social.youtube` and
 `site.social.facebook` are `null` until the real ministry URLs are known, and every YouTube/Facebook
 button is hidden while they are — the guessed `@wordandsong` handles belong to other people. Do not
 "fill in" a plausible-looking URL or video ID.
 
-Sections driven by content that may be empty (`featuredPlaylist`, the Worship/Sermons tabs) are
+Sections driven by content that may be empty (the Worship/Teaching/Sermons tabs on `/sabbatical`) are
 written to hide themselves rather than render an empty shell. Keep that pattern.
 
 `articles.ts` is still marked PLACEHOLDER CONTENT and is the one deliberate exception, pending the
@@ -117,7 +117,7 @@ database first. A JSON file in the container was never a durable record.
 
 ## Contact & mail
 
-`/api/contact` **is** live: `ContactForm` on `/contact` posts to it, and `mailer.ts` sends the
+`/api/contact` **is** live: `ContactForm` at the foot of `/` posts to it, and `mailer.ts` sends the
 notification (recipients hardcoded there, HTML-escaped via `escapeHtml`).
 
 `/api/newsletter` is live too: the footer signup posts to it, it appends to `data/subscribers.json`
@@ -137,6 +137,8 @@ Env vars: `DASHBOARD_PASSWORD`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PAS
 - Remote images are allowlisted in `next.config.mjs` (Wasabi S3 for the logo, `i.ytimg.com` for
   YouTube thumbnails). A new remote host must be added there or `next/image` will throw.
 - Google Analytics is wired in `src/app/layout.tsx` via `@next/third-parties`.
+- `/about`, `/contact` and `/worship` were deleted with the single-page rebuild. `next.config.mjs`
+  redirects them permanently to `/#sabbatical`, `/#contact` and `/sabbatical#worship`.
 
 ## Deployment
 

@@ -10,8 +10,7 @@ import { ContactSection } from "@/components/sections/ContactSection";
  * "what is this" to a submitted application, so it carries the retreat detail,
  * the handbook, the form and a way to ask a question — and nothing else.
  *
- * The ministry content (worship, teaching, Sabbath, Our Story) still exists on
- * /worship and /about; it is simply not part of the booking funnel.
+ * The ministry's videos live on /sabbatical, outside the funnel.
  */
 export default function Home() {
   return (
@@ -30,7 +29,6 @@ export default function Home() {
           { label: "View Details", href: "#details", subtle: true },
           { label: "View Handbook", href: "#handbook", subtle: true },
         ]}
-        tall
       >
         <BatchChooser />
       </PageHero>

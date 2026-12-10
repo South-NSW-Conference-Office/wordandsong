@@ -182,16 +182,3 @@ export const byCategory = (category: Video["category"]) =>
     .sort((a, b) => b.date.localeCompare(a.date));
 
 export const latestTeaching = (count = 3) => byCategory("teaching").slice(0, count);
-
-// The ministry's own playlist, shown as the Featured Playlist on /watch.
-// (Set to null to hide that section again.)
-export const featuredPlaylist: {
-  playlistId: string;
-  title: string;
-  description: string;
-} | null = {
-  playlistId: "PLWTgX-F3t56WMzWdg0kgNcjMgqYAebzcW",
-  title: "Sabbath Singalong",
-  description:
-    "The weekly worship gathering — sung together every Sabbath since 2020, and now past three hundred episodes. Bring your voice.",
-};

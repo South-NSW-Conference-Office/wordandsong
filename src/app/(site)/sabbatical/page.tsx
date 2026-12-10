@@ -104,8 +104,8 @@ function TeachingSection() {
   // byCategory sorts newest-first, so the newest becomes the featured player.
   // The grid below it then reads oldest-first (01, 02, 03, ...): these are a
   // numbered study series, so following the numbers is how someone works
-  // through them. Reversed here rather than in byCategory, which /worship and
-  // latestTeaching also use and which should stay newest-first.
+  // through them. Reversed here rather than in byCategory, which the Worship
+  // tab also uses and which should stay newest-first.
   const [featured, ...rest] = byCategory("teaching");
   const series = [...rest].reverse();
   return (
@@ -253,12 +253,6 @@ export default function SabbaticalPage() {
           ))}
         </div>
       </Section>
-
-      {/* The redesign closed this page with a "Featured Playlist" section — the
-          Sabbath Singalong block. Removed: the singalongs are already the whole
-          Worship tab above, so it was the same playlist twice on one page.
-          `featuredPlaylist` still lives in content/videos.ts if it is wanted
-          back. */}
     </>
   );
 }

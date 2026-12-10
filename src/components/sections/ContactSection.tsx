@@ -3,8 +3,7 @@ import { SectionDivider } from "@/components/ui/SectionDivider";
 import { ContactForm } from "@/components/ContactForm";
 
 /**
- * The body of the Contact page, minus its hero, so the one-page home and the
- * standalone /contact route render the identical content.
+ * The message form at the foot of the home page.
  *
  * Centred rather than the old form-plus-sidebar split: on the booking page this
  * is the last block, and a two-column layout gave the contact details the same
