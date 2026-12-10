@@ -1,1 +1,18 @@
-{}
+{
+  "plugins": [
+    "wordandsong"
+  ],
+  "rules": {
+    "wordandsong/palette": "error"
+  },
+  "overrides": [
+    {
+      "files": [
+        "src/app/dashboard/**"
+      ],
+      "rules": {
+        "wordandsong/palette": "off"
+      }
+    }
+  ]
+}
