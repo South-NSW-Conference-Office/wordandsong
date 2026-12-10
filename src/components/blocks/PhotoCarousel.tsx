@@ -39,7 +39,7 @@ export function PhotoCarousel() {
     // viewport.
     <div className="max-w-md mx-auto">
       <div
-        className="relative aspect-[4/3] md:aspect-[4/5] bg-white border border-gray-200 shadow-xl overflow-hidden rounded"
+        className="relative aspect-[4/3] md:aspect-[4/5] bg-white border border-charcoal/15 shadow-xl overflow-hidden rounded"
         onTouchStart={(e) => {
           touchStartX.current = e.touches[0].clientX;
         }}

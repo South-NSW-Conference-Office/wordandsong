@@ -60,7 +60,7 @@ export function Footer() {
         </div>
       </div>
       <div className="border-t border-white/15 py-6 text-center">
-        <p className="font-sans text-[10px] tracking-[0.2em] uppercase text-white/50">
+        <p className="font-sans text-[10px] tracking-[0.2em] uppercase text-white/60">
           &copy; {new Date().getFullYear()} Word &amp; Song. All rights reserved.
         </p>
       </div>

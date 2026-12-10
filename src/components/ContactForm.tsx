@@ -111,7 +111,7 @@ export function ContactForm() {
         </div>
 
         {status === 'error' && (
-          <p className="font-sans text-[12px] text-red-500 md:text-[13px]">
+          <p className="font-sans text-[12px] text-charcoal border-l-2 border-gold pl-3 md:text-[13px]">
             Something went wrong. Please try again or email us directly.
           </p>
         )}

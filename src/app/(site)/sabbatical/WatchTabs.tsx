@@ -74,7 +74,7 @@ export function WatchTabs({
           Header.tsx — this page only), this bar is what remains pinned at the
           top. z-40 sits under the header's z-50, so on the way back up the
           header lands over it rather than colliding with it. */}
-      <div className="sticky top-0 z-40 bg-white border-b border-gray-200 py-2.5 px-6">
+      <div className="sticky top-0 z-40 bg-white border-b border-charcoal/15 py-2.5 px-6">
         <nav className="flex items-center justify-center gap-6">
           {TABS.map((tab, i) => (
             <button

@@ -72,7 +72,7 @@ export function ApplySection() {
                   aria-label={`Apply for the ${batch.label} intake — opens the application form in a new tab`}
                   className="group px-6 py-6 text-center transition-colors hover:bg-charcoal/[0.04]"
                 >
-                  <span className="block font-sans text-[11px] tracking-[0.25em] uppercase text-gold">
+                  <span className="block font-sans text-[11px] tracking-[0.25em] uppercase text-forest">
                     {batch.label}
                   </span>
                   {batch.dates && (

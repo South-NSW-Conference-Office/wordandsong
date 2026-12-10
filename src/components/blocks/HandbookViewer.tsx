@@ -19,7 +19,7 @@ export function HandbookViewer() {
 
   return (
     <div className="max-w-5xl mx-auto">
-      <p className="font-serif text-[15px] leading-relaxed text-gray-600 text-center max-w-2xl mx-auto mb-8 md:text-[18px]">
+      <p className="font-serif text-[15px] leading-relaxed text-charcoal/75 text-center max-w-2xl mx-auto mb-8 md:text-[18px]">
         Preparation details, travel guidance, and what to expect during your
         time in Finland &mdash; one handbook for each intake.
       </p>
@@ -54,7 +54,7 @@ export function HandbookViewer() {
 
           {current.file ? (
             <>
-              <div className="bg-white border border-gray-200 shadow-xl overflow-hidden rounded">
+              <div className="bg-white border border-charcoal/15 shadow-xl overflow-hidden rounded">
                 <iframe
                   key={current.key}
                   src={`${current.file}#view=FitH`}
@@ -74,11 +74,11 @@ export function HandbookViewer() {
               </div>
             </>
           ) : (
-            <div className="bg-white border border-gray-200 rounded px-8 py-20 text-center">
-              <p className="font-serif text-[15px] text-gray-500 md:text-[19px]">
+            <div className="bg-white border border-charcoal/15 rounded px-8 py-20 text-center">
+              <p className="font-serif text-[15px] text-charcoal/70 md:text-[19px]">
                 This handbook isn&apos;t available yet.
               </p>
-              <p className="font-serif text-[14px] italic text-gray-400 mt-3 md:text-[17px]">
+              <p className="font-serif text-[14px] italic text-charcoal/65 mt-3 md:text-[17px]">
                 It will appear here once it&apos;s ready.
               </p>
             </div>

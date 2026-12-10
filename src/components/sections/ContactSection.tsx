@@ -14,7 +14,7 @@ export function ContactSection() {
     <Section width="default">
       <div className="max-w-2xl mx-auto text-center">
         <SectionDivider text="Send a Message" />
-        <p className="font-serif text-[13px] md:text-[17px] leading-relaxed text-gray-600 mb-6 md:mb-10">
+        <p className="font-serif text-[13px] md:text-[17px] leading-relaxed text-charcoal/75 mb-6 md:mb-10">
           Any questions before you apply &mdash; we&apos;ll reply as soon as we
           can.
         </p>
