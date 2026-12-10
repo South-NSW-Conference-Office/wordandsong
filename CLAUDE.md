@@ -125,11 +125,17 @@ database first. A JSON file in the container was never a durable record.
 
 ## Contact & mail
 
-`/api/contact` **is** live: `ContactForm` at the foot of `/` posts to it, and `mailer.ts` sends the
-notification (recipients hardcoded there, HTML-escaped via `escapeHtml`).
+`/api/contact` **is** live: `ContactForm` at the foot of `/` posts to it, and `mailer.ts` mails the
+message (HTML-escaped via `escapeHtml`) to `site.email` in `content/site.ts`, which is
+**Sabbatical@koivikko.org**, the Sabbatical team's inbox. The same constant is the address the page
+lists under the form and in the footer, so what visitors see and where messages go cannot drift.
 
 `/api/newsletter` is live too: the footer signup posts to it, it appends to `data/subscribers.json`
-and emails the same recipients. `/dashboard` lists those subscribers with a CSV export, and that is
+and notifies the ministry's own inboxes (`NEWSLETTER_NOTIFY_TO` in `mailer.ts`).
+
+Smoke tests mail a local sink, `scripts/smoke/smtp-sink.mjs`, and read who was mailed from its log
+(`SMOKE_SMTP_LOG`). CI starts it before the server. Locally, start it yourself and give the server
+`SMTP_HOST=127.0.0.1 SMTP_PORT=<sink port>`, or the contact-email smoke test fails. `/dashboard` lists those subscribers with a CSV export, and that is
 all it does.
 
 The dashboard is protected by a single shared password. Login sets a random session cookie that

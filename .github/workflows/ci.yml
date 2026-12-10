@@ -37,9 +37,21 @@ jobs:
       - run: npm run check
       - run: npm run build
 
+      # Mail goes to a local sink, so the smoke tests can see who the server
+      # mails without anything leaving the runner.
+      - name: Start the SMTP sink
+        run: node scripts/smoke/smtp-sink.mjs 2525 "$RUNNER_TEMP/smtp.jsonl" > smtp.log 2>&1 &
+
       - name: Start the production server
+        env:
+          DASHBOARD_PASSWORD: smoke-test-password
+          SMTP_HOST: 127.0.0.1
+          SMTP_PORT: 2525
+          SMTP_USER: smoke
+          SMTP_PASS: smoke
+          SMTP_FROM: smoke@example.com
         run: |
-          DASHBOARD_PASSWORD=smoke-test-password npx next start -p 3000 > server.log 2>&1 &
+          npx next start -p 3000 > server.log 2>&1 &
           for _ in $(seq 1 60); do
             [ "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:3000/)" = 200 ] && exit 0
             sleep 1
@@ -51,6 +63,7 @@ jobs:
       - run: npm run smoke
         env:
           BASE_URL: http://localhost:3000
+          SMOKE_SMTP_LOG: ${{ runner.temp }}/smtp.jsonl
 
       - name: Server log
         if: failure()

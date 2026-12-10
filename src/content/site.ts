@@ -165,11 +165,13 @@ export const site = {
   // Next inlines NEXT_PUBLIC_* at build time, and CI builds the image without
   // it, so in production this is the fallback.
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://sabbatical.wordandsong.org",
-  email: "wordandsong@outlook.com",
+  // The Sabbatical team's inbox, as the ministry asked: the contact form sends
+  // here, and the page lists it for anyone who would rather write directly.
+  email: "Sabbatical@koivikko.org",
   // The ministry's channel is "Word and Song with Sandra Entermann" — not a
   // @wordandsong handle (those belong to other people). Confirmed: it hosts the
-  // sabbatical video used on this site, and wordandsong.org lists the same
-  // contact address as above.
+  // sabbatical video used on this site, and wordandsong.org lists the
+  // ministry's general address, wordandsong@outlook.com.
   //
   // Facebook stays null until its URL is confirmed the same way — a null hides
   // every Facebook button, because the site must never link somewhere that isn't ours.
