@@ -1,5 +1,7 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
-  "entry": ["scripts/checks/*.mjs", "scripts/smoke/*.test.mjs", "eslint/plugin/rules/*.js"],
-  "ignoreDependencies": ["sharp"]
+  "entry": ["scripts/checks/*.mjs", "scripts/smoke/*.test.mjs", "eslint/plugin/index.js", "eslint/plugin/rules/*.js"],
+  // knip does not read .eslintrc.json under ESLint 9 with eslint-config-next, so it cannot see that
+  // next lint uses ESLint, the Next config and the project's plugin.
+  "ignoreDependencies": ["sharp", "eslint", "eslint-config-next", "eslint-plugin-wordandsong"]
 }
