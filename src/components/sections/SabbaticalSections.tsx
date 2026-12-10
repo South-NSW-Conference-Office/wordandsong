@@ -2,6 +2,7 @@ import { ApplySection } from "@/components/blocks/ApplySection";
 import { PhotoCarousel } from "@/components/blocks/PhotoCarousel";
 import { HandbookViewer } from "@/components/blocks/HandbookViewer";
 import { RetreatDetailTabs } from "@/components/blocks/RetreatDetailTabs";
+import { SectionDivider } from "@/components/ui/SectionDivider";
 
 /* Extracted from the /sabbatical page so the one-page home and the
    standalone route render the identical body. Its own hero stays on the
@@ -108,20 +109,6 @@ function HandsIcon() {
       <path d="M28 8 C27 5 28 3 28 3 C28 3 29 5 28 8Z" strokeWidth="1.1"/>
       <circle cx="28" cy="9" r="1.2" fill="#4a5a3a" stroke="none"/>
     </svg>
-  );
-}
-
-/* ─── Decorative Divider ─── */
-
-function SectionDivider({ text, light = false }: { text: string; light?: boolean }) {
-  const lineColor = light ? "bg-white/40" : "bg-charcoal/20";
-  const textColor = light ? "text-white" : "text-charcoal";
-  return (
-    <div className="flex items-center justify-center gap-4 mb-10">
-      <span className={`block w-16 h-[1px] ${lineColor}`} />
-      <span className={`font-sans text-xs tracking-[0.25em] uppercase ${textColor}`}>{text}</span>
-      <span className={`block w-16 h-[1px] ${lineColor}`} />
-    </div>
   );
 }
 

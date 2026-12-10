@@ -3,14 +3,14 @@
 import { useState } from "react";
 import { sabbaticalBatches } from "@/content/site";
 import { CheckIcon } from "@/components/icons";
+import { SectionDivider } from "@/components/ui/SectionDivider";
 
-/* Local copy of the section's divider so this panel matches the rest. */
-function SectionDivider({ text }: { text: string }) {
+/* On a phone the tab bar already names the open panel, so the panel's own
+   heading shows from `md` up only. */
+function PanelHeading({ text }: { text: string }) {
   return (
-    <div className="hidden md:flex items-center justify-center gap-4 mb-10">
-      <span className="block w-16 h-[1px] bg-charcoal/20" />
-      <span className="font-sans text-xs tracking-[0.25em] uppercase text-charcoal">{text}</span>
-      <span className="block w-16 h-[1px] bg-charcoal/20" />
+    <div className="hidden md:block">
+      <SectionDivider text={text} />
     </div>
   );
 }
@@ -59,7 +59,7 @@ export function RetreatDetailTabs() {
       <div className="min-h-[280px] md:min-h-0">
       <div className="max-w-4xl mx-auto md:grid md:grid-cols-2 md:gap-16">
         <div className={panel(0)}>
-            <SectionDivider text="Practical Details" />
+            <PanelHeading text="Practical Details" />
             <dl className="space-y-3 md:space-y-5">
               {[
                 // Read from the same source as the hero's intake cards, so
@@ -84,7 +84,7 @@ export function RetreatDetailTabs() {
         </div>
 
         <div className={panel(1)}>
-                        <SectionDivider text="What's Included" />
+                        <PanelHeading text="What's Included" />
                         <ul className="space-y-2 md:space-y-2.5 mb-5 md:mb-8">
                           {[
                             "Accommodation for 10 days",
@@ -118,7 +118,7 @@ export function RetreatDetailTabs() {
 
       <div className={panel(2) + " mt-0 md:mt-20"}>
           <div id="hosts" className="max-w-2xl mx-auto text-center scroll-mt-20">
-                      <SectionDivider text="Your Hosts" />
+                      <PanelHeading text="Your Hosts" />
                       <p className="font-serif text-[14px] leading-relaxed text-gray-600 mb-3 md:mb-6 md:text-[17px]">
                         This Sabbatical is hosted by the Word and Song team.
                       </p>
