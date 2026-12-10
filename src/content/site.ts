@@ -161,39 +161,7 @@ export const retreatGallery: GallerySlide[] = [
   },
 ];
 
-export type HeroSlide = {
-  image: string;
-  eyebrow: string;
-  title: string;
-  caption: string;
-  href: string; // the slide's dedicated page
-  ctaLabel: string; // label for the carousel button on this slide
-};
-
-export const heroSlides: HeroSlide[] = [
-  {
-    image: "/images/carousel/nature-walk.jpg",
-    eyebrow: "Stillness",
-    title: "Walk With Him",
-    caption: "Unhurried paths through God's handiwork.",
-    href: "/sabbatical",
-    ctaLabel: "Find Rest",
-  },
-  {
-    image: "/images/carousel/songs.jpg",
-    eyebrow: "Worship",
-    title: "Sing His Praise",
-    caption: "Evening singalongs around Scripture and song.",
-    href: "/worship",
-    ctaLabel: "Explore Worship",
-  },
-];
-
 export const site = {
-  name: "Word & Song",
-  tagline: "Rest in Jesus.",
-  subheading:
-    "Through Scripture, worship, and the gift of Sabbath, Word & Song helps people rediscover the rest Christ offers.",
   email: "wordandsong@outlook.com",
   // The ministry's channel is "Word and Song with Sandra Entermann" — not a
   // @wordandsong handle (those belong to other people). Confirmed: it hosts the

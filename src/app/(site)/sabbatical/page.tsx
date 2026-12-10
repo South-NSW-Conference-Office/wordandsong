@@ -53,7 +53,6 @@ function WorshipSection() {
           image="/images/home/piano.jpg"
           eyebrow="Worship Music"
           title="Songs that lead to stillness."
-          compact
         >
           <p>
             Sabbath Singalong and worship videos — music written and gathered to
@@ -92,7 +91,7 @@ function WorshipSection() {
         Experience Christ through music — featured worship videos, playlists, and albums.
       </p>
       {worship.length > 0 ? (
-        <VideoGrid videos={worship} compact />
+        <VideoGrid videos={worship} />
       ) : (
         <ComingSoon text="Worship videos are on their way." />
       )}
@@ -118,7 +117,6 @@ function TeachingSection() {
           eyebrow="Teaching"
           title="Time enough to read it properly."
           imageRight
-          compact
           light
         >
           <p>
@@ -179,14 +177,13 @@ function TeachingSection() {
       {series.length > 0 && (
         <>
           <SectionDivider text="More Teaching" light />
-          <VideoGrid videos={series} compact />
+          <VideoGrid videos={series} />
         </>
       )}
 
       <ScriptureQuote
         quote="Your word is a lamp to my feet, a light on my path."
         reference="Psalm 119:105"
-        light
       />
       {/* The redesign closed this section with a "Written Studies & Guides"
           button to /resources. That route was deleted in the single-page

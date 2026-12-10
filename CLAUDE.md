@@ -30,15 +30,12 @@ There is no test suite. Verify changes by running the dev server and looking at 
   `(site)/layout.tsx`.
 - `src/app/dashboard/` and `src/app/api/dashboard/` — the admin area, outside the `(site)` group so
   it gets no site chrome. Gated by `src/middleware.ts`.
-- `src/components/blocks/` — the page-composition vocabulary (`PageHero`, `Section` bands,
-  `CardGrid`, `VideoGrid`, `ScriptureQuote`, …). Pages are assembled almost entirely
+- `src/components/blocks/` — the page-composition vocabulary (`PageHero`, `ImageWithText`,
+  `VideoGrid`, `ScriptureQuote`, …). Pages are assembled almost entirely
   from these; prefer composing existing blocks over writing bespoke markup in a page file.
-- `src/components/ui/` — smaller primitives (`Section`, `SectionDivider`, `GhostButton`,
-  `FormField`).
-- `src/content/` — all site copy and data as typed TS modules (`site.ts`, `videos.ts`, `events.ts`,
-  `articles.ts`). This is the CMS. Adding a video or event means appending to an array here, not
-  touching a page. Note `events.ts` and `articles.ts` fed the `/events` and `/resources` routes,
-  which the single-page rebuild deleted — they are currently orphaned.
+- `src/components/ui/` — smaller primitives (`Section`, `SectionDivider`, `FormField`).
+- `src/content/` — all site copy and data as typed TS modules (`site.ts`, `videos.ts`). This is
+  the CMS. Adding a video means appending to an array here, not touching a page.
 - `src/lib/` — `newsletter.ts` (subscribers), `mailer.ts` (nodemailer), `auth.ts`.
 
 Import via the `@/*` alias, which maps to `src/*`.
@@ -56,9 +53,6 @@ button is hidden while they are — the guessed `@wordandsong` handles belong to
 Sections driven by content that may be empty (the Worship/Teaching/Sermons tabs on `/sabbatical`) are
 written to hide themselves rather than render an empty shell. Keep that pattern.
 
-`articles.ts` is still marked PLACEHOLDER CONTENT and is the one deliberate exception, pending the
-ministry's real written teaching.
-
 ## Design system
 
 Tailwind theme extends four colours — `forest` (#2D3B2D), `cream` (#F5F0E8), `charcoal` (#1A1A1A),
@@ -70,9 +64,7 @@ Body copy is serif; eyebrows/labels/buttons are `font-sans text-[11px] tracking-
 Sections come from `<Section>`, which owns the vertical rhythm and max-widths — `band` renders the
 forest-green inverted variant.
 
-Home's hero is a single static `PageHero` with `BatchChooser` inside it. (It once had a
-mobile/desktop split with `HeroCarousel` under `md:hidden`; that went in the single-page rebuild and
-`HeroCarousel.tsx` now has no callers.)
+Home's hero is a single static `PageHero` with `BatchChooser` inside it.
 
 YouTube embeds go through `VideoFacade` (thumbnail + our own play button, iframe loaded on click).
 It exists because YouTube's embed chrome breaks below ~200px wide and because the home page should

@@ -26,8 +26,8 @@ export default function Home() {
         eyebrow="A 10-day retreat to rest, renew & encounter Jesus"
         subtitle="Koivikko, Mikkeli, Finland"
         ctas={[
-          { label: "View Details", href: "#details", subtle: true },
-          { label: "View Handbook", href: "#handbook", subtle: true },
+          { label: "View Details", href: "#details" },
+          { label: "View Handbook", href: "#handbook" },
         ]}
       >
         <BatchChooser />

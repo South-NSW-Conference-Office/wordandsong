@@ -25,7 +25,7 @@ export type Video = {
 // promotional video, not teaching, and it already plays as the autoplaying
 // HeroVideo on both the home page and /sabbatical. Listing it as "teaching" made
 // it lead the Latest Teaching section, ahead of the actual Bible studies.
-export const videos: Video[] = [
+const videos: Video[] = [
   // Your Questions Answered — the ministry's Bible study series, taught by Levi
   // Johnson and Braedan Entermann, who also lead the Scripture sessions at the
   // Sabbatical. Dates are the real publish dates from the channel's playlist feed.
@@ -180,5 +180,3 @@ export const byCategory = (category: Video["category"]) =>
   videos
     .filter((v) => v.category === category)
     .sort((a, b) => b.date.localeCompare(a.date));
-
-export const latestTeaching = (count = 3) => byCategory("teaching").slice(0, count);

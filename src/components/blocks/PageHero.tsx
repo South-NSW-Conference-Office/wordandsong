@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import { GhostButton } from "@/components/ui/GhostButton";
 
 export function PageHero({
   image,
@@ -17,9 +16,7 @@ export function PageHero({
   eyebrow?: string;
   subtitle?: string;
   children?: React.ReactNode; // richer hero content, e.g. a batch chooser
-  // `subtle` renders the link without a border, for secondary actions that
-  // shouldn't compete with the primary one.
-  ctas?: { label: string; href: string; subtle?: boolean }[];
+  ctas?: { label: string; href: string }[];
 }) {
   return (
     <section className="relative flex items-center justify-center min-h-[85vh]">
@@ -60,22 +57,16 @@ export function PageHero({
         {ctas.length > 0 && (
           // Stacked on a phone, side by side from md up
           <div className="flex flex-col md:flex-row md:flex-wrap items-center justify-center gap-y-1 md:gap-y-3 md:gap-x-8 mt-6 md:mt-8">
-            {ctas.map((cta) =>
-              cta.subtle ? (
-                <Link
-                  key={cta.label}
-                  href={cta.href}
-                  // py-2 gives the bare text link a thumb-sized hit area.
-                  className="font-sans text-[10px] md:text-[12px] tracking-[0.15em] md:tracking-[0.2em] uppercase text-white/80 hover:text-white transition-colors py-2"
-                >
-                  {cta.label}
-                </Link>
-              ) : (
-                <GhostButton key={cta.label} href={cta.href} variant="light">
-                  {cta.label}
-                </GhostButton>
-              )
-            )}
+            {ctas.map((cta) => (
+              <Link
+                key={cta.label}
+                href={cta.href}
+                // py-2 gives the bare text link a thumb-sized hit area.
+                className="font-sans text-[10px] md:text-[12px] tracking-[0.15em] md:tracking-[0.2em] uppercase text-white/80 hover:text-white transition-colors py-2"
+              >
+                {cta.label}
+              </Link>
+            ))}
           </div>
         )}
       </div>

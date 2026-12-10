@@ -20,78 +20,22 @@ export function VideoEmbed({ youtubeId, title }: { youtubeId: string; title: str
   );
 }
 
-/**
- * Row layout — small player on the left, title and description on the right.
- * `light` is for placing the list on a forest band.
- */
-export function VideoList({ videos, light = false }: { videos: Video[]; light?: boolean }) {
+export function VideoGrid({ videos }: { videos: Video[] }) {
   return (
-    <div className={`border-y divide-y ${light ? "border-white/15 divide-white/15" : "border-gray-200 divide-gray-200"}`}>
-      {videos.map((video) => (
-        <div
-          key={video.id}
-          className="grid items-center gap-4 sm:gap-8 grid-cols-[8.5rem_1fr] sm:grid-cols-[minmax(0,17rem)_1fr] py-5 sm:py-6 md:py-8"
-        >
-          <div className="w-full border border-gray-200 shadow-lg rounded overflow-hidden">
-            <VideoFacade youtubeId={video.youtubeId} title={video.title} />
-          </div>
-          <div>
-            <h3
-              className={`font-serif text-sm sm:text-xl md:text-2xl font-medium leading-snug ${
-                light ? "text-white" : ""
-              }`}
-            >
-              {video.title}
-            </h3>
-            {video.description && (
-              <p
-                className={`font-serif text-[12px] sm:text-[16px] md:text-[17px] leading-snug sm:leading-relaxed mt-1 sm:mt-2 ${
-                  light ? "text-white/75" : "text-charcoal/70"
-                }`}
-              >
-                {video.description}
-              </p>
-            )}
-          </div>
-        </div>
-      ))}
-    </div>
-  );
-}
-
-export function VideoGrid({
-  videos,
-  // Smaller card captions and tighter padding. These titles and credits are
-  // almost always a single line each, so the default size reads as oversized
-  // once several cards sit in a grid. Off by default — existing uses unchanged.
-  compact = false,
-}: {
-  videos: Video[];
-  compact?: boolean;
-}) {
-  return (
-    <div className={`grid sm:grid-cols-2 lg:grid-cols-3 ${compact ? "gap-6" : "gap-8"}`}>
+    <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
       {videos.map((video) => (
         <div key={video.id} className="bg-white border border-gray-200 shadow-xl rounded overflow-hidden">
           <VideoEmbed youtubeId={video.youtubeId} title={video.title} />
-          <div className={compact ? "p-4" : "p-5"}>
+          <div className="p-4">
             {/* text-charcoal is explicit, not inherited: the card is always
                 white, but the grid may sit inside a `band` Section, which sets
                 text-white on everything under it — that rendered these titles
                 white-on-white and invisible. */}
-            <h3
-              className={`font-serif font-medium leading-snug text-charcoal ${
-                compact ? "text-[15px] md:text-base" : "text-lg md:text-xl"
-              }`}
-            >
+            <h3 className="font-serif font-medium leading-snug text-charcoal text-[15px] md:text-base">
               {video.title}
             </h3>
             {video.description && (
-              <p
-                className={`font-serif text-charcoal/70 leading-relaxed mt-1.5 ${
-                  compact ? "text-[13px] md:text-[14px]" : "text-[15px] md:text-[16px]"
-                }`}
-              >
+              <p className="font-serif text-charcoal/70 leading-relaxed mt-1.5 text-[13px] md:text-[14px]">
                 {video.description}
               </p>
             )}
