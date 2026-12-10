@@ -45,10 +45,11 @@ Import via the `@/*` alias, which maps to `src/*`.
 **Only ship the ministry's own content.** Third-party videos (BibleProject, Reawaken Hymns, etc.)
 were once used as visual filler and had to be removed, because the Watch hub presented whatever was
 in `videos.ts` as Word & Song's own work. The rule stands for `/sabbatical`, which renders
-`videos.ts` now, and for anything else that does. The same applies to social links: `site.social.youtube` and
-`site.social.facebook` are `null` until the real ministry URLs are known, and every YouTube/Facebook
-button is hidden while they are — the guessed `@wordandsong` handles belong to other people. Do not
-"fill in" a plausible-looking URL or video ID.
+`videos.ts` now, and for anything else that does. The same applies to social links.
+`site.social.youtube` is the ministry's confirmed channel, `@SandraEntermann`. The guessed
+`@wordandsong` handles belong to other people. `site.social.facebook` stays `null`, which hides
+every Facebook button, until its URL is confirmed the same way. Do not "fill in" a plausible-looking
+URL or video ID.
 
 Sections driven by content that may be empty (the Worship and Teaching tabs on `/sabbatical`) are
 written to hide themselves rather than render an empty shell. Keep that pattern.
@@ -136,14 +137,18 @@ Env vars: `DASHBOARD_PASSWORD`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PAS
 
 **Not Vercel** (that's stale — `lib/newsletter.ts` still carries a `process.env.VERCEL` branch from it).
 
-`.github/workflows/deploy.yml` builds a linux/amd64 image on a GitHub runner, pushes it to GHCR,
-then deploys to **snswserver** over SSH. The server only pulls the prebuilt image; it does zero
-building. TLS and routing come from the shared nginx-proxy + acme-companion stack via
-`VIRTUAL_HOST` / `LETSENCRYPT_HOST` in `deploy/docker-compose.snswserver.yml`. Live at
+`.github/workflows/deploy.yml` builds a linux/amd64 image on a GitHub runner and pushes it to GHCR
+as `latest` and the short commit SHA. That is all CI does; it has no access to the server.
+
+Deploy is pull-based. On **snswserver**, a root-owned `site-pull` timer checks GHCR every 2 minutes
+and restarts the site when `latest` changes. The live compose file and env are root-owned on the
+server in `/etc/site-pull/wordandsong/`; `deploy/docker-compose.snswserver.yml` is a reference copy.
+To pin or roll back, put `IMAGE_TAG=<sha>` in that folder's `.env`. TLS and routing come from the
+shared nginx-proxy + acme-companion stack via `VIRTUAL_HOST` / `LETSENCRYPT_HOST`. Live at
 **sabbatical.wordandsong.org**.
 
-It runs on **every push to `main`** — there is no preview step, so a push to main *is* a production
-release.
+The image builds on **every push to `main`** and goes live within minutes. There is no preview step,
+so a push to main *is* a production release.
 
 Note there may be a second working copy of this same repo on disk (`../wordandsong`) sharing the
 same `origin`. If a push is rejected as "fetch first" while `git status` claims everything is up to
