@@ -13,20 +13,14 @@ export const metadata: Metadata = {
 };
 
 /**
- * The ministry's videos, reachable from the "Sabbatical" nav item.
+ * The ministry's videos, reachable from the header nav. The home page owns the
+ * booking funnel; this page owns the videos.
  *
- * The Worship / Teaching / Sermons tab layout is ported from the
- * wordandsong-redesign build's /watch page, which is where this design came
- * from. `WatchTabs` is co-located here.
- *
- * This page used to be a second copy of the booking funnel — its own hero over
- * the same <SabbaticalSections /> the home page renders, which meant two live
- * copies of the application buttons and the handbook viewer at two URLs. That
- * came out: the single page owns the funnel, and this owns the videos.
+ * The Worship / Teaching tab layout is ported from the wordandsong-redesign
+ * build's Watch page. `WatchTabs` is co-located here.
  *
  * Everything is driven by content/videos.ts. A category with no videos yet
- * renders a "coming soon" line rather than an empty shell — which is currently
- * the case for Sermons.
+ * renders a "coming soon" line rather than an empty shell.
  */
 
 /** Shown while a category has no videos of the ministry's own yet. */
@@ -185,9 +179,6 @@ function TeachingSection() {
         quote="Your word is a lamp to my feet, a light on my path."
         reference="Psalm 119:105"
       />
-      {/* The redesign closed this section with a "Written Studies & Guides"
-          button to /resources. That route was deleted in the single-page
-          rebuild, so the button is left out rather than shipped as a 404. */}
     </Section>
   );
 }

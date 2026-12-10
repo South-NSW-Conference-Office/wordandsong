@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 
 /**
- * Ported from the wordandsong-redesign build's /watch page, unchanged apart
+ * Ported from the wordandsong-redesign build's Watch page, unchanged apart
  * from this comment. Kept co-located with the page rather than moved into
  * components/blocks/ because nothing else uses it.
  */

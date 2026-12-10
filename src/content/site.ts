@@ -5,7 +5,7 @@ export type NavItem = { label: string; href: string };
 // to bring, apply, ask.
 export const navItems: NavItem[] = [
   // The one nav item that leaves the single page: a real route with its own
-  // hero and metadata, not an anchor into `/`. Keep it a bare path — writing it
+  // metadata, not an anchor into `/`. Keep it a bare path — writing it
   // as "/sabbatical#something" would drag it back into the anchor pattern.
   { label: "Sabbatical", href: "/sabbatical" },
   { label: "The Retreat", href: "/#details" },

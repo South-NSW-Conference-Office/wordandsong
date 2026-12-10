@@ -50,7 +50,7 @@ in `videos.ts` as Word & Song's own work. The rule stands for `/sabbatical`, whi
 button is hidden while they are — the guessed `@wordandsong` handles belong to other people. Do not
 "fill in" a plausible-looking URL or video ID.
 
-Sections driven by content that may be empty (the Worship/Teaching/Sermons tabs on `/sabbatical`) are
+Sections driven by content that may be empty (the Worship and Teaching tabs on `/sabbatical`) are
 written to hide themselves rather than render an empty shell. Keep that pattern.
 
 ## Design system

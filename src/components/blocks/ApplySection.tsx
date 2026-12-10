@@ -4,19 +4,16 @@ import { applyFormUrl, sabbaticalBatches } from "@/content/site";
  * The Sabbatical application — the Koivikko rooms video, the invitation copy,
  * and the intake buttons, which hand off to a Google Form in a new tab.
  *
- * The form used to be this site's own, posting to /api/register, which wrote a
- * JSON file on disk. A failed write lost applications. Google captures
- * responses in a Sheet instead, which is the reason for the switch. That
- * pipeline has since been deleted. If the site ever takes applications itself
- * again, decide on durable storage first.
+ * Google captures responses in a Sheet. An earlier form on this site wrote
+ * applications to a JSON file and lost them to a failed write, so if the site
+ * ever takes applications itself again, decide on durable storage first.
  *
  * A new tab rather than same-tab navigation: the visitor keeps their place in
  * the page they were reading, and the retreat detail is still there when they
  * come back. It is not an embed because Google's frame headers make Forms
  * unreliable inside an iframe.
  *
- * Keeps `id="apply"` so `#apply` anchors resolve on whichever page renders it.
- * Rendered at the bottom of the home page and /sabbatical.
+ * Keeps `id="apply"` so `#apply` anchors resolve.
  */
 export function ApplySection() {
   return (

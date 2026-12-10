@@ -4,9 +4,8 @@ import { HandbookViewer } from "@/components/blocks/HandbookViewer";
 import { RetreatDetailTabs } from "@/components/blocks/RetreatDetailTabs";
 import { SectionDivider } from "@/components/ui/SectionDivider";
 
-/* Extracted from the /sabbatical page so the one-page home and the
-   standalone route render the identical body. Its own hero stays on the
-   route; everything below the hero lives here. */
+/* The body of the home page between the intro video and the contact form:
+   the retreat, its details, the handbook and the application. */
 
 function BookIcon() {
   return (
