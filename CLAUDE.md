@@ -116,10 +116,11 @@ and as the handbook toggle's id, so they can be renamed as long as `sabbaticalBa
 
 ### The site takes no applications itself
 
-The site once had its own pipeline (`ApplicationForm.tsx` → `POST /api/register` → `lib/store.ts`
-→ `/dashboard`). It was replaced by the Google Form after applications were lost to a failed disk
-write, and later deleted because the unused route could still be reached and mailed staff unescaped
-input. It is in git history before that deletion if anyone needs it. Bringing it back needs a real
+The site once had its own pipeline: an application form posting to an API route that stored to a
+JSON file and listed applicants on the dashboard. It was replaced by the Google Form after
+applications were lost to a failed disk write, and deleted in #5 because the unused route could
+still be reached and mailed staff unescaped input. It is in git history before that deletion if
+anyone needs it. Bringing it back needs a real
 database first. A JSON file in the container was never a durable record.
 
 ## Contact & mail
