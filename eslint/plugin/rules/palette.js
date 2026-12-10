@@ -16,12 +16,22 @@
 // laid over an image or video in the same file is skipped: its ground is the
 // picture, which no class describes.
 //
+// Form-control edges (O4): an <input>, <textarea> or <select> that sets a
+// border colour must show its edge at 3:1 against the ground around it
+// (WCAG 1.4.11), through its border or through its own fill. The border is
+// painted over the control's fill, and the ground is found as for text: dark
+// borders are taken to sit on cream. A className built from a string constant
+// is read through to the constant, in this file or the one it is imported
+// from. ESLint caches results by file, so a change to an imported constant
+// alone is checked on an uncached run, as CI's and the image build's are.
+//
 // What that works out to:
 //   charcoal text: /65 or more on cream (/60 is 4.38:1), /60 or more on white
 //   white text: /55 or more on forest (/50 is 4.26:1)
 //   gold text: large only, and only on forest (4.496:1) or charcoal; on cream
 //     it is 2.32:1
 //   text on gold: charcoal (6.6:1), not white (2.6:1)
+//   a white control on cream: border-charcoal/55 or more (/50 is 2.94:1)
 const fs = require("node:fs");
 const path = require("node:path");
 const tailwind = require("tailwindcss/colors");
@@ -84,31 +94,70 @@ function parseColor(token) {
   return { kind, name: color, rgb: rgb(tailwind[name][shade]), alpha, offPalette: true, variant };
 }
 
-/** Every combination of class lists a className expression can produce. */
-function classLists(node) {
-  const product = (lists) =>
-    lists.reduce((acc, options) => acc.flatMap((a) => options.map((b) => [...a, ...b])), [[]]).slice(0, 64);
+/**
+ * Every combination of class lists a className expression can produce. An
+ * identifier contributes what `resolve` finds for it, or nothing.
+ */
+function classLists(node, resolve = () => [[]]) {
+  const lists = (child) => classLists(child, resolve);
+  const product = (options) =>
+    options.reduce((acc, choices) => acc.flatMap((a) => choices.map((b) => [...a, ...b])), [[]]).slice(0, 64);
   switch (node?.type) {
     case "Literal":
       return [typeof node.value === "string" ? node.value.split(/\s+/).filter(Boolean) : []];
     case "TemplateLiteral":
       return product([
         ...node.quasis.map((q) => [q.value.cooked.split(/\s+/).filter(Boolean)]),
-        ...node.expressions.map(classLists),
+        ...node.expressions.map(lists),
       ]);
     case "JSXExpressionContainer":
-      return classLists(node.expression);
+      return lists(node.expression);
     case "ConditionalExpression":
-      return [...classLists(node.consequent), ...classLists(node.alternate)];
+      return [...lists(node.consequent), ...lists(node.alternate)];
     case "LogicalExpression":
-      return [...classLists(node.right), []];
+      return [...lists(node.right), []];
     case "BinaryExpression":
-      return node.operator === "+" ? product([classLists(node.left), classLists(node.right)]) : [[]];
+      return node.operator === "+" ? product([lists(node.left), lists(node.right)]) : [[]];
     case "CallExpression":
-      return product(node.arguments.map(classLists));
+      return product(node.arguments.map(lists));
+    case "Identifier":
+      return resolve(node);
     default:
       return [[]];
   }
+}
+
+const SRC = path.join(__dirname, "../../../src");
+
+/** The class list in `export const name = "..."` of the module `source` names, if it is a plain string. */
+function importedClassLists(source, name, filename) {
+  const base = source.startsWith("@/")
+    ? path.join(SRC, source.slice(2))
+    : source.startsWith(".")
+      ? path.resolve(path.dirname(filename), source)
+      : null;
+  const file = base && ["", ".ts", ".tsx", ".js", ".jsx"].map((ext) => base + ext).find((f) => fs.existsSync(f) && fs.statSync(f).isFile());
+  if (!file) return [[]];
+  const constant = fs.readFileSync(file, "utf8").match(new RegExp(`export const ${name}\\s*=\\s*(["'\`])([^"'\`$]*)\\1`));
+  return [constant ? constant[2].split(/\s+/).filter(Boolean) : []];
+}
+
+/** Resolves an identifier to the class lists of the string constant it names. */
+function constantResolver(context) {
+  const resolve = (identifier) => {
+    for (let scope = context.sourceCode.getScope(identifier); scope; scope = scope.upper) {
+      const variable = scope.set.get(identifier.name);
+      if (!variable) continue;
+      const [def] = variable.defs;
+      if (def?.type === "Variable" && def.parent.kind === "const" && def.node.init) return classLists(def.node.init, resolve);
+      if (def?.type === "ImportBinding" && def.node.type === "ImportSpecifier") {
+        return importedClassLists(def.parent.source.value, def.node.imported.name, context.filename);
+      }
+      return [[]];
+    }
+    return [[]];
+  };
+  return resolve;
 }
 
 const classNameOf = (opening) =>
@@ -153,6 +202,28 @@ function enclosingGrounds(attribute) {
   return layers;
 }
 
+/**
+ * The colour `layers` (innermost first) paint, laid over cream, or over forest
+ * for `light` content, when none of them is opaque; and how to name it.
+ */
+function groundOf(layers, light) {
+  const opaque = layers.length > 0 && layers[layers.length - 1].alpha === 1;
+  const guess = light ? "forest" : "cream";
+  let ground = opaque ? layers[layers.length - 1].rgb : rgb(PALETTE[guess]);
+  for (const layer of layers.slice(0, opaque ? -1 : undefined).reverse()) {
+    ground = over(layer.rgb, layer.alpha, ground);
+  }
+  const named = layers.map((l) => (l.alpha === 1 ? l.name : `${l.name}/${Math.round(l.alpha * 100)}`));
+  return {
+    rgb: ground,
+    name: opaque ? named.join(" over ") : [...named, `${guess} (assumed: nothing in this file sets one)`].join(" over "),
+  };
+}
+
+const ratioText = (ratio) => (Math.floor(ratio * 100) / 100).toFixed(2);
+
+const CONTROLS = new Set(["input", "textarea", "select"]);
+
 function fontSize(classes) {
   for (const token of classes) {
     if (token.includes(":")) continue;
@@ -172,8 +243,9 @@ module.exports = {
   meta: {
     type: "problem",
     docs: {
-      description: "Use only the palette's colours, and keep text at WCAG AA contrast against its ground",
-      audit: ["F6", "F14"],
+      description:
+        "Use only the palette's colours, keep text at WCAG AA contrast against its ground, and keep form-control edges at 3:1",
+      audit: ["F6", "F14", "O4"],
     },
     schema: [],
     messages: {
@@ -181,9 +253,13 @@ module.exports = {
       offPaletteHex: "{{hex}} is not a palette colour. Use one of {{allowed}}.",
       contrast:
         "`{{token}}` on {{ground}} is {{ratio}}:1; {{size}} needs {{needed}}:1.",
+      controlEdge:
+        "`{{token}}` around this <{{element}}> is {{ratio}}:1 against {{ground}}, and its fill does not set it apart either; a form control's edge needs 3:1 (WCAG 1.4.11).",
     },
   },
   create(context) {
+    const resolve = constantResolver(context);
+
     function checkTokens(node, text) {
       for (const token of text.split(/\s+/)) {
         if (parseColor(token)?.offPalette) context.report({ node, messageId: "offPalette", data: { token } });
@@ -203,29 +279,46 @@ module.exports = {
           if (text?.kind !== "text" || text.variant || !text.rgb) continue;
 
           if (reported.has(token)) continue;
-          const layers = own ? [own, ...(outer ?? [])] : outer;
-          const opaque = layers.length > 0 && layers[layers.length - 1].alpha === 1;
-          const guess = luminance(text.rgb) > 0.5 ? "forest" : "cream";
-          let ground = opaque ? layers[layers.length - 1].rgb : rgb(PALETTE[guess]);
-          for (const layer of layers.slice(0, opaque ? -1 : undefined).reverse()) {
-            ground = over(layer.rgb, layer.alpha, ground);
-          }
-          const ratio = contrast(over(text.rgb, text.alpha, ground), ground);
+          const ground = groundOf(own ? [own, ...(outer ?? [])] : outer, luminance(text.rgb) > 0.5);
+          const ratio = contrast(over(text.rgb, text.alpha, ground.rgb), ground.rgb);
           const needed = large ? 3 : 4.5;
           if (ratio >= needed) continue;
 
           reported.add(token);
-          const named = layers.map((l) => (l.alpha === 1 ? l.name : `${l.name}/${Math.round(l.alpha * 100)}`));
           context.report({
             node: attribute,
             messageId: "contrast",
             data: {
               token,
-              ground: opaque ? named.join(" over ") : [...named, `${guess} (assumed: nothing in this file sets one)`].join(" over "),
-              ratio: (Math.floor(ratio * 100) / 100).toFixed(2),
+              ground: ground.name,
+              ratio: ratioText(ratio),
               size: large ? "large text" : size === null ? "text of unknown size" : `${size}px text`,
               needed,
             },
+          });
+        }
+      }
+    }
+
+    function checkControlEdge(attribute) {
+      const outer = enclosingGrounds(attribute);
+      if (outer === null) return;
+      const reported = new Set();
+      for (const classes of classLists(attribute.value, resolve)) {
+        const fill = background(classes);
+        for (const token of classes) {
+          const border = parseColor(token);
+          if (!border?.kind.startsWith("border") || border.variant || !border.rgb || reported.has(token)) continue;
+          const ground = groundOf(outer, luminance(border.rgb) > 0.5);
+          const face = fill ? over(fill.rgb, fill.alpha, ground.rgb) : ground.rgb;
+          const ratio = Math.max(contrast(over(border.rgb, border.alpha, face), ground.rgb), contrast(face, ground.rgb));
+          if (ratio >= 3) continue;
+
+          reported.add(token);
+          context.report({
+            node: attribute,
+            messageId: "controlEdge",
+            data: { token, element: attribute.parent.name.name, ground: ground.name, ratio: ratioText(ratio) },
           });
         }
       }
@@ -250,7 +343,9 @@ module.exports = {
         checkTokens(node, node.value.cooked ?? "");
       },
       JSXAttribute(node) {
-        if (node.name.name === "className" && node.value) checkContrast(node);
+        if (node.name.name !== "className" || !node.value) return;
+        checkContrast(node);
+        if (CONTROLS.has(node.parent.name.name)) checkControlEdge(node);
       },
     };
   },
