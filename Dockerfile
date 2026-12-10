@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1.7
 #
-# Word & Song ministry website (Next.js 14) — multi-stage standalone build.
+# Word & Song ministry website (Next.js 15) — multi-stage standalone build.
 # Deployed to snswserver (linux/amd64) behind the box's shared
 # nginx-proxy + acme-companion stack; built by CI on a GitHub-hosted
 # ubuntu-latest runner and pushed to GHCR (snswserver only pulls).
@@ -9,7 +9,7 @@
 #   docker build --platform linux/amd64 -t wordandsong .
 
 # ----------------------------------------------------------------------------
-# Base — Node 20 (Next 14.2 targets Node >= 18.17; 20 LTS is the safe pick).
+# Base — Node 20 (Next 15 needs >= 18.18, nodemailer 10 needs 20, sharp 0.35 needs 20.9).
 # Alpine keeps the image small; the app has no native/glibc-only deps.
 # ----------------------------------------------------------------------------
 FROM node:20-alpine AS base

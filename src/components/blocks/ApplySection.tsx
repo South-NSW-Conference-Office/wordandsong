@@ -1,4 +1,5 @@
 import { applyFormUrl, sabbaticalBatches } from "@/content/site";
+import { RoomsVideo } from "@/components/blocks/RoomsVideo";
 
 /**
  * The Sabbatical application — the Koivikko rooms video, the invitation copy,
@@ -34,12 +35,7 @@ export function ApplySection() {
               padding, and the rounded corners come off since there is no longer
               an edge for them to soften. Unchanged from md up. */}
           <div className="-mx-6 md:mx-0 shadow-xl overflow-hidden md:rounded aspect-video">
-            <video className="w-full h-full object-cover" autoPlay muted loop playsInline>
-              <source
-                src="https://s3.ap-southeast-2.wasabisys.com/adventistcommunityservices/wordandsong/koivikko-rooms.mp4"
-                type="video/mp4"
-              />
-            </video>
+            <RoomsVideo />
           </div>
 
           <div className="text-center">
@@ -72,7 +68,7 @@ export function ApplySection() {
                   aria-label={`Apply for the ${batch.label} intake — opens the application form in a new tab`}
                   className="group px-6 py-6 text-center transition-colors hover:bg-charcoal/[0.04]"
                 >
-                  <span className="block font-sans text-[11px] tracking-[0.25em] uppercase text-gold">
+                  <span className="block font-sans text-[11px] tracking-[0.25em] uppercase text-forest">
                     {batch.label}
                   </span>
                   {batch.dates && (

@@ -11,13 +11,19 @@ export function Footer() {
           <Image
             src="/images/logo.png"
             alt="Word & Song"
-            width={580}
-            height={159}
+            width={160}
+            height={44}
             className="w-40 object-contain brightness-0 invert opacity-90"
           />
           <p className="font-serif italic text-white/80 mt-4 text-base leading-relaxed md:text-lg">
             Come to Jesus. Find rest.
           </p>
+          <a
+            href={`mailto:${site.email}`}
+            className="inline-block font-sans text-[12px] tracking-[0.05em] text-white/80 hover:text-white underline underline-offset-2 mt-4 py-1"
+          >
+            {site.email}
+          </a>
         </div>
 
         <nav className="grid grid-cols-2 gap-x-8 gap-y-3 content-start">
@@ -60,7 +66,7 @@ export function Footer() {
         </div>
       </div>
       <div className="border-t border-white/15 py-6 text-center">
-        <p className="font-sans text-[10px] tracking-[0.2em] uppercase text-white/50">
+        <p className="font-sans text-[10px] tracking-[0.2em] uppercase text-white/60">
           &copy; {new Date().getFullYear()} Word &amp; Song. All rights reserved.
         </p>
       </div>

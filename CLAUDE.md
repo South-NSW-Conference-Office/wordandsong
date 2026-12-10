@@ -2,10 +2,10 @@
 
 ## What this is
 
-The Word & Song ministry website — a Next.js 14 App Router site (TypeScript, Tailwind), rebuilt as
-a **single-page booking site** for the Finland Sabbatical retreat. Home (`/`) carries the whole
-funnel; applications go out to a Google Form. There is also a password-protected admin page that
-lists newsletter subscribers (see Contact & mail).
+The Word & Song ministry website — a Next.js 15 App Router site (React 19, TypeScript, Tailwind),
+rebuilt as a **single-page booking site** for the Finland Sabbatical retreat. Home (`/`) carries the
+whole funnel; applications go out to a Google Form. There is also a password-protected admin page
+that lists newsletter subscribers (see Contact & mail).
 
 `docs/user-flow-map.md` predates the single-page rebuild and describes the older multi-page
 structure. Treat it as history, not as the source of truth.
@@ -125,26 +125,46 @@ database first. A JSON file in the container was never a durable record.
 
 ## Contact & mail
 
-`/api/contact` **is** live: `ContactForm` at the foot of `/` posts to it, and `mailer.ts` sends the
-notification (recipients hardcoded there, HTML-escaped via `escapeHtml`).
+`/api/contact` **is** live: `ContactForm` at the foot of `/` posts to it, and `mailer.ts` mails the
+message (HTML-escaped via `escapeHtml`) to `site.email` in `content/site.ts`, which is
+**Sabbatical@koivikko.org**, the Sabbatical team's inbox. The same constant is the address the page
+lists under the form and in the footer, so what visitors see and where messages go cannot drift.
 
 `/api/newsletter` is live too: the footer signup posts to it, it appends to `data/subscribers.json`
-and emails the same recipients. `/dashboard` lists those subscribers with a CSV export, and that is
+and notifies the ministry's own inboxes (`NEWSLETTER_NOTIFY_TO` in `mailer.ts`).
+
+Smoke tests mail a local sink, `scripts/smoke/smtp-sink.mjs`, and read who was mailed from its log
+(`SMOKE_SMTP_LOG`). CI starts it before the server. Locally, start it yourself and give the server
+`SMTP_HOST=127.0.0.1 SMTP_PORT=<sink port>`, or the contact-email smoke test fails. `/dashboard` lists those subscribers with a CSV export, and that is
 all it does.
 
-The dashboard is protected by a single shared password compared against a plaintext cookie in
-`middleware.ts`. `DASHBOARD_PASSWORD` has **no production fallback**. If it is unset, every request
-is refused and login answers 503. `npm run dev` falls back to `dev-only-not-a-secret`. It's
+The dashboard is protected by a single shared password. Login sets a signed session cookie that
+expires after 12 hours (`src/lib/auth.ts`), and `middleware.ts` verifies it; changing
+`DASHBOARD_PASSWORD` ends every session. Five wrong passwords lock that client out for 15 minutes.
+`DASHBOARD_PASSWORD` has **no production fallback**. If it is unset, every request is refused and
+login answers 503. `npm run dev` falls back to `dev-only-not-a-secret`. It's
 deliberately minimal, so treat it as low-assurance and don't put anything more sensitive behind it.
+
+The POST routes read their bodies through `readJson()` in `src/lib/request.ts`, which refuses
+cross-site and non-JSON requests. The contact and newsletter routes take five requests per client
+per ten minutes, the client being `X-Real-IP` as nginx-proxy sets it.
 
 Env vars: `DASHBOARD_PASSWORD`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM`,
 `NEXT_PUBLIC_SITE_URL`.
 
 ## Notes
 
-- Remote images are allowlisted in `next.config.mjs` (Wasabi S3 for the logo, `i.ytimg.com` for
-  YouTube thumbnails). A new remote host must be added there or `next/image` will throw.
+- Remote images are allowlisted in `next.config.mjs` (the ministry's Wasabi folder for the logo,
+  YouTube's video thumbnails). A new remote image must be added there or `next/image` will throw.
+- `next.config.mjs` also sends the Content-Security-Policy, which names every outside host a page
+  loads from. A new embed, script or media host must be added there or the browser blocks it.
 - Google Analytics is wired in `src/app/layout.tsx` via `@next/third-parties`.
+- `npm run check` includes `npm audit --omit=dev` and fails on any high or critical advisory in a
+  production dependency, so a newly published advisory can turn it red with no change to the code.
+  It needs the npm registry, and fails rather than passes without it.
+- `package.json` overrides the postcss inside Next with the project's own: Next 15.5 pins 8.4.31,
+  which has high advisories. Next 16 ships a fixed postcss, so the override goes with that upgrade,
+  which must also replace `next lint`: Next 15.5 deprecates it and Next 16 removes it.
 - `/about`, `/contact` and `/worship` were deleted with the single-page rebuild. `next.config.mjs`
   redirects them permanently to `/#sabbatical`, `/#contact` and `/sabbatical#worship`.
 

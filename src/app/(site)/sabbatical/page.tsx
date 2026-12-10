@@ -28,7 +28,7 @@ function ComingSoon({ text, light = false }: { text: string; light?: boolean }) 
   return (
     <p
       className={`font-serif italic text-[19px] text-center max-w-xl mx-auto ${
-        light ? "text-white/70" : "text-charcoal/60"
+        light ? "text-white/70" : "text-charcoal/65"
       }`}
     >
       {text}
@@ -66,16 +66,16 @@ function WorshipSection() {
         </p>
         <div className="grid grid-cols-3 gap-6 mt-10 pt-8 border-t border-charcoal/15">
           <div>
-            <p className="font-serif text-[26px] md:text-[32px] text-gold leading-none">2020</p>
-            <p className="font-sans text-[10px] tracking-[0.2em] uppercase text-charcoal/60 mt-2">Singing since</p>
+            <p className="font-serif text-[26px] md:text-[32px] text-forest leading-none">2020</p>
+            <p className="font-sans text-[10px] tracking-[0.2em] uppercase text-charcoal/65 mt-2">Singing since</p>
           </div>
           <div>
-            <p className="font-serif text-[26px] md:text-[32px] text-gold leading-none">300+</p>
-            <p className="font-sans text-[10px] tracking-[0.2em] uppercase text-charcoal/60 mt-2">Episodes</p>
+            <p className="font-serif text-[26px] md:text-[32px] text-forest leading-none">300+</p>
+            <p className="font-sans text-[10px] tracking-[0.2em] uppercase text-charcoal/65 mt-2">Episodes</p>
           </div>
           <div>
-            <p className="font-serif text-[26px] md:text-[32px] text-gold leading-none">Weekly</p>
-            <p className="font-sans text-[10px] tracking-[0.2em] uppercase text-charcoal/60 mt-2">Every Sabbath</p>
+            <p className="font-serif text-[26px] md:text-[32px] text-forest leading-none">Weekly</p>
+            <p className="font-sans text-[10px] tracking-[0.2em] uppercase text-charcoal/65 mt-2">Every Sabbath</p>
           </div>
         </div>
       </div>
@@ -231,7 +231,7 @@ export default function SabbaticalPage() {
               <h3 className="font-serif text-[21px] text-charcoal leading-snug">
                 {p.name}
               </h3>
-              <p className="font-sans text-[10px] tracking-[0.22em] uppercase text-gold mt-1.5">
+              <p className="font-sans text-[10px] tracking-[0.22em] uppercase text-forest mt-1.5">
                 {p.role}
               </p>
               <p className="font-serif text-[15px] text-charcoal/75 leading-relaxed mt-3">

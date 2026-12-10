@@ -1,4 +1,6 @@
 import nodemailer from 'nodemailer';
+import type { Email } from '@/lib/email';
+import { site } from '@/content/site';
 
 const transporter = nodemailer.createTransport({
   host: process.env.SMTP_HOST,
@@ -10,12 +12,15 @@ const transporter = nodemailer.createTransport({
   },
 });
 
-const NOTIFY_TO = ['fgtalonding@adventist.ph', 'wordandsong@outlook.com'];
+// Contact messages go to the Sabbatical team's inbox, the address the page
+// lists. Newsletter signups still notify the ministry's own inboxes.
+const CONTACT_TO = site.email;
+const NEWSLETTER_NOTIFY_TO = ['fgtalonding@adventist.ph', 'wordandsong@outlook.com'];
 const FROM = process.env.SMTP_FROM ?? process.env.SMTP_USER;
 
 export type ContactMessage = {
   name: string;
-  email: string;
+  email: Email;
   subject: string;
   message: string;
 };
@@ -32,7 +37,7 @@ export async function sendContactNotification(raw: ContactMessage) {
   };
   await transporter.sendMail({
     from: FROM,
-    to: NOTIFY_TO,
+    to: CONTACT_TO,
     replyTo: raw.email,
     subject: `Contact Form — ${raw.subject || raw.name}`,
     html: `
@@ -66,12 +71,12 @@ export async function sendContactNotification(raw: ContactMessage) {
   });
 }
 
-export async function sendNewsletterNotification(email: string, source: string) {
+export async function sendNewsletterNotification(email: Email, source: string) {
   const e = escapeHtml(email);
   const s = escapeHtml(source);
   await transporter.sendMail({
     from: FROM,
-    to: NOTIFY_TO,
+    to: NEWSLETTER_NOTIFY_TO,
     replyTo: email,
     subject: `Newsletter signup — ${email}`,
     html: `

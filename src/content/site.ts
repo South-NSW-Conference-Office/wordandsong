@@ -7,7 +7,7 @@ export const navItems: NavItem[] = [
   // The one nav item that leaves the single page: a real route with its own
   // metadata, not an anchor into `/`. Keep it a bare path — writing it
   // as "/sabbatical#something" would drag it back into the anchor pattern.
-  { label: "Sabbatical", href: "/sabbatical" },
+  { label: "Watch", href: "/sabbatical" },
   { label: "The Retreat", href: "/#details" },
   // Targets the section top, not `#apply`: the application sits below the
   // handbook inside the same section, so `#apply` would land mid-block with the
@@ -162,11 +162,16 @@ export const retreatGallery: GallerySlide[] = [
 ];
 
 export const site = {
-  email: "wordandsong@outlook.com",
+  // Next inlines NEXT_PUBLIC_* at build time, and CI builds the image without
+  // it, so in production this is the fallback.
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://sabbatical.wordandsong.org",
+  // The Sabbatical team's inbox, as the ministry asked: the contact form sends
+  // here, and the page lists it for anyone who would rather write directly.
+  email: "Sabbatical@koivikko.org",
   // The ministry's channel is "Word and Song with Sandra Entermann" — not a
   // @wordandsong handle (those belong to other people). Confirmed: it hosts the
-  // sabbatical video used on this site, and wordandsong.org lists the same
-  // contact address as above.
+  // sabbatical video used on this site, and wordandsong.org lists the
+  // ministry's general address, wordandsong@outlook.com.
   //
   // Facebook stays null until its URL is confirmed the same way — a null hides
   // every Facebook button, because the site must never link somewhere that isn't ours.
