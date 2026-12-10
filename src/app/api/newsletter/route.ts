@@ -1,18 +1,14 @@
 import { NextResponse } from 'next/server';
 import { saveSubscriber } from '@/lib/newsletter';
 import { sendNewsletterNotification } from '@/lib/mailer';
+import { readJson } from '@/lib/request';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export async function POST(req: Request) {
-  let body: Record<string, string>;
-  try {
-    body = await req.json();
-  } catch {
-    return NextResponse.json({ error: 'Invalid JSON' }, { status: 400 });
-  }
-
-  const { email, source, website } = body;
+  const body = await readJson(req);
+  if (!body.ok) return body.response;
+  const { email, source, website } = body.fields as Record<string, string>;
 
   // Honeypot: bots fill the hidden "website" field. Pretend success, save nothing.
   if (website) return NextResponse.json({ ok: true });

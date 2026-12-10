@@ -1,9 +1,12 @@
 import { NextResponse } from 'next/server';
 import { cookies } from 'next/headers';
 import { AUTH_COOKIE, DashboardNotConfiguredError, getPassword } from '@/lib/auth';
+import { readJson } from '@/lib/request';
 
 export async function POST(req: Request) {
-  const { password } = await req.json();
+  const body = await readJson(req);
+  if (!body.ok) return body.response;
+  const { password } = body.fields;
 
   // Distinguish "wrong password" from "no password configured" — the second is a
   // deployment fault, and reporting it as a bad password sends whoever hit it

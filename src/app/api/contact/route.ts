@@ -1,10 +1,13 @@
 import { NextResponse } from 'next/server';
 import { sendContactNotification } from '@/lib/mailer';
+import { readJson } from '@/lib/request';
 
 export async function POST(request: Request) {
+  const body = await readJson(request);
+  if (!body.ok) return body.response;
+  const { name, email, subject, message, website } = body.fields;
+
   try {
-    const body = await request.json();
-    const { name, email, subject, message, website } = body ?? {};
 
     // Honeypot — real users never fill this hidden field
     if (website) {
