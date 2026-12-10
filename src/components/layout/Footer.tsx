@@ -18,6 +18,12 @@ export function Footer() {
           <p className="font-serif italic text-white/80 mt-4 text-base leading-relaxed md:text-lg">
             Come to Jesus. Find rest.
           </p>
+          <a
+            href={`mailto:${site.email}`}
+            className="inline-block font-sans text-[12px] tracking-[0.05em] text-white/80 hover:text-white underline underline-offset-2 mt-4 py-1"
+          >
+            {site.email}
+          </a>
         </div>
 
         <nav className="grid grid-cols-2 gap-x-8 gap-y-3 content-start">
