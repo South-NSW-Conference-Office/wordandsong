@@ -7,7 +7,7 @@ export const navItems: NavItem[] = [
   // The one nav item that leaves the single page: a real route with its own
   // metadata, not an anchor into `/`. Keep it a bare path — writing it
   // as "/sabbatical#something" would drag it back into the anchor pattern.
-  { label: "Sabbatical", href: "/sabbatical" },
+  { label: "Watch", href: "/sabbatical" },
   { label: "The Retreat", href: "/#details" },
   // Targets the section top, not `#apply`: the application sits below the
   // handbook inside the same section, so `#apply` would land mid-block with the
