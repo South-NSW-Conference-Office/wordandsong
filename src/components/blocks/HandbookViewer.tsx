@@ -1,7 +1,22 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { handbooks } from "@/content/site";
+
+// Chrome on Android has no PDF viewer, so an embedded PDF there renders as a
+// blank frame, and phone browsers that do have one show it a page at a time in
+// a box too small to read. Embed only where the browser says it can show PDFs
+// inline and the screen is tablet-wide; everywhere else the link alone is the
+// handbook.
+const WIDE = "(min-width: 768px)";
+
+function subscribeToWidth(onChange: () => void) {
+  const query = window.matchMedia(WIDE);
+  query.addEventListener("change", onChange);
+  return () => query.removeEventListener("change", onChange);
+}
+
+const canEmbedPdf = () => navigator.pdfViewerEnabled && window.matchMedia(WIDE).matches;
 
 /**
  * One button per intake; the PDF only mounts once its button is pressed, and
@@ -16,6 +31,7 @@ import { handbooks } from "@/content/site";
 export function HandbookViewer() {
   const [openKey, setOpenKey] = useState<string | null>(null);
   const current = handbooks.find((h) => h.key === openKey) ?? null;
+  const embed = useSyncExternalStore(subscribeToWidth, canEmbedPdf, () => false);
 
   return (
     <div className="max-w-5xl mx-auto">
@@ -54,22 +70,24 @@ export function HandbookViewer() {
 
           {current.file ? (
             <>
-              <div className="bg-white border border-charcoal/15 shadow-xl overflow-hidden rounded">
-                <iframe
-                  key={current.key}
-                  src={`${current.file}#view=FitH`}
-                  className="w-full h-[70vh] min-h-[520px]"
-                  title={current.title}
-                />
-              </div>
-              <div className="text-center mt-6">
+              {embed && (
+                <div className="bg-white border border-charcoal/15 shadow-xl overflow-hidden rounded mb-6">
+                  <iframe
+                    key={current.key}
+                    src={`${current.file}#view=FitH`}
+                    className="w-full h-[70vh] min-h-[520px]"
+                    title={current.title}
+                  />
+                </div>
+              )}
+              <div className="text-center">
                 <a
                   href={current.file}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-block border border-charcoal text-charcoal font-sans text-[12px] tracking-[0.2em] uppercase px-8 py-3 hover:bg-charcoal hover:text-white transition-colors"
                 >
-                  Open in New Tab
+                  {embed ? "Open in New Tab" : "Open Handbook"}
                 </a>
               </div>
             </>
