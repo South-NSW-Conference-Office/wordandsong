@@ -15,7 +15,7 @@ structure. Treat it as history, not as the source of truth.
 ```bash
 npm run dev      # defaults to :3000; ../.claude/launch.json runs it on :3006
 npm run build    # production build (also the typecheck — there is no separate tsc script)
-npm run lint     # next lint, including the project's own rules in eslint/plugin
+npm run lint     # ESLint CLI on src/ (eslint.config.mjs), including the project's rules in eslint/plugin
 npx tsc --noEmit # typecheck WITHOUT building — use this while a dev server is running
 npm run check    # repo checks in scripts/checks/
 npm run smoke    # smoke tests against BASE_URL, a running `next start` (see below)
@@ -165,10 +165,10 @@ Env vars: `DASHBOARD_PASSWORD`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PAS
   dependency, development ones included, so a newly published advisory can turn it red with no
   change to the code. It needs the npm registry, and fails rather than passes without it.
 - `package.json` overrides the postcss inside Next with the project's own: Next 15.5 pins 8.4.31,
-  which has high advisories. Next 16 ships a fixed postcss, so the override goes with that upgrade,
-  which must also replace `next lint`: Next 15.5 deprecates it and Next 16 removes it. ESLint is 9,
-  which `next lint` runs on `.eslintrc.json` in its legacy-config mode; ESLint 10 drops that mode,
-  so moving to ESLint 10 means moving to a flat config first.
+  which has high advisories. Next 16 ships a fixed postcss, so the override goes with that upgrade.
+  `npm run lint` already runs the ESLint CLI, not `next lint`, which Next 16 removes.
+  `eslint.config.mjs` loads eslint-config-next and `eslint/*.json` through FlatCompat, since both
+  are still in .eslintrc form.
 - `/about`, `/contact` and `/worship` were deleted with the single-page rebuild. `next.config.mjs`
   redirects them permanently to `/#sabbatical`, `/#contact` and `/sabbatical#worship`.
 

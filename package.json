@@ -6,7 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint",
+    "lint": "eslint src",
     "check": "node scripts/check.mjs",
     "smoke": "node --test --test-reporter=spec --test-concurrency=1 scripts/smoke/*.test.mjs"
   },
@@ -19,6 +19,7 @@
     "sharp": "^0.35.6"
   },
   "devDependencies": {
+    "@eslint/eslintrc": "^3.3.7",
     "@types/node": "^20",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
