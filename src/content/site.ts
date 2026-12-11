@@ -1,15 +1,13 @@
 export type NavItem = { label: string; href: string };
 
-// A single-page booking site: every nav item is an anchor into `/`, and the
-// list is ordered as the decision itself runs — what it is, what to bring,
-// apply, ask. The standalone /about, /sabbatical, /contact and /worship routes
-// still exist and render the same sections, so old links keep working; they are
-// just no longer part of the funnel.
+// A single-page booking site: every nav item but the first is an anchor into
+// `/`, and the list is ordered as the decision itself runs — what it is, what
+// to bring, apply, ask.
 export const navItems: NavItem[] = [
   // The one nav item that leaves the single page: a real route with its own
-  // hero and metadata, not an anchor into `/`. Keep it a bare path — writing it
+  // metadata, not an anchor into `/`. Keep it a bare path — writing it
   // as "/sabbatical#something" would drag it back into the anchor pattern.
-  { label: "Sabbatical", href: "/sabbatical" },
+  { label: "Watch", href: "/sabbatical" },
   { label: "The Retreat", href: "/#details" },
   // Targets the section top, not `#apply`: the application sits below the
   // handbook inside the same section, so `#apply` would land mid-block with the
@@ -50,10 +48,9 @@ export const applyFormUrl =
 export type Batch = {
   // WARNING: the keys are legacy identifiers and no longer match the labels.
   // "fall" is the January/Winter intake and "winter" is the June/Spring one.
-  // They are opaque plumbing — nothing renders them — but they are also baked
-  // into `BatchKey` in lib/types.ts, /api/register and the dashboard's colour
-  // coding, so renaming them means touching all four. Read them as "first
-  // intake" and "second intake", never as season names.
+  // Nothing renders them. They are React keys and the handbook toggle's id, so
+  // renaming means changing `handbooks` below to match. Until then, read them
+  // as "first intake" and "second intake", never as season names.
   key: "fall" | "winter";
   label: string;
   // The card hides each line when unset, so filling them in here is all that's
@@ -164,44 +161,17 @@ export const retreatGallery: GallerySlide[] = [
   },
 ];
 
-export type HeroSlide = {
-  image: string;
-  eyebrow: string;
-  title: string;
-  caption: string;
-  href: string; // the slide's dedicated page
-  ctaLabel: string; // label for the carousel button on this slide
-};
-
-export const heroSlides: HeroSlide[] = [
-  {
-    image: "/images/carousel/nature-walk.jpg",
-    eyebrow: "Stillness",
-    title: "Walk With Him",
-    caption: "Unhurried paths through God's handiwork.",
-    href: "/sabbatical",
-    ctaLabel: "Find Rest",
-  },
-  {
-    image: "/images/carousel/songs.jpg",
-    eyebrow: "Worship",
-    title: "Sing His Praise",
-    caption: "Evening singalongs around Scripture and song.",
-    href: "/worship",
-    ctaLabel: "Explore Worship",
-  },
-];
-
 export const site = {
-  name: "Word & Song",
-  tagline: "Rest in Jesus.",
-  subheading:
-    "Through Scripture, worship, and the gift of Sabbath, Word & Song helps people rediscover the rest Christ offers.",
-  email: "wordandsong@outlook.com",
+  // Next inlines NEXT_PUBLIC_* at build time, and CI builds the image without
+  // it, so in production this is the fallback.
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://sabbatical.wordandsong.org",
+  // The Sabbatical team's inbox, as the ministry asked: the contact form sends
+  // here, and the page lists it for anyone who would rather write directly.
+  email: "Sabbatical@koivikko.org",
   // The ministry's channel is "Word and Song with Sandra Entermann" — not a
   // @wordandsong handle (those belong to other people). Confirmed: it hosts the
-  // sabbatical video used on this site, and wordandsong.org lists the same
-  // contact address as above.
+  // sabbatical video used on this site, and wordandsong.org lists the
+  // ministry's general address, wordandsong@outlook.com.
   //
   // Facebook stays null until its URL is confirmed the same way — a null hides
   // every Facebook button, because the site must never link somewhere that isn't ours.

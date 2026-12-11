@@ -8,25 +8,20 @@ import { byCategory } from "@/content/videos";
 import { WatchTabs } from "./WatchTabs";
 
 export const metadata: Metadata = {
-  title: "Study the Bible",
-  description: "Worship, teaching, and sermons from Word & Song.",
+  // The nav's name for the page, then the page's own heading.
+  title: "Watch: Worship & Teaching",
+  description: "Worship and teaching videos from Word & Song.",
 };
 
 /**
- * The ministry's videos, reachable from the "Sabbatical" nav item.
+ * The ministry's videos, reachable from the header nav. The home page owns the
+ * booking funnel; this page owns the videos.
  *
- * The Worship / Teaching / Sermons tab layout is ported from the
- * wordandsong-redesign build's /watch page, which is where this design came
- * from. `WatchTabs` is co-located here.
- *
- * This page used to be a second copy of the booking funnel — its own hero over
- * the same <SabbaticalSections /> the home page renders, which meant two live
- * copies of the application buttons and the handbook viewer at two URLs. That
- * came out: the single page owns the funnel, and this owns the videos.
+ * The Worship / Teaching tab layout is ported from the wordandsong-redesign
+ * build's Watch page. `WatchTabs` is co-located here.
  *
  * Everything is driven by content/videos.ts. A category with no videos yet
- * renders a "coming soon" line rather than an empty shell — which is currently
- * the case for Sermons.
+ * renders a "coming soon" line rather than an empty shell.
  */
 
 /** Shown while a category has no videos of the ministry's own yet. */
@@ -34,7 +29,7 @@ function ComingSoon({ text, light = false }: { text: string; light?: boolean }) 
   return (
     <p
       className={`font-serif italic text-[19px] text-center max-w-xl mx-auto ${
-        light ? "text-white/70" : "text-charcoal/60"
+        light ? "text-white/70" : "text-charcoal/65"
       }`}
     >
       {text}
@@ -53,7 +48,6 @@ function WorshipSection() {
           image="/images/home/piano.jpg"
           eyebrow="Worship Music"
           title="Songs that lead to stillness."
-          compact
         >
           <p>
             Sabbath Singalong and worship videos — music written and gathered to
@@ -73,16 +67,16 @@ function WorshipSection() {
         </p>
         <div className="grid grid-cols-3 gap-6 mt-10 pt-8 border-t border-charcoal/15">
           <div>
-            <p className="font-serif text-[26px] md:text-[32px] text-gold leading-none">2020</p>
-            <p className="font-sans text-[10px] tracking-[0.2em] uppercase text-charcoal/60 mt-2">Singing since</p>
+            <p className="font-serif text-[26px] md:text-[32px] text-forest leading-none">2020</p>
+            <p className="font-sans text-[10px] tracking-[0.2em] uppercase text-charcoal/65 mt-2">Singing since</p>
           </div>
           <div>
-            <p className="font-serif text-[26px] md:text-[32px] text-gold leading-none">300+</p>
-            <p className="font-sans text-[10px] tracking-[0.2em] uppercase text-charcoal/60 mt-2">Episodes</p>
+            <p className="font-serif text-[26px] md:text-[32px] text-forest leading-none">300+</p>
+            <p className="font-sans text-[10px] tracking-[0.2em] uppercase text-charcoal/65 mt-2">Episodes</p>
           </div>
           <div>
-            <p className="font-serif text-[26px] md:text-[32px] text-gold leading-none">Weekly</p>
-            <p className="font-sans text-[10px] tracking-[0.2em] uppercase text-charcoal/60 mt-2">Every Sabbath</p>
+            <p className="font-serif text-[26px] md:text-[32px] text-forest leading-none">Weekly</p>
+            <p className="font-sans text-[10px] tracking-[0.2em] uppercase text-charcoal/65 mt-2">Every Sabbath</p>
           </div>
         </div>
       </div>
@@ -92,7 +86,7 @@ function WorshipSection() {
         Experience Christ through music — featured worship videos, playlists, and albums.
       </p>
       {worship.length > 0 ? (
-        <VideoGrid videos={worship} compact />
+        <VideoGrid videos={worship} />
       ) : (
         <ComingSoon text="Worship videos are on their way." />
       )}
@@ -104,8 +98,8 @@ function TeachingSection() {
   // byCategory sorts newest-first, so the newest becomes the featured player.
   // The grid below it then reads oldest-first (01, 02, 03, ...): these are a
   // numbered study series, so following the numbers is how someone works
-  // through them. Reversed here rather than in byCategory, which /worship and
-  // latestTeaching also use and which should stay newest-first.
+  // through them. Reversed here rather than in byCategory, which the Worship
+  // tab also uses and which should stay newest-first.
   const [featured, ...rest] = byCategory("teaching");
   const series = [...rest].reverse();
   return (
@@ -118,7 +112,6 @@ function TeachingSection() {
           eyebrow="Teaching"
           title="Time enough to read it properly."
           imageRight
-          compact
           light
         >
           <p>
@@ -179,18 +172,14 @@ function TeachingSection() {
       {series.length > 0 && (
         <>
           <SectionDivider text="More Teaching" light />
-          <VideoGrid videos={series} compact />
+          <VideoGrid videos={series} />
         </>
       )}
 
       <ScriptureQuote
         quote="Your word is a lamp to my feet, a light on my path."
         reference="Psalm 119:105"
-        light
       />
-      {/* The redesign closed this section with a "Written Studies & Guides"
-          button to /resources. That route was deleted in the single-page
-          rebuild, so the button is left out rather than shipped as a 404. */}
     </Section>
   );
 }
@@ -243,7 +232,7 @@ export default function SabbaticalPage() {
               <h3 className="font-serif text-[21px] text-charcoal leading-snug">
                 {p.name}
               </h3>
-              <p className="font-sans text-[10px] tracking-[0.22em] uppercase text-gold mt-1.5">
+              <p className="font-sans text-[10px] tracking-[0.22em] uppercase text-forest mt-1.5">
                 {p.role}
               </p>
               <p className="font-serif text-[15px] text-charcoal/75 leading-relaxed mt-3">
@@ -253,12 +242,6 @@ export default function SabbaticalPage() {
           ))}
         </div>
       </Section>
-
-      {/* The redesign closed this page with a "Featured Playlist" section — the
-          Sabbath Singalong block. Removed: the singalongs are already the whole
-          Worship tab above, so it was the same playlist twice on one page.
-          `featuredPlaylist` still lives in content/videos.ts if it is wanted
-          back. */}
     </>
   );
 }

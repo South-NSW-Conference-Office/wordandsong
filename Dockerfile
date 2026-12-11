@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1.7
 #
-# Word & Song ministry website (Next.js 14) — multi-stage standalone build.
+# Word & Song ministry website (Next.js 15) — multi-stage standalone build.
 # Deployed to snswserver (linux/amd64) behind the box's shared
 # nginx-proxy + acme-companion stack; built by CI on a GitHub-hosted
 # ubuntu-latest runner and pushed to GHCR (snswserver only pulls).
@@ -9,7 +9,7 @@
 #   docker build --platform linux/amd64 -t wordandsong .
 
 # ----------------------------------------------------------------------------
-# Base — Node 20 (Next 14.2 targets Node >= 18.17; 20 LTS is the safe pick).
+# Base — Node 20 (Next 15 needs >= 18.18, nodemailer 10 needs 20, sharp 0.35 needs 20.9).
 # Alpine keeps the image small; the app has no native/glibc-only deps.
 # ----------------------------------------------------------------------------
 FROM node:20-alpine AS base
@@ -20,7 +20,10 @@ WORKDIR /app
 # deps — deterministic install against the committed lockfile.
 # ----------------------------------------------------------------------------
 FROM base AS deps
-COPY package.json package-lock.json ./
+COPY package.json package-lock.json .npmrc ./
+# The project's ESLint plugin is a file: dependency, linked from here, so it
+# must exist before the install. `next build` lints with it.
+COPY eslint/plugin ./eslint/plugin
 RUN npm ci
 
 # ----------------------------------------------------------------------------
@@ -49,7 +52,7 @@ ENV HOSTNAME=0.0.0.0
 
 # `WORKDIR /app` above ran as root, so /app is root-owned. Create the data
 # directory and hand it to `node` BEFORE dropping privileges — otherwise
-# store.ts's mkdir/write throws EACCES and every application is rejected.
+# lib/newsletter.ts's mkdir/write throws EACCES and every signup is rejected.
 RUN mkdir -p /app/data && chown -R node:node /app/data
 
 USER node

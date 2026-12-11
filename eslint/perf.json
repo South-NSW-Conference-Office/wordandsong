@@ -1,0 +1,7 @@
+{
+  "plugins": ["wordandsong"],
+  "rules": {
+    "wordandsong/image-download-size": "error",
+    "wordandsong/video-preload": "error"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "plugins": ["wordandsong"],
+  "rules": {
+    "wordandsong/palette": "error",
+    "jsx-a11y/click-events-have-key-events": "error",
+    "jsx-a11y/no-static-element-interactions": "error",
+    "jsx-a11y/no-noninteractive-element-interactions": "error",
+    "jsx-a11y/interactive-supports-focus": "error",
+    "jsx-a11y/label-has-associated-control": "error",
+    "jsx-a11y/no-aria-hidden-on-focusable": "error"
+  },
+  "overrides": [
+    {
+      "files": ["src/app/dashboard/**"],
+      "rules": { "wordandsong/palette": "off" }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "entry": [
+    "scripts/checks/*.mjs",
+    "scripts/smoke/*.test.mjs",
+    "eslint/plugin/index.js",
+    "eslint/plugin/rules/*.js",
+    "scripts/smoke/smtp-sink.mjs"
+  ],
+  // eslint.config.mjs loads these by name through FlatCompat, which knip does not follow.
+  "ignoreDependencies": [
+    "sharp",
+    "eslint-config-next",
+    "eslint-plugin-wordandsong"
+  ]
+}
