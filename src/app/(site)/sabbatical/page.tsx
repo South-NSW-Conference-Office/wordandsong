@@ -10,7 +10,7 @@ import { WatchTabs } from "./WatchTabs";
 export const metadata: Metadata = {
   // The nav's name for the page, then the page's own heading.
   title: "Watch: Worship & Teaching",
-  description: "Worship, teaching, and sermons from Word & Song.",
+  description: "Worship and teaching videos from Word & Song.",
 };
 
 /**
