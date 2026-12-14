@@ -13,12 +13,9 @@ export interface Subscriber {
 // signups grows the file, and every request's read and rewrite of it, for ever.
 const MAX_SUBSCRIBERS = 5000;
 
-// Vercel's project dir is read-only, so use /tmp there.
-// /tmp is ephemeral and per-instance — the SMTP notification is the durable
-// record. If the list starts to matter, move this to a real database.
-const DATA_FILE = process.env.VERCEL
-  ? '/tmp/subscribers.json'
-  : path.join(process.cwd(), 'data', 'subscribers.json');
+// data/ is the wordandsong-data volume on snswserver, so the list survives
+// redeploys. If it starts to matter more, move it to a real database.
+const DATA_FILE = path.join(process.cwd(), 'data', 'subscribers.json');
 
 // `source` was saved unchecked until signups were validated, so an older
 // record can hold any JSON value there.

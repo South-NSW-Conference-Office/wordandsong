@@ -5,8 +5,8 @@
 # Word & Song ministry website — production docker-compose for the
 # **snswserver** host (Debian, linux/amd64, public IP 107.155.65.229).
 #
-# The server's site-pull timer checks GHCR every 2 minutes and restarts the
-# site when `latest` changes. snswserver does ZERO building — it
+# When GHCR publishes a new image, the server's doorbell queue pulls it and
+# restarts the site; an hourly site-pull timer is the fallback. snswserver does ZERO building — it
 # only pulls the prebuilt linux/amd64 image from GHCR (built on a
 # GitHub-hosted ubuntu-latest runner). CI never touches the server.
 #
