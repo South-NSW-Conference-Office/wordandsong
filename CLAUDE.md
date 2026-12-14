@@ -174,15 +174,16 @@ Env vars: `DASHBOARD_PASSWORD`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PAS
 
 ## Deployment
 
-**Not Vercel** (that's stale — `lib/newsletter.ts` still carries a `process.env.VERCEL` branch from it).
-A Vercel integration is still attached to the repository; `vercel.json` turns off its git
-deployments, so it builds no branch. Removing the integration itself is done in Vercel's dashboard.
+The site no longer uses Vercel, and the Vercel project is deleted. `npm run check` fails on
+Vercel config or a `process.env.VERCEL` branch.
 
 `.github/workflows/deploy.yml` builds a linux/amd64 image on a GitHub runner and pushes it to GHCR
 as `latest` and the short commit SHA. That is all CI does; it has no access to the server.
 
-Deploy is pull-based. On **snswserver**, a root-owned `site-pull` timer checks GHCR every 2 minutes
-and restarts the site when `latest` changes. The live compose file and env are root-owned on the
+Deploy is pull-based. When GHCR publishes a new image, a GitHub "doorbell" queues it on
+**snswserver**, and root's `doorbell-queue` service pulls it and restarts every site whose compose
+file uses that image, usually within minutes. An hourly `site-pull.timer` is meant to catch a missed
+doorbell. The live compose file and env are root-owned on the
 server in `/etc/site-pull/wordandsong/`; `deploy/docker-compose.snswserver.yml` is a reference copy.
 To pin or roll back, put `IMAGE_TAG=<sha>` in that folder's `.env`. TLS and routing come from the
 shared nginx-proxy + acme-companion stack via `VIRTUAL_HOST` / `LETSENCRYPT_HOST`. Live at
